@@ -1,0 +1,10 @@
+{
+  "schema": "furnace-notice-uninstall-v1",
+  "recorded_at": "2026-11-28T21:15:37.0766821Z",
+  "source_commit": "9d0a08e04a8066fdc205be0a7e9c778d2dc8c5d9",
+  "uninstall_exit_code": 0,
+  "runtime_removed": true,
+  "qa_registration_removed": true,
+  "model_inference": false,
+  "interactive_retention_verified": false
+}

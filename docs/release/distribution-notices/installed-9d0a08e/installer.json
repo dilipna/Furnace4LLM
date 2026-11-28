@@ -1,0 +1,23 @@
+{
+  "schema": "furnace-windows-installer-v1",
+  "version": "0.1.0",
+  "commit": "9d0a08e04a8066fdc205be0a7e9c778d2dc8c5d9",
+  "built_at": "2026-11-28T20:59:03.917209+00:00",
+  "published": false,
+  "source_dirty": false,
+  "platform": "windows-x64",
+  "experience": "researcher-infrastructure-preview",
+  "python": "3.12.13",
+  "compiler": "Inno Setup 6.4.3",
+  "signed": false,
+  "wheel_sha256": {
+    "furnace_bench-0.1.0-py3-none-any.whl": "525ffc8f98db594f9b2309e73bbb7c8ebbfc9e0394216ef442d2907f8a7a7bef",
+    "furnace-0.1.0-py3-none-any.whl": "55631d428b23ed46c31f50af3a8568d299fccac0e4f16b4c3a99c46adb165364",
+    "furnace_api-0.1.0-py3-none-any.whl": "5b5db32855aefe9e0fd7f3bbbdcb1edca53ad9ed99991fcdc9e551623309027f"
+  },
+  "reproducibility": "Repeatable pinned-input recipe; binary identity is not established (PE timestamps/signing).",
+  "file": "Furnace-0.1.0-9d0a08e04a80-windows-x64.exe",
+  "bytes": 33558756,
+  "sha256": "d3ceba8a80b5ca26c14ebc30fb40ceac94167ba41e45d2743bc510d3b9d6df44",
+  "signature_status": "NotSigned"
+}
