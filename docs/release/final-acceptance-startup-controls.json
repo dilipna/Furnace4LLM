@@ -1,0 +1,60 @@
+{
+  "schema": "furnace-installed-acceptance-startup-controls-v1",
+  "recorded_date": "2026-11-28",
+  "scope": "Executed authored-unit-fixture regressions; no model inference or installer acceptance",
+  "before_checker_commit": "035ff52d92e87a4ccfa53ac451837f433061cde5",
+  "checker_sha256": "118beba0a2a5c34b433df065786b6fb3c61d35b5e2795312da44175a397f4665",
+  "test_sha256": "c1c1a5b1ba27000d350fdf900d644370890a3950fdab5aa62becb88e52b309b2",
+  "runs": [
+    {
+      "phase": "before",
+      "tests": 28,
+      "failures": 28,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[prepare-images pulled and weights verified-failed-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[prepare-images pulled and weights verified-failed-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[prepare-images pulled and weights verified-missing-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[prepare-images pulled and weights verified-missing-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-server ready-failed-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-server ready-failed-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-server ready-missing-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-server ready-missing-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-connected automatically-failed-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-connected automatically-failed-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-connected automatically-missing-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-connected automatically-missing-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-container hardened-failed-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-container hardened-failed-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-container hardened-missing-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-container hardened-missing-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-per-launch key generated-failed-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-per-launch key generated-failed-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-per-launch key generated-missing-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-per-launch key generated-missing-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-server refuses requests without the key-failed-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-server refuses requests without the key-failed-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-server refuses requests without the key-missing-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-server refuses requests without the key-missing-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-model network has no internet route-failed-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-model network has no internet route-failed-granite]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-model network has no internet route-missing-qwen]",
+        "test_completed_label_cannot_hide_failed_or_missing_startup_checks[start-model network has no internet route-missing-granite]"
+      ],
+      "meaning": "All 28 unsafe fixtures were incorrectly accepted by the original checker"
+    },
+    {
+      "phase": "after",
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [],
+      "meaning": "28 startup controls, 20 existing acceptance tests and 2 notice-inventory tests passed"
+    }
+  ],
+  "historical_records_modified": false,
+  "model_inference": false,
+  "publication_authorized": false
+}
