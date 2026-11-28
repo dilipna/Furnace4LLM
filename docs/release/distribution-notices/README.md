@@ -53,3 +53,10 @@ Reproduce the focused tests from the repository's installed developer environmen
 ```powershell
 .venv/Scripts/python.exe -m pytest -q packages/furnace/tests/test_windows_build_notices.py packages/furnace/tests/test_studio_bundle_version.py packages/furnace/tests/test_windows_release.py packages/furnace/tests/test_release_package.py
 ```
+
+## Executed dependency/runtime inventory
+
+[Installed build 9d0a08e](installed-9d0a08e/README.md) now has a read-only installed
+notice inventory and original notice-text archive for owner review. No additional
+packaging defect was confirmed by that scan. Legal/third-party completeness remains
+unapproved; machine file presence cannot close the owner gate.
