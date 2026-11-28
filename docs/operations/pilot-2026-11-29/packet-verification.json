@@ -1,0 +1,29 @@
+{
+  "schema": "furnace-private-pilot-packet-verification-v1",
+  "recorded_on": "2026-11-28",
+  "file": "Furnace-private-pilot-2026-11-29.zip",
+  "bytes": 33076713,
+  "sha256": "37ef131a7e205f646cb8356f060be753060a342998167e89fbb0faefd39133c5",
+  "installer_sha256": "8fdb61c18526a811952edfe3f8aefb90735df22f6a69d2251aa4a7600fc9a02d",
+  "installer_unchanged": true,
+  "fresh_extraction_checksums_match": true,
+  "participant_inputs_match_source": true,
+  "project_notice_included_externally": true,
+  "facilitator_answers_included": false,
+  "human_observations_recorded": false,
+  "sent_to_participant": false,
+  "published": false,
+  "files": [
+    "Furnace-0.1.0-9598d6d83beb-windows-x64.exe",
+    "installer.json",
+    "LICENSE.txt",
+    "clean-account-install.txt",
+    "participant-sheet.txt",
+    "sample-document.txt",
+    "results.txt",
+    "START-HERE.txt",
+    "SHA256SUMS"
+  ],
+  "packager_sha256": "6b9399d45d034c9ca0891122c815d7c93f94ebb8e1b246a4ca47095c7a9ca35d",
+  "packager_source": "working tree before commit"
+}
