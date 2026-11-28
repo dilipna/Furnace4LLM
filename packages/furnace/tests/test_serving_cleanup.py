@@ -7,10 +7,105 @@ import threading
 import time
 
 import pytest
+from furnace.runtime import cleanup as cleanup_module
 from furnace.runtime import serving
 from furnace.runtime.serving import ServingFault, Supervisor
 
 PYTHON = getattr(sys, "_base_executable", sys.executable)
+
+
+@pytest.mark.parametrize("phase", ["inspection", "recovery"])
+@pytest.mark.parametrize("images", [False, True])
+def test_failed_docker_cleanup_keeps_actual_weights_and_skips_images(
+    tmp_path, monkeypatch, phase, images
+):
+    store = tmp_path / "artifacts"
+    blob = store / "blobs/sha256/weights"
+    blob.parent.mkdir(parents=True)
+    blob.write_bytes(b"keep verified weights")
+    image_checks = []
+
+    def docker(*args, **kwargs):
+        if phase == "inspection":
+            raise ServingFault("docker_unavailable")
+        return subprocess.CompletedProcess(args, 0, "", "")
+
+    def recover(*args):
+        raise ServingFault("cleanup_unconfirmed")
+
+    monkeypatch.setattr(Supervisor, "_docker", docker)
+    monkeypatch.setattr(Supervisor, "recover", recover)
+    monkeypatch.setattr(
+        Supervisor, "image_present", lambda self, image: image_checks.append(image) or False
+    )
+    report = cleanup_module.cleanup(tmp_path, store, images=images, dry_run=False)
+    assert report["docker"] == (
+        "docker_unavailable" if phase == "inspection" else "cleanup_unconfirmed"
+    )
+    assert blob.read_bytes() == b"keep verified weights"
+    assert image_checks == []
+    assert "artifacts" not in report and "images" not in report
+
+
+@pytest.mark.parametrize("execute", [False, True], ids=["dry-run", "execute"])
+def test_cleanup_cli_reports_docker_failure(tmp_path, monkeypatch, capsys, execute):
+    def unavailable(*args, **kwargs):
+        raise ServingFault("docker_unavailable")
+
+    monkeypatch.setattr(Supervisor, "_docker", unavailable)
+    args = ["--workspace", str(tmp_path)] + (["--yes"] if execute else [])
+    assert cleanup_module.main(args) == 1
+    assert '"docker": "docker_unavailable"' in capsys.readouterr().out
+
+
+def test_cleanup_cli_reports_success_after_confirmed_removal(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(
+        Supervisor,
+        "_docker",
+        lambda *args, **kwargs: subprocess.CompletedProcess(args, 0, "", ""),
+    )
+    assert cleanup_module.main(["--workspace", str(tmp_path), "--yes"]) == 0
+    assert '"dry_run": false' in capsys.readouterr().out
+
+
+def test_cleanup_cli_reports_pinned_image_removal_failure(tmp_path, monkeypatch, capsys):
+    def docker(*args, **kwargs):
+        failed = args[1:3] == ("image", "rm")
+        return subprocess.CompletedProcess(args, int(failed), "", "image in use" if failed else "")
+
+    monkeypatch.setattr(Supervisor, "_docker", docker)
+    monkeypatch.setattr(Supervisor, "image_present", lambda *args: True)
+    assert cleanup_module.main(["--workspace", str(tmp_path), "--images", "--yes"]) == 1
+    assert '"status": "in_use_or_failed"' in capsys.readouterr().out
+
+
+def test_actual_cli_without_docker_preserves_weights_and_returns_failure(tmp_path):
+    store = tmp_path / "artifacts"
+    blob = store / "blobs/sha256/weights"
+    blob.parent.mkdir(parents=True)
+    blob.write_bytes(b"keep verified weights")
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "furnace.cli",
+            "studio-cleanup",
+            "--workspace",
+            str(tmp_path),
+            "--artifacts",
+            str(store),
+            "--images",
+            "--yes",
+        ],
+        env={**os.environ, "PATH": ""},
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    assert result.returncode == 1, (result.stdout, result.stderr)
+    assert '"docker": "docker_unavailable"' in result.stdout
+    assert blob.read_bytes() == b"keep verified weights"
 
 
 @pytest.mark.parametrize("kind", ["container", "network"])
