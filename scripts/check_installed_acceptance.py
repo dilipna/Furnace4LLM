@@ -94,6 +94,19 @@ def verify(metadata: Path, installer: Path, manifest: Path, expected_commit: str
         )
         require(trial["completed"] is True and not trial["failures"], f"{name} incomplete")
         steps = trial["steps"]
+        # Overall completion cannot override failed or absent startup observations.
+        true_checks(steps["prepare"], ("images pulled and weights verified",))
+        true_checks(
+            steps["start"],
+            (
+                "server ready",
+                "connected automatically",
+                "container hardened",
+                "per-launch key generated",
+                "server refuses requests without the key",
+                "model network has no internet route",
+            ),
+        )
         count = steps["suite"]["cases"]
         require(
             type(count) is int and count == 12, "release Studio suite must contain all 12 cases"
