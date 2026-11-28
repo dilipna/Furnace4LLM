@@ -26,11 +26,12 @@ Today's available preview is **9598d6d**, not the final release candidate:
 
 SHA-256: `8fdb61c18526a811952edfe3f8aefb90735df22f6a69d2251aa4a7600fc9a02d`
 
-It has installed Studio Qwen/Granite acceptance, but **does not have installed
-private-document acceptance**. Its home currently opens researcher Studio; the
+It has developer-installed Studio Qwen/Granite acceptance and separate
+[November 28 CPU document acceptance](../../release/installer-verification/candidate-9598d6d/document-2026-11-28/README.md).
+It still lacks independent user/human acceptance and the later embedded-notice correction. Its home currently opens researcher Studio; the
 document interface is reached through **Example application: documents**. Record
-that discoverability honestly. Do not describe this preview as accepted through
-both installed journeys.
+that discoverability honestly. Developer execution is not the final rebuilt installer
+or human acceptance.
 
 On Dilip's machine: http://127.0.0.1:4011 while the preview server runs. A different
 computer cannot use Dilip's localhost URL. Dilip must privately provide the exact
@@ -56,3 +57,23 @@ If a newer build is supplied, record its own full hash and source; this packet's
    Ubuntu CI is the accepted Linux gate; do not change Docker Desktop settings.
    Publication requires a **separate owner message naming the exact installer
    SHA-256**, after acceptance. The deadline does not authorize publication.
+
+## Assemble the private participant ZIP
+
+Maintainer command; no download, installation, messages or publication:
+
+```powershell
+.venv/Scripts/python.exe scripts/package_pilot.py --metadata PATH_TO_9598_INSTALLER_JSON --out dist/pilot/Furnace-private-pilot-2026-11-29.zip
+```
+
+The packager checks the pinned identity against actual installer bytes, includes
+Furnace's MIT notice externally with this unchanged provisional file, and adds the
+Notepad-readable `.txt` copies of participant/install sheets, synthetic document
+and blank results form. The corrected
+final installer still needs its embedded notice and new acceptance. Facilitator answers,
+source code, workspaces, recordings and credentials are excluded by an explicit file list.
+It refuses a different installer or overwriting a packet/checksum. Extract the entire
+ZIP and open START-HERE.txt. This package has not been sent to anyone.
+
+[Actual local packet verification](packet-verification.json) records the generated ZIP
+and extracted-file hashes. It records no participant result or installer execution.

@@ -7,8 +7,8 @@ blank until supplied. The original November 24 walkthrough is unchanged.
 
 - Privately transfer the exact installer/checksum when the participant uses another
   machine. Dilip's localhost URL is not a remotely accessible product.
-- Record the actual candidate and full hash. 9598d6d is provisional and lacks installed
-  document acceptance. The final release will be rebuilt and accepted through both journeys.
+- Record the actual candidate and full hash. 9598d6d has developer CPU acceptance of both journeys, but remains provisional
+  and predates the embedded-notice correction. It has no independent account/human acceptance. The final release will be rebuilt and accepted through both journeys.
 - Agree recording/quotation consent; otherwise take anonymous written notes only.
 - Prepare the synthetic document. Keep personal, medical, financial and customer data out.
 - For live inference, confirm Docker Linux containers, available memory/disk and an
