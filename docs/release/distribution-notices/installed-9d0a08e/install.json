@@ -1,0 +1,10 @@
+{
+  "schema": "furnace-notice-install-v1",
+  "recorded_at": "2026-11-28T21:14:17.3184766Z",
+  "source_commit": "9d0a08e04a8066fdc205be0a7e9c778d2dc8c5d9",
+  "installer_sha256": "d3ceba8a80b5ca26c14ebc30fb40ceac94167ba41e45d2743bc510d3b9d6df44",
+  "installer_exit_code": 0,
+  "qa_registration_matches": true,
+  "clean_consumer_account": false,
+  "model_inference": false
+}
