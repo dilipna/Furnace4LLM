@@ -96,6 +96,35 @@ def test_completed_label_cannot_hide_missing_case_execution(evidence):
         checker.verify(*evidence)
 
 
+@pytest.mark.parametrize("model", ["qwen", "granite"])
+@pytest.mark.parametrize("missing", [False, True], ids=["failed", "missing"])
+@pytest.mark.parametrize(
+    ("step", "field"),
+    [
+        ("prepare", "images pulled and weights verified"),
+        ("start", "server ready"),
+        ("start", "connected automatically"),
+        ("start", "container hardened"),
+        ("start", "per-launch key generated"),
+        ("start", "server refuses requests without the key"),
+        ("start", "model network has no internet route"),
+    ],
+)
+def test_completed_label_cannot_hide_failed_or_missing_startup_checks(
+    evidence, model, missing, step, field
+):
+    def mutate(record):
+        checks = record["steps"][step]["checks"]
+        if missing:
+            checks.pop(field)
+        else:
+            checks[field] = False
+
+    change(evidence, model, mutate)
+    with pytest.raises(ValueError, match="missing/failed check"):
+        checker.verify(*evidence)
+
+
 @pytest.mark.parametrize("name", ["studio_install", "document_install", "document_ui"])
 def test_installer_hash_must_match_every_artifact_binding(evidence, name):
     change(evidence, name, lambda r: r.update(installer_sha256="another-installer"))

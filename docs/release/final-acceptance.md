@@ -107,3 +107,23 @@ heads after the owner's clean-account report, and test the resolved integrated t
 
 Owner's clean-account result, pilot, distribution review and separate approval naming
 the final hash remain required as recorded in [the release ledger](researcher-delivery.md).
+
+## Startup security checks cannot be overridden by completion
+
+A further review on November 28 reproduced a checker gap: an authored record could
+keep `completed: true` and an empty failure list while explicitly failing or omitting
+the existing verified-weights, readiness, connection, hardening, launch-key,
+unauthenticated-request refusal or internet-route check. All 28 variants (seven
+checks, failed/missing, both Studio recipes) were incorrectly accepted before this
+correction. The checker now requires every one of those recorded checks to be true.
+It does not replace their actual Docker/network execution or independently attest
+that the observations are genuine.
+
+The [executed regression summary](final-acceptance-startup-controls.json) records the
+before/after test results. These are deliberately altered unit fixtures, not new
+inference or evidence of a real insecure container. Historical model records and
+quality scores are unchanged; final same-byte execution and human gates remain open.
+
+```powershell
+.venv/Scripts/python.exe -m pytest packages/furnace/tests/test_installed_acceptance.py -q
+```
