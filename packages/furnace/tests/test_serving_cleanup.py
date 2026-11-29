@@ -14,6 +14,53 @@ from furnace.runtime.serving import ServingFault, Supervisor
 PYTHON = getattr(sys, "_base_executable", sys.executable)
 
 
+@pytest.mark.parametrize("linked", ["store", "blobs", "partial", "quarantine"])
+def test_linked_weights_store_is_retained_before_any_docker_cleanup(tmp_path, monkeypatch, linked):
+    store = tmp_path / "artifacts"
+    external = tmp_path / "external"
+    external.mkdir()
+    (external / "blobs").mkdir()
+    sentinel = external / "blobs/keep"
+    sentinel.write_bytes(b"external weights must remain")
+    if linked != "store":
+        store.mkdir()
+    link = store if linked == "store" else store / linked
+    if sys.platform == "win32":
+        import _winapi
+
+        _winapi.CreateJunction(str(external), str(link))
+    else:
+        link.symlink_to(external, target_is_directory=True)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Linked stores must be refused before Docker resources are removed")
+
+    monkeypatch.setattr(Supervisor, "_docker", forbidden)
+    with pytest.raises(RuntimeError, match="Linked weights store"):
+        cleanup_module.cleanup(tmp_path, artifacts=store, dry_run=False)
+    assert sentinel.read_bytes() == b"external weights must remain"
+    assert link.is_symlink() or link.is_junction()
+    assert (
+        cleanup_module.main(["--workspace", str(tmp_path), "--artifacts", str(store), "--yes"]) == 1
+    )
+    assert sentinel.read_bytes() == b"external weights must remain"
+
+
+def test_unlinked_weights_store_still_removes_only_selected_parts(tmp_path, monkeypatch):
+    store = tmp_path / "artifacts"
+    (store / "blobs").mkdir(parents=True)
+    (store / "blobs/weights").write_bytes(b"selected weights")
+    (store / "export.zip").write_bytes(b"keep export")
+    monkeypatch.setattr(
+        Supervisor,
+        "_docker",
+        lambda *args, **kwargs: subprocess.CompletedProcess(args, 0, "", ""),
+    )
+    cleanup_module.cleanup(tmp_path, artifacts=store, dry_run=False)
+    assert not (store / "blobs").exists()
+    assert (store / "export.zip").read_bytes() == b"keep export"
+
+
 @pytest.mark.parametrize("phase", ["inspection", "recovery"])
 @pytest.mark.parametrize("images", [False, True])
 def test_failed_docker_cleanup_keeps_actual_weights_and_skips_images(
