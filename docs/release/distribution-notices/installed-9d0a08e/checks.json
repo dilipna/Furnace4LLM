@@ -1,0 +1,15 @@
+{
+  "source_commit": "9d0a08e04a8066fdc205be0a7e9c778d2dc8c5d9",
+  "installer_sha256": "d3ceba8a80b5ca26c14ebc30fb40ceac94167ba41e45d2743bc510d3b9d6df44",
+  "collector_sha256": "32167a95e45f6dde90e7b0dd3e3b858be0738eb9dfe53a22f6cde38368bdf83d",
+  "collector_source": "working tree before commit",
+  "notice_archive_checked": true,
+  "legal_approval": false,
+  "files": {
+    "install.json": "342ca67d29c6bc131192275c0bb6cd2f5a4158df708721fc9b154dc9ab350557",
+    "installer.json": "13dc4d22074586e93b89c22b88a053ff0ee987ad0b5cfccdd45c31396d40ca49",
+    "inventory.json": "02acc0bad024acdc26fb8e54015035fdf9f4406a437d87b951fb8bbdb5ddc588",
+    "notice-texts.zip": "21f0c327d78f9ce91948cbe5fbab79436473ebc233264ba65ddb8f9d74f3a443",
+    "uninstall.json": "5767c82269d2774c78ddef982fbcdfb00f2f833c49a65af0f91f04587a087892"
+  }
+}
