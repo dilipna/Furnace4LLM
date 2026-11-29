@@ -1,0 +1,51 @@
+{
+  "schema": "furnace-installed-kit-verification-v1",
+  "recorded_date": "2026-11-29",
+  "source_base_commit": "3a4a5d8139942b3929a109a42c9322ca8302c5ca",
+  "harness_source_dirty": true,
+  "source_files_sha256": {
+    "scripts/smoke_installed.py": "a7fc214dd61fe32bf5571fa6b6ac29c8dfc0c2503dcbc2716d84ea23143bd605",
+    "scripts/check_installed_acceptance.py": "68f9799c20ee6d849c3d30e4a0712c81c955ca6531d9ec24ab4f8cf316e2d167",
+    "packages/furnace/tests/test_installed_acceptance.py": "a32c3d7e9de68ca1f483cba4ab7a2e34fc9fa48def8215119510028e1ec4706c"
+  },
+  "artifacts_sha256": {
+    "installed-smoke.json": "8fc23547c146f4333f6dadb6a7640b2a92cf5c39ea0e06f0b46ea094f72ebc72",
+    "ci-smoke-before.json": "eaccd76ceb23ae74d9c92d0a3eafe630a57796ce3b9aacccdd72ccbbb59eca70",
+    "installer.json": "eab875a74cffc71f132bde8fe1b48d792d7664c587e5a2517f6dd0abc4497fa0",
+    "install.json": "774b4756e0f8320f0b0f767abab64615a163cce4c663756826b08d8abef79043",
+    "uninstall.json": "8659201cf983f5128a19b72b6ee1f4dcd2f94dd6bf03593acff2b9150ed324b6",
+    "researcher-kit-round-trip.png": "da332200e06edea0e1d423c04dc3fd9fa5d5af0582899ea2ac8f77c764a59a58"
+  },
+  "ci_run": 46237409186,
+  "ci_artifact": 15300433914,
+  "new_checks": [
+    "researcher_cli_kit_export",
+    "researcher_kit_round_trip",
+    "researcher_project_handoff",
+    "no_implicit_model_execution"
+  ],
+  "checker_controls": [
+    {
+      "phase": "before",
+      "tests": 6,
+      "failures": 4,
+      "errors": 0
+    },
+    {
+      "phase": "after",
+      "tests": 52,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "model_inference": false,
+  "independent_clean_account": false,
+  "human_comprehension": "not_tested",
+  "final_installer_acceptance": false,
+  "source_files_lf_sha256": {
+    "scripts/smoke_installed.py": "8924245f7a2346193b7f82f69e882b65f244429a4294d1521f830355474f528e",
+    "scripts/check_installed_acceptance.py": "68f9799c20ee6d849c3d30e4a0712c81c955ca6531d9ec24ab4f8cf316e2d167",
+    "packages/furnace/tests/test_installed_acceptance.py": "a32c3d7e9de68ca1f483cba4ab7a2e34fc9fa48def8215119510028e1ec4706c"
+  },
+  "source_hash_scope": "source_files_sha256 records actually executed Windows working bytes; source_files_lf_sha256 records Git canonical LF bytes. Only newline normalization differs."
+}

@@ -44,8 +44,14 @@ def evidence(tmp_path):
             if "installer_sha256" in record:
                 record["installer_sha256"] = metadata["sha256"]
             if name == "smoke":
-                # Authored positive fixture only: historical smoke predates this check.
-                record["checks"]["project_notice_matches_source"] = True
+                # Authored fixture only: historical smoke predates these checks.
+                record["checks"].update(
+                    project_notice_matches_source=True,
+                    researcher_cli_kit_export=True,
+                    researcher_kit_round_trip=True,
+                    researcher_project_handoff=True,
+                    no_implicit_model_execution=True,
+                )
             data = json.dumps(record).encode()
         filename = name + ".json"
         (tmp_path / filename).write_bytes(data)
@@ -150,7 +156,17 @@ def test_restart_cannot_be_the_same_launch(evidence):
         checker.verify(*evidence)
 
 
-@pytest.mark.parametrize("field", ["project_notice_matches_source", "kit_export_through_ui"])
+@pytest.mark.parametrize(
+    "field",
+    [
+        "project_notice_matches_source",
+        "kit_export_through_ui",
+        "researcher_cli_kit_export",
+        "researcher_kit_round_trip",
+        "researcher_project_handoff",
+        "no_implicit_model_execution",
+    ],
+)
 def test_missing_installed_checks_are_not_assumed(evidence, field):
     change(evidence, "smoke", lambda r: r["checks"].pop(field))
     with pytest.raises(ValueError, match="missing/failed check"):
