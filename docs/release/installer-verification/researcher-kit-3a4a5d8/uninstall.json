@@ -1,0 +1,7 @@
+{
+  "uninstaller_exit_code": 0,
+  "app_removed": true,
+  "model_inference": false,
+  "silent_defaults_only": true,
+  "registration_removed": true
+}
