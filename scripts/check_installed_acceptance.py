@@ -77,6 +77,10 @@ def verify(metadata: Path, installer: Path, manifest: Path, expected_commit: str
         (
             "project_notice_matches_source",
             "kit_export_through_ui",
+            "researcher_cli_kit_export",
+            "researcher_kit_round_trip",
+            "researcher_project_handoff",
+            "no_implicit_model_execution",
             "no_browser_errors",
             "quit_and_lease_released",
         ),
