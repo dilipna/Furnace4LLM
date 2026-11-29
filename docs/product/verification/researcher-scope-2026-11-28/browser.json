@@ -1,0 +1,63 @@
+{
+  "source_commit": "da5acd8854b0a24792db05db4fcf287a76bbe2b6",
+  "source_dirty": true,
+  "public": {
+    "schema": "furnace-download-site-v1",
+    "recorded_at": "2026-11-29T00:33:04.528776+00:00",
+    "installer_commit": "b5f6fe6d08a874ee7e3a76731d291b7d4965b981",
+    "checks": {
+      "researcher_product_and_proposed_service_clear": true,
+      "windows_download_target": true,
+      "checksum_matches_build_metadata": true,
+      "downloaded_bytes_match_checksum": true,
+      "local_links_and_images": true,
+      "document_recording_status_honest": true,
+      "recorded_tour": true,
+      "header_navigation": true,
+      "theme_toggle": true,
+      "manipulated_document_limits_disclosed": true,
+      "mobile_layout": true,
+      "unsupported_os_options": true,
+      "no_browser_errors": true
+    },
+    "local_links_checked": 25,
+    "result": "passed",
+    "model_inference": false
+  },
+  "studio": {
+    "welcome_project_disclosure": "passed",
+    "metadata_project_and_guided_example": "actual_API_persistence_no_execution",
+    "docker_calls": 0,
+    "starter_kit_ui_download": "actual_zip_downloaded_and_opened",
+    "cli_kit_cases": "exported_parsed_saved_and_reexported_through_UI; not_run",
+    "project_handoff": "second_project_preserved_across_navigation_and_reload; missing_refused",
+    "researcher_next_action": "real_model_workspace_without_fixture_execution; setup_persisted_via_API",
+    "managed_selection": "persisted_without_consent_download_or_execution; advanced_values_preserved",
+    "hardware_catalog": "mocked_unavailable; no_machine_compatibility_claim",
+    "connector": {
+      "http_test_server_only": true,
+      "installed_api_checks": "passed",
+      "malformed_unicode_refused": "passed",
+      "browser": {
+        "engine": "153.0.8010.12",
+        "checks": "passed",
+        "human_comprehension": "not_tested",
+        "bfcache_use": "not_asserted",
+        "persisted_pageshow_failure_recovery": "synthetic_event_passed",
+        "attempt_history": "failed_attempt_inspected_without_execution; retained_after_retry_and_configuration_edit; project_scoped; exported",
+        "case_import": "invalid_and_delayed_reads_safe; stale_replace_refused; explicit_replace_reset_statuses; kit_jsonl_round_trip"
+      },
+      "saved_run_id": "cb227600e703453997dd0b0513ba1f60",
+      "saved_history_ids": [
+        "67b4e51222174bf787cf4bec6684fbe2",
+        "cbb7f8ef24f045f683e26a45dc8a0d64",
+        "b2da1e1f7893441fa63156966ec83ac6",
+        "cb227600e703453997dd0b0513ba1f60"
+      ],
+      "actual_http_requests": 18
+    }
+  },
+  "model_inference": false,
+  "human_comprehension": "not_tested",
+  "native_file_picker": "not_tested"
+}
