@@ -58,6 +58,13 @@ before retrying. Resources removed before an error are not recreated. An image m
 `in_use_or_failed` also makes the command fail; earlier removals may already have completed.
 Do not treat a failed dry run as proof that no resources exist.
 
+Weights cleanup refuses a symlink or Windows junction on the selected store or its
+`blobs`, `partial` or `quarantine` directories. Linked stores are retained for manual
+review before any Docker cleanup is attempted. Optional uninstall does not follow a
+relocated default store into an external directory. If you intentionally want to
+remove an external store with the CLI, inspect its real directory and select that
+directory explicitly rather than passing the link.
+
 [Regression and execution evidence](../release/cleanup-failure.md) describes the
 disposable-file reproduction; final installer acceptance is still separate.
 
