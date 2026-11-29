@@ -9,9 +9,13 @@ The $20/month plan is Coming later; hosted-service-design.md remains its proposa
 No public service, billing or accounts are included. Hosted Ubuntu CI is accepted
 as the Linux gate; leave Docker Desktop settings unchanged.
 
-1. Wait for Dilip's explicit successful-clean-account report. Then review/integrate
+1. Apply Dilip's November 29 revised integration gate: documented automated installed
+   QA, passing exact-head checks and review for correctness blockers replace his
+   personal clean-account report. Consumer-machine/human checks remain unverified;
+   this is a changed merge condition, not fabricated acceptance. Then review/integrate
    #18 → #19 → #20, followed by #15/#16, only with exact-head green checks and no
    correctness blocker. Preserve ancestry and verify main after integration.
+   See [the authorization record](../release/integration-2026-11-29.md).
 2. Preserve researcher-first positioning and finalize both journeys, then rebuild one frozen installer
    from that final source. Record its version, source, size, full SHA-256 and metadata.
    9598d6d has provisional Studio and document CPU developer acceptance, not final

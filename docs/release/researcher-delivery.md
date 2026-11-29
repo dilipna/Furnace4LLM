@@ -8,9 +8,11 @@ plan is **Coming later**, with [hosted-service-design.md](hosted-service-design.
 as its proposal. No public subscription, billing, accounts or internet-facing service
 is included in this deadline.
 
-Merges are conditionally approved only after Dilip reports a successful clean-account
-install and each exact head is green. Publication needs a separate message from him
-naming the final installer's exact SHA-256. No merge or publication has happened here.
+On November 29 Dilip approved the revised integration gate: documented automated
+installed QA, passing exact-head checks and review for correctness blockers replace
+his personal clean-account report as a condition for merging. Independent consumer-machine
+testing and human comprehension remain unverified. [Authorization and integration record](integration-2026-11-29.md).
+Publication still needs a separate message naming the final installer's exact SHA-256.
 
 ## Provisional preview — not final dual-journey acceptance
 
@@ -44,12 +46,12 @@ This candidate has fresh CPU acceptance; earlier GPU records keep their original
 
 | Gate | Done criterion | Who |
 | --- | --- | --- |
-| Independent install | Exact verified candidate opens, inspects/exports and reopens in a clean Windows account; record actual errors/assistance | Owner/pilot participant |
+| Independent install | Unverified; collect actual clean-account/consumer-machine observations when available; no longer a main-integration prerequisite | Owner/pilot participant |
 | Comprehension | Explain purpose, free/proposed service, fixture/inference, requirements and next action without implementation coaching | Owner and unfamiliar participant |
 | Interactive retention | Observe agreed keep/delete choices in a test account; never delete live project data for the test | Owner/participant |
 | Linux gate | Hosted Ubuntu CI on each exact head is accepted for this release; retain the local diagnostic separately | Maintainer; do not change Docker Desktop settings |
 | Distribution review | Root-notice packaging omission corrected with regression/installed smoke checks; [installed notice inventory available](distribution-notices/installed-9d0a08e/README.md); review terms, draft policies and unsigned-preview disclosure | Owner; [packaging evidence](distribution-notices/README.md) |
-| Integration | After Dilip's successful-clean-account report, integrate #18 → #19 → #20, then #15/#16; preserve ancestry, retarget and verify exact green heads; keep main green | Conditional owner approval already given |
+| Integration | Apply the revised automated technical gate, then integrate #18 → #19 → #20, then #15/#16; preserve ancestry, retarget and verify exact green heads; keep main green | Owner approved November 29 |
 | Final frozen installer | Rebuild, repeat both installed journeys on the exact bytes, then run the [record consistency check](final-acceptance.md); replacements repeat both | Maintainer, with human checks separate |
 | Publication | Separately approve the exact artifact/hash and recorded-only site after selected gates pass | Owner explicit approval |
 | Future operated service | Proposal only; not a December 4 release gate or implemented offering | Coming later |
