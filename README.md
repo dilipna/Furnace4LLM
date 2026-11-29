@@ -1,11 +1,11 @@
 # Furnace
 Furnace turns a supported research model into an isolated local service with evaluations, logs and crash recovery.
-For researchers who have a model but need the infrastructure around it. Studio is the front door; the hosted service remains a proposal.
+For researchers who have a model but need the infrastructure around it: start with a free kit and local Studio. The proposed $20/month Furnace-operated service is Coming later.
 
 **Quickstart** — Git, Python 3.12 and uv; Docker with Linux containers for model serving:
 1. `git clone -c core.longpaths=true https://github.com/dilipna/Furnace4LLM.git`
 2. In the `Furnace4LLM` folder, run `uv sync --frozen`.
-3. Run `uv run furnace studio`. Open its private link, open the guided example (metadata only), then **Connect a local model server** to select Qwen. Review and approve preparation/start explicitly.
+3. Run `uv run furnace studio`. Open its private link, choose **Add my model project**, inspect your folder and export the free kit. Open **Model infrastructure** to select a supported recipe/server/adapter; review and approve execution explicitly. The guided example is available without a model.
 ![Studio model setup](docs/assets/studio-model-setup.png)
 *Recorded setup snapshot from PR #14; no model running. [Capture source](docs/assets/studio-model-setup.json). The guided fixture is not an LLM.*
 
