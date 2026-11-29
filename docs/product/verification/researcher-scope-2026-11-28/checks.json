@@ -1,0 +1,46 @@
+{
+  "schema": "furnace-researcher-scope-verification-v1",
+  "source_base_commit": "da5acd8854b0a24792db05db4fcf287a76bbe2b6",
+  "source_dirty": true,
+  "source_files_sha256": {
+    "scripts/verify_simple_interface.py": "9e89167ee5fdb8f38d0f73d6f5d9fab93310754ca23b15b1f33eabe55b214bd0",
+    "scripts/verify_download_site.py": "8f8a24e80064df3909eb7ec2e84fa86d919d4103c3cb3fd749b4b9762e3aa176",
+    "apps/web/components/download/documents.tsx": "4b874534aacc92c5a5ec388decb7779a783e3d05d2bac2da05f04f627a4d568e"
+  },
+  "archived_files_sha256": {
+    "browser.json": "48d0d7ff559ab07af37a4944720ecd1298a4b12deecd689b869b863d96a12c2d",
+    "directory-listing.json": "4ac123c241e2ab0622a8da76f75d29a52fb4014342cf7567e2858fce690f8067",
+    "home-desktop.png": "1d5e518482e3d66052c8d07a9739a51b2a1949152e14916d830f4a8d7c00a5cc",
+    "home-mobile.png": "0165caafb504bfd4992a067efa6b3c4ac698f280fbe1bb69dc8e0c214a9e9b17",
+    "staged-installer.json": "90f7d5dc108fd5a8cc8518a0a7e7862d75fdd348698adddd1b356fa546b42aec"
+  },
+  "before": [
+    {
+      "command": "verify_simple_interface.py against isolated source preview",
+      "exit_code": 1,
+      "reason": "Obsolete heading What would you like to build? was not present"
+    },
+    {
+      "command": "Shared current site check against isolated source preview",
+      "exit_code": 1,
+      "reason": "/scans returned HTTP 404; Earlier work linked to a nonexistent landing page"
+    }
+  ],
+  "after": {
+    "command": ".venv/Scripts/python.exe scripts/verify_simple_interface.py --site-url http://127.0.0.1:4108 --output dist/researcher-scope-final/browser.json --screenshots dist/researcher-scope-final/screenshots",
+    "site": "fresh recorded-only static build",
+    "exit_code": 0,
+    "build_exit_code": 0,
+    "local_site_links": 25,
+    "model_inference": false,
+    "docker_execution": false,
+    "human_comprehension": "not_tested",
+    "installed_application_execution": false,
+    "staged_installer_executed": false
+  },
+  "limitations": [
+    "The staged installer belongs to b5f6fe6, not a new final release; only its website download/hash were checked.",
+    "Studio hardware/Docker readiness was mocked unavailable; the connector used a scripted loopback test server.",
+    "This does not replace independent installation, actual model inference or final same-byte dual acceptance."
+  ]
+}

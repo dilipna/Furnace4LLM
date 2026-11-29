@@ -1,5 +1,6 @@
 import io
 import json
+import mimetypes
 import zipfile
 from pathlib import Path
 
@@ -8,6 +9,28 @@ from fastapi.testclient import TestClient
 from furnace_api.studio import create_app
 
 TOKEN = "studio-test-token-" * 3
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["studio.js", "model.js", "studio-state.mjs", "case-import.mjs", "studio.css", "favicon.svg"],
+)
+def test_asset_mime_does_not_depend_on_windows_registry(setup, monkeypatch, name):
+    mimetypes.init()
+    for extension in (".js", ".mjs", ".css", ".svg"):
+        monkeypatch.setitem(mimetypes.types_map, extension, "text/plain")
+    client, _, _ = setup
+    response = client.get("/assets/" + name)
+    expected = (
+        "image/svg+xml"
+        if name.endswith(".svg")
+        else "text/css"
+        if name.endswith(".css")
+        else "text/javascript"
+    )
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith(expected)
+    assert response.content
 
 
 @pytest.fixture
@@ -201,7 +224,10 @@ def test_startup_and_assets_are_real_local_application(setup):
         "managed_servers": {},
         "billing": "inactive",
     }
-    assert "What would you like to work on?" in client.get("/").text
+    assert "INFRASTRUCTURE FOR YOUR MODEL" in client.get("/").text
+    assert "Proposed $20/month" in client.get("/").text
+    assert "A little help." in client.get("/examples/documents").text
+    assert "What would you like to work on?" in client.get("/advanced").text
     assert client.get("/assets/studio.js").status_code == 200
     assert client.get("/assets/studio.css").status_code == 200
     with pytest.raises(ValueError, match="strong"):

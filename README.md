@@ -4,8 +4,9 @@
 
 Furnace is being developed for model researchers who need the operational infrastructure
 around their models, including new architectures. The owner-defined product is a free
-starter kit followed by a $20/month managed-infrastructure subscription, supporting
-both Furnace-provided and customer-provided compute. Application development precedes model selection/testing. This branch
+starter kit followed by a proposed $20/month Furnace-operated infrastructure service.
+The managed service is not operating yet; the current product is the free local workflow.
+Initial demonstrations focus on one or two supported models before expansion. This branch
 implements local assessment, the Studio application and an isolated Docker framework runtime.
 The runnable fixture verifies infrastructure only; it is not a model and supports no model-quality claims.
 
@@ -18,7 +19,10 @@ Docker Desktop and an RTX 3050 Ti 4 GiB. [Runtime contract](docs/product/managed
 [validation results](docs/product/real-model-validation.md) · [roadmap status](docs/release/roadmap-status.md) ·
 [recovery runbook](docs/operations/recovery-runbook.md) · [privacy and retention](docs/operations/privacy-and-retention.md).
 
-A wheel-based downloadable preview requires Python/uv; a native installer, paid checkout and a
+A wheel-based downloadable preview requires Python/uv. An unpublished, self-contained
+Windows installer is now built by `scripts/build_windows.py`; see the
+[installer and website preview guide](docs/operations/windows-download.md) for build,
+verification, retention and unsigned-download details. Paid checkout and a
 hosted managed service are not yet available.
 
 ```bash

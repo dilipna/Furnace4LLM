@@ -28,7 +28,7 @@ a server or reruns an evaluation without an explicit action.
 | `interrupted` after reopening Studio | the previous Studio session ended while a server ran; its containers were removed on startup | **Start server** explicitly; reconnecting happens automatically on ready |
 | `unknown` | cleanup could not be confirmed (Docker was unreachable) | start Docker Desktop, reopen Studio (cleanup is retried), or press **Stop server**; reconfiguring is refused until cleanup is confirmed |
 | `docker_unavailable`, `gpu_runtime_unavailable`, `memory_exceeds_docker_limit` | preflight refused | follow the message; see the preflight table in the [runtime contract](../product/managed-local-runtime.md#preflight-checks) |
-| evaluation stops with `endpoint_timeout` | one request exceeded its timeout | raise the request timeout or lower tokens per request; reconnect or restart; retry re-executes every case |
+| evaluation stops with `endpoint_timeout` | one request exceeded its timeout; its upstream socket is closed | lower tokens/shorten input or review the timeout; the next request health-checks the same approved connection automatically; explicitly retrying an evaluation re-executes every case; invalid/stopped servers still need attention |
 | "This Studio workspace is already open" | a second Studio on the same workspace | use the running one, or close it; after a crash the lock is released by the operating system |
 
 ## After a crash of Studio itself
@@ -50,6 +50,23 @@ uv run furnace studio-cleanup --workspace <workspace> --artifacts <artifacts> --
 
 The first removes containers and networks; the second also deletes verified weights and the
 pinned images. Neither touches model folders, project files or exports. Studio must be closed.
+
+If Docker inspection or container/network removal fails, cleanup stops before deleting
+weights or attempting image removal and exits with a nonzero status. Read the JSON
+`docker` error, restore access to the local Docker engine, then inspect with a dry run
+before retrying. Resources removed before an error are not recreated. An image marked
+`in_use_or_failed` also makes the command fail; earlier removals may already have completed.
+Do not treat a failed dry run as proof that no resources exist.
+
+Weights cleanup refuses a symlink or Windows junction on the selected store or its
+`blobs`, `partial` or `quarantine` directories. Linked stores are retained for manual
+review before any Docker cleanup is attempted. Optional uninstall does not follow a
+relocated default store into an external directory. If you intentionally want to
+remove an external store with the CLI, inspect its real directory and select that
+directory explicitly rather than passing the link.
+
+[Regression and execution evidence](../release/cleanup-failure.md) describes the
+disposable-file reproduction; final installer acceptance is still separate.
 
 ## What is not covered
 
