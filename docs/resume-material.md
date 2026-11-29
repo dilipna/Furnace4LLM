@@ -1,6 +1,22 @@
 # Resume and LinkedIn draft
 
-## Current document-product prototype — resume options
+## Researcher infrastructure platform — resume draft
+
+- Built Furnace (Python, FastAPI, Docker, llama.cpp), a local platform
+  that runs open-weight LLMs as isolated, monitored services with automated
+  evaluations and crash recovery; directed AI coding agents (Codex, Claude Code)
+  through pull requests and CI.
+- Validated two model architectures end to end—Qwen2.5-0.5B (transformer) and
+  Granite-4.0-H-350M (Mamba-2 hybrid)—on CPU and NVIDIA GPU, including injected
+  crashes and restarts; 12/12 outputs matched across relaunches in recorded trials.
+- Hardened model containers with non-root execution, read-only filesystems and
+  an internal model network with no internet route; launch keys excluded from
+  application records, logs and exports.
+- Fixed reliability bugs with regression tests, including a shutdown race that
+  overwrote finished results and a Windows TCP reset in the adapter host;
+  700+ tests passing in CI.
+
+## Document assistant — optional example-application material
 
 - Built Furnace (Python, FastAPI, Docker, llama.cpp), a local document-AI prototype
   with summarisation, Q&A and rewriting, while preserving an Advanced model workspace.
@@ -18,22 +34,6 @@ is separate from new inference. The later 36-case comparison includes a Qwen3 CP
 and retained failures; see the [full comparison](https://github.com/dilipna/Furnace4LLM/blob/product/private-documents/docs/product/model-comparison.md).
 Do not claim semantic accuracy, professional suitability or customer adoption.
 The pilot placeholder below remains blank.
-
-## Earlier Studio bullets — alternative engineering material
-
-- Built Furnace (Python, FastAPI, Docker, llama.cpp), a local platform
-  that runs open-weight LLMs as isolated, monitored services with automated
-  evaluations and crash recovery; directed AI coding agents (Codex, Claude Code)
-  through pull requests and CI.
-- Validated two model architectures end to end—Qwen2.5-0.5B (transformer) and
-  Granite-4.0-H-350M (Mamba-2 hybrid)—on CPU and NVIDIA GPU, including injected
-  crashes and restarts; 12/12 outputs matched across relaunches in recorded trials.
-- Hardened model containers with non-root execution, read-only filesystems and
-  an internal model network with no internet route; launch keys excluded from
-  application records, logs and exports.
-- Fixed reliability bugs with regression tests, including a shutdown race that
-  overwrote finished results and a Windows TCP reset in the adapter host;
-  700+ tests passing in CI.
 
 ## Future pilot bullet — placeholder, not a resume claim
 
@@ -91,6 +91,6 @@ November 29, 2026; observations and outcomes remain blank until it happens.
 
 ## LinkedIn description — two sentences
 
-I’m building Furnace, a local app for sensitive documents, with privacy checks you can
-inspect alongside each answer. I built its Windows installer and model infrastructure,
-tested CPU and NVIDIA GPU journeys, and am preparing a user pilot.
+I’m building Furnace to help model researchers run their models as isolated local
+services with evaluations, logs and crash recovery. It includes a free infrastructure
+starter kit and Windows application; a Furnace-operated service is planned.
