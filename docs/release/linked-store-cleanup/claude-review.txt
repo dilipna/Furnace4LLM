@@ -1,0 +1,23 @@
+SOURCE REVIEW ONLY. The leaf-junction claim below was refuted; see README.
+
+**Defect: `shutil.rmtree` on store subdirectories follows Windows junctions, deleting external stores.**
+
+**Trigger (reachable):** `desktop_cleanup.main()` with `--weights` → `remove_owned(..., weights=True)` → cleanup.py line 19 calls `cleanup(workspace, artifacts=workspace/"artifacts", images=True, dry_run=False)`. (Also directly via `furnace studio-cleanup --artifacts X --yes`.)
+
+**Source lines:**
+- cleanup.py:53 `parts = [artifacts / name for name in STORE_PARTS if (artifacts / name).exists()]`
+- cleanup.py:60-61 `for part in parts: shutil.rmtree(part, onerror=_writable_then_retry)`
+
+**Why it breaks the promise:** `desktop_cleanup` demonstrates awareness that junctions can redirect deletion outside owned data — it refuses on linked workspace (line 41) and linked `logs` (lines 30-31, using `is_junction()`). But no such guard exists for the artifacts store or its subdirectories `blobs`/`partial`/`quarantine`. On Windows a directory junction is **not** reported by `os.path.islink`, so `(artifacts/"blobs").exists()` is True and `shutil.rmtree` recurses *through* the junction and deletes the contents of the external target — exactly the "external stores are kept" guarantee the uninstall advertises. (A real symlink would be refused by rmtree, but a junction is not.)
+
+**Consequence:** Irrecoverable deletion of files in a user-selected external weights store that the operator relocated off the workspace volume via a junction.
+
+**Smallest reproduction (Windows):**
+```
+mkdir %USERPROFILE%\.furnace\studio\artifacts
+mklink /J %USERPROFILE%\.furnace\studio\artifacts\blobs D:\external-weights
+python -m furnace_api.desktop_cleanup --weights
+```
+`D:\external-weights` contents are deleted (the junction is traversed), while the promise and the parallel `logs`/`workspace` junction guards imply it should be retained.
+
+The read-only-blob guard (`_writable_then_retry`, lines 79-82) does not prevent this — it actively chmods and re-deletes, aiding the traversal rather than stopping it.
