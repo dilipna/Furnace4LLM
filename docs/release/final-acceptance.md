@@ -20,6 +20,9 @@ It requires the existing complete release suites: twelve Studio cases per model 
 It preserves quality failures and reports their actual totals. It introduces no new
 benchmark quality threshold and does not rescore outputs. The browser's existing
 four task rules must pass; inference/privacy checks are not semantic-quality proof.
+The installed smoke must also record the researcher CLI kit export, browser case
+round trip, same-project model handoff and absence of implicit model execution.
+Historical guided-example-only smoke is not evidence that this journey ran.
 Records are trusted observations, not cryptographic attestation. Fabricated records
 could fool a consistency checker; raw-record authorship and review remain important.
 
