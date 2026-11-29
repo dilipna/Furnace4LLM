@@ -1,5 +1,12 @@
 # Sunday pilot packet — November 29, 2026
 
+**November 29 authorization update:** the owner approved automated installed QA plus
+exact-head CI and correctness review as the integration gate. His personal install
+report is no longer required before merging. Human/consumer-machine feedback remains
+blank and unverified. The original pinned ZIP is unchanged; its earlier merge-condition
+wording is superseded by [this authorization](../../release/integration-2026-11-29.md),
+not by an invented participant result.
+
 Owner-approved deadline: **Friday, December 4, 2026, end of day, America/New_York**.
 Scope: local MVP and private demonstration. The product remains a researcher
 infrastructure platform with the free kit and Studio. Documents is an example
@@ -44,10 +51,10 @@ If a newer build is supplied, record its own full hash and source; this packet's
 
 1. Today: provide this packet and confirm the private transfer of the test installer.
 2. Sunday: perform the pilot and clean-account exercise; retain errors and assistance.
-3. After Dilip reports a successful clean-account install: review and integrate
+3. After the approved automated technical gate passes: review and integrate
    **#18 → #19 → #20, then #15/#16**, each on its exact green head. Preserve ancestry
-   and keep main green. Approval is conditional; no merge happens merely because
-   this packet or automated test exists.
+   and keep main green. Approval is conditional on exact-head checks and correctness
+   review; the packet itself is not acceptance evidence.
 4. Finalize researcher Studio and the example-document navigation,
    rebuild **one frozen installer**, then accept both journeys on its exact bytes.
    Record real documents/answers/receipt behavior and real Studio Qwen/Granite
