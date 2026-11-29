@@ -33,6 +33,10 @@ def cleanup(
 ) -> dict[str, Any]:
     report: dict[str, Any] = {"dry_run": dry_run, "containers": [], "networks": []}
     with WorkspaceLease(workspace):
+        if artifacts is not None:
+            for path in (artifacts, *(artifacts / name for name in STORE_PARTS)):
+                if path.is_symlink() or path.is_junction():
+                    raise RuntimeError("Linked weights store retained for manual review")
         supervisor = Supervisor(workspace, RuntimeManager(workspace).docker_environment)
         label = f"label=furnace.managed.workspace={supervisor.scope}"
         try:
@@ -46,6 +50,9 @@ def cleanup(
                 supervisor.recover()
         except ServingFault as exc:
             report["docker"] = exc.code
+            # Failed inspection/removal is not confirmation that servers are gone.
+            # Leave weights and images untouched so cleanup can be retried safely.
+            return report
         if artifacts is not None:
             parts = [artifacts / name for name in STORE_PARTS if (artifacts / name).exists()]
             report["artifacts"] = {
@@ -96,6 +103,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Refused: {exc}")
         return 1
     print(json.dumps(report, indent=2))
+    if report.get("docker") or any(
+        item["status"] == "in_use_or_failed" for item in report.get("images", [])
+    ):
+        return 1
     if report["dry_run"]:
         print("Dry run only. Re-run with --yes to remove the items listed above.")
     return 0
