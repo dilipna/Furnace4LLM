@@ -1,0 +1,38 @@
+[
+  {
+    "case": "leaf",
+    "report": {
+      "dry_run": false,
+      "containers": [],
+      "networks": [],
+      "artifacts": {
+        "path": "DISPOSABLE_TASK_FIXTURE/leaf/workspace/artifacts",
+        "bytes": 30,
+        "folders": [
+          "blobs"
+        ]
+      }
+    },
+    "external_sentinel_preserved": true,
+    "actual_docker_calls": 0,
+    "scope": "Disposable files wholly under the task workspace"
+  },
+  {
+    "case": "root",
+    "report": {
+      "dry_run": false,
+      "containers": [],
+      "networks": [],
+      "artifacts": {
+        "path": "DISPOSABLE_TASK_FIXTURE/root/workspace/artifacts",
+        "bytes": 30,
+        "folders": [
+          "blobs"
+        ]
+      }
+    },
+    "external_sentinel_preserved": false,
+    "actual_docker_calls": 0,
+    "scope": "Disposable files wholly under the task workspace"
+  }
+]

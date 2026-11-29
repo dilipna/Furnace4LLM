@@ -33,6 +33,10 @@ def cleanup(
 ) -> dict[str, Any]:
     report: dict[str, Any] = {"dry_run": dry_run, "containers": [], "networks": []}
     with WorkspaceLease(workspace):
+        if artifacts is not None:
+            for path in (artifacts, *(artifacts / name for name in STORE_PARTS)):
+                if path.is_symlink() or path.is_junction():
+                    raise RuntimeError("Linked weights store retained for manual review")
         supervisor = Supervisor(workspace, RuntimeManager(workspace).docker_environment)
         label = f"label=furnace.managed.workspace={supervisor.scope}"
         try:
