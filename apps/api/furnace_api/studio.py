@@ -11,6 +11,7 @@ import platform
 import secrets
 import sqlite3
 import tempfile
+import threading
 import uuid
 import zipfile
 from collections.abc import AsyncIterator
@@ -20,7 +21,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response, StreamingResponse
 from furnace.runtime.lease import WorkspaceLease
 from furnace.runtime.manager import RuntimeFault, RuntimeManager
 from furnace.runtime.oplog import OperationsLog
@@ -29,11 +30,15 @@ from furnace.starter import assess_model, write_starter_files
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from furnace_api.document_policy import quarantine
+from furnace_api.documents import extract_document
+from furnace_api.everyday import DocumentUpload, EverydayRequest, EverydayService
 from furnace_api.studio_evidence import project_view, provenance
 from furnace_api.studio_managed import ACTIVE as MANAGED_ACTIVE
 from furnace_api.studio_managed import ManagedConsent, ManagedSelection, ManagedService
 from furnace_api.studio_model import ConnectionInput, ConsentInput, ModelPrompt, ModelService
 from furnace_api.studio_runtime import RuntimeService
+from furnace_api.studio_summary import evidence_summary
 
 ASSETS = Path(__file__).with_name("studio_assets")
 EXAMPLE = Path(__file__).with_name("studio_example")
@@ -175,11 +180,11 @@ def now() -> str:
     return datetime.now(UTC).isoformat()
 
 
-async def payload(request: Request, schema: type[BaseModel]) -> Any:
+async def payload(request: Request, schema: type[BaseModel], limit: int = MAX_BODY) -> Any:
     body = bytearray()
     async for chunk in request.stream():
-        if len(body) + len(chunk) > MAX_BODY:
-            raise HTTPException(413, "Request exceeds 64 KiB")
+        if len(body) + len(chunk) > limit:
+            raise HTTPException(413, "Request exceeds the allowed body size")
         body.extend(chunk)
     try:
         return schema.model_validate_json(body)
@@ -205,6 +210,8 @@ def create_app(workspace: Path, token: str, artifacts: Path | None = None) -> Fa
     managed = ManagedService(
         store, runtime.manager, model, workspace, artifacts or artifacts_root(workspace), oplog
     )
+
+    everyday = EverydayService(managed, model)
 
     def needs_container_recovery() -> bool:
         pending = MANAGED_ACTIVE | {"preparing", "unknown"}
@@ -250,7 +257,9 @@ def create_app(workspace: Path, token: str, artifacts: Path | None = None) -> Fa
                 "detail": "The project changed after preview. Refresh its saved state, then preview the suite again."
                 if exc.code == "configuration_changed_before_case_import"
                 else exc.code
-                if "/model/" in request.url.path or "/managed" in request.url.path
+                if "/model/" in request.url.path
+                or "/managed" in request.url.path
+                or request.url.path.startswith("/api/everyday/")
                 else "Framework runtime: "
                 + exc.code.replace("_", " ")
                 + ". No model validation is implied."
@@ -281,8 +290,107 @@ def create_app(workspace: Path, token: str, artifacts: Path | None = None) -> Fa
         return response
 
     @app.get("/")
+    def researcher_home():
+        return FileResponse(ASSETS / "index.html")
+
+    @app.get("/examples/documents")
+    def document_example():
+        return FileResponse(ASSETS / "everyday.html")
+
+    @app.get("/advanced")
     def index():
         return FileResponse(ASSETS / "index.html")
+
+    @app.post("/api/everyday/extract")
+    async def document_extract(request: Request):
+        value = await payload(request, DocumentUpload, 4_010_000)
+        return await asyncio.to_thread(extract_document, value.kind, value.data)
+
+    @app.get("/api/everyday/hardware")
+    async def everyday_hardware():
+        return {"gpu": await asyncio.to_thread(managed.supervisor.gpu)}
+
+    @app.post("/api/everyday/setup")
+    def everyday_setup():
+        # No download or execution; the user must approve those separate actions.
+        for project in store.all():
+            if project.get("origin") == "everyday":
+                return runtime.status(project["id"])
+        path = workspace / "everyday-project"
+        path.mkdir(exist_ok=True)
+        return store.create(
+            {
+                "id": uuid.uuid4().hex,
+                "name": "Private documents",
+                "origin": "everyday",
+                "path": str(path),
+                "assessment": assess_model(path),
+                "contract": None,
+                "plan": None,
+                "cases": [],
+                "runtime": "not_connected",
+                "evaluation": None,
+                "events": [
+                    {
+                        "at": now(),
+                        "message": "Private-document workspace created; no document content retained",
+                    }
+                ],
+            }
+        )
+
+    @app.post("/api/everyday/inspect")
+    async def everyday_inspect(request: Request):
+        value = await payload(request, EverydayRequest, 800_000)
+        _, sentences = quarantine(value.text)
+        return {"sentences": sentences}
+
+    @app.post("/api/everyday/projects/{project_id}/plan")
+    async def everyday_plan(project_id: str, request: Request):
+        value = await payload(request, EverydayRequest, 800_000)
+        return await asyncio.to_thread(everyday.plan, project_id, value)
+
+    @app.post("/api/everyday/projects/{project_id}/answer")
+    async def everyday_answer(project_id: str, request: Request):
+        value = await payload(request, EverydayRequest, 800_000)
+        return await asyncio.to_thread(everyday.answer, project_id, value)
+
+    @app.post("/api/everyday/projects/{project_id}/answer-stream")
+    async def everyday_answer_stream(project_id: str, request: Request):
+        value = await payload(request, EverydayRequest, 800_000)
+        stopped = threading.Event()
+        loop = asyncio.get_running_loop()
+        events: asyncio.Queue = asyncio.Queue()
+
+        def progress(event):
+            if stopped.is_set():
+                raise RuntimeFault("Document task cancelled")
+            loop.call_soon_threadsafe(events.put_nowait, {"progress": event})
+
+        def execute():
+            try:
+                result = {"result": everyday.answer(project_id, value, progress)}
+            except RuntimeFault as error:
+                result = {"error": error.code}
+            except Exception:
+                result = {"error": "Local document task failed; retry after checking the model"}
+            if not stopped.is_set():
+                loop.call_soon_threadsafe(events.put_nowait, result)
+
+        async def stream():
+            task = asyncio.create_task(asyncio.to_thread(execute))
+            try:
+                while True:
+                    event = await events.get()
+                    yield json.dumps(event) + "\n"
+                    if "result" in event or "error" in event:
+                        break
+            finally:
+                # A sent model request may finish; no further section is sent.
+                stopped.set()
+                task.cancel()
+
+        return StreamingResponse(stream(), media_type="application/x-ndjson")
 
     @app.get("/guide")
     def real_evaluation_guide():
@@ -294,9 +402,32 @@ def create_app(workspace: Path, token: str, artifacts: Path | None = None) -> Fa
 
     @app.get("/assets/{name}")
     def asset(
-        name: Literal["studio.js", "studio.css", "studio-state.mjs", "model.js", "case-import.mjs"],
+        name: Literal[
+            "studio.js",
+            "studio.css",
+            "studio-state.mjs",
+            "model.js",
+            "case-import.mjs",
+            "favicon.svg",
+            "everyday.js",
+            "everyday.css",
+            "everyday-selection.mjs",
+        ],
     ):
-        return FileResponse(ASSETS / name)
+        # Windows registry MIME mappings can label .js/.mjs text/plain. Browsers
+        # then refuse the entire module graph; shipped assets have known types.
+        media = (
+            "image/svg+xml"
+            if name.endswith(".svg")
+            else "text/css"
+            if name.endswith(".css")
+            else "text/javascript"
+        )
+        return FileResponse(ASSETS / name, media_type=media)
+
+    @app.get("/favicon.ico")
+    def favicon():
+        return RedirectResponse("/assets/favicon.svg")
 
     @app.get("/healthz")
     def health():
@@ -511,6 +642,7 @@ def create_app(workspace: Path, token: str, artifacts: Path | None = None) -> Fa
         with tempfile.TemporaryDirectory(prefix="furnace-kit-") as td:
             folder = Path(td) / "kit"
             write_starter_files(project["assessment"], folder)
+            (folder / "evidence-summary.md").write_text(evidence_summary(project), encoding="utf-8")
             (folder / "model-contract.json").write_text(
                 json.dumps(project["contract"], indent=2), encoding="utf-8"
             )
@@ -543,7 +675,7 @@ def create_app(workspace: Path, token: str, artifacts: Path | None = None) -> Fa
                 )
             with (folder / "README.md").open("a", encoding="utf-8") as readme:
                 readme.write(
-                    "\n## Studio evidence\n\nSee workspace-plan.json provenance for the project, configuration and verification status.\nFixture execution checks deterministic output against a saved expected string. There is no measured model baseline or base/head comparison.\nRound-trip timings include Docker control and are not model latency. Fixture evidence supplies no model inference, GPU result or model-quality verification.\nLegacy/unbound records are retained but do not verify the current configuration.\nFor a real-model validation procedure, open /guide in Studio.\n"
+                    "\n## Studio evidence\n\nStart with evidence-summary.md for the saved attempts, failures, unscored/missing results and limits. See workspace-plan.json provenance for the project, configuration and verification status.\nFixture execution checks deterministic output against a saved expected string. There is no measured model baseline or base/head comparison.\nRound-trip timings include Docker control and are not model latency. Fixture evidence supplies no model inference, GPU result or model-quality verification.\nLegacy/unbound records are retained but do not verify the current configuration.\nFor a real-model validation procedure, open /guide in Studio.\n"
                 )
                 readme.write(
                     "\nIf configured, model_endpoint records separate local-server HTTP observations. Its history retains the last ten attempts in start order, including failures; older attempts expire uniformly. Export before retrying to preserve older copies. History stores hashes and request metadata, not raw prompts/outputs or previous case text. A matching configuration label does not establish readiness or independently attest the declared model/revision; exact output equality is not semantic quality. Non-streaming round-trip duration is not TTFT. Disconnecting Furnace never stops the external server.\n"

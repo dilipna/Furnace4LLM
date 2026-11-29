@@ -1,0 +1,39 @@
+{
+  "schema": "furnace-cleanup-failure-controls-v1",
+  "recorded_date": "2026-11-28",
+  "before_source_commit": "3cac2b9b9118d0e20d1fa2895902c5925f304b11",
+  "scope": "Actual disposable filesystem operations with injected Docker failures; actual CLI subprocess with Docker absent from PATH; no Docker contact or inference",
+  "source_sha256": "c18332441c7603cff093bd5a2eb566f892126ee4d97d5d682a6115d8e0b53ac2",
+  "tests_sha256": "a18d785439160d7a95d423620aa9a111ec52765bf426967d0920331eae5989f9",
+  "runs": [
+    {
+      "phase": "before",
+      "selection": "test_serving_cleanup.py -k keeps_actual_weights or cleanup_cli",
+      "tests": 8,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "test_failed_docker_cleanup_keeps_actual_weights_and_skips_images[False-inspection]",
+        "test_failed_docker_cleanup_keeps_actual_weights_and_skips_images[False-recovery]",
+        "test_failed_docker_cleanup_keeps_actual_weights_and_skips_images[True-inspection]",
+        "test_failed_docker_cleanup_keeps_actual_weights_and_skips_images[True-recovery]",
+        "test_cleanup_cli_reports_docker_failure[dry-run]",
+        "test_cleanup_cli_reports_docker_failure[execute]",
+        "test_cleanup_cli_reports_pinned_image_removal_failure"
+      ]
+    },
+    {
+      "phase": "after",
+      "selection": "test_serving_cleanup.py and test_desktop_cleanup.py",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    }
+  ],
+  "real_model_inference": false,
+  "real_cache_modified": false,
+  "publication_authorized": false
+}
