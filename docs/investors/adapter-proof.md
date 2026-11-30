@@ -118,3 +118,8 @@ API/export records. First determine whether the adapter/dependency code needs fi
 no Furnace patch has been established as necessary or made during this timebox.
 Keep the frozen December 4 candidate unchanged. No GPU run, spending, deployment,
 image publication, outside participant or human comprehension is claimed.
+
+Later read-only Docker queries returned a daemon error and then timed out. The
+[verification note](verification.md#later-local-host-health--unresolved-not-assigned-as-root-cause)
+separates that host-health blocker from the unexplained earlier load failure and
+from the trial's original cleanup observations. No fresh current cleanup claim.
