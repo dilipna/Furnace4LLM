@@ -14,33 +14,28 @@ his personal clean-account report as a condition for merging. Independent consum
 testing and human comprehension remain unverified. [Authorization and integration record](integration-2026-11-29.md).
 Publication still needs a separate message naming the final installer's exact SHA-256.
 
-## Provisional preview — not final dual-journey acceptance
+## Frozen final-source candidate — machine acceptance complete
 
-`Furnace-0.1.0-9598d6d83beb-windows-x64.exe`, exact source
-`9598d6d83beb25f7a372d6bf3f1299f4e9e7c5b3`, is an unsigned preview.
-[Exact artifact and installed acceptance](installer-verification/candidate-9598d6d/README.md).
-9598d6d now has developer-installed Studio acceptance and a separate
-[real CPU document journey](installer-verification/candidate-9598d6d/document-2026-11-28/README.md).
-Its 42-case document trial retained 37 rule passes and 5 failures; this is not human
-comprehension or acceptance of a future rebuilt installer. Researcher Studio remains the product front door;
-the document example stays accessible without changing that positioning.
-After final source integration, build one new frozen installer and accept **both**
-private documents and Studio Qwen/Granite on those exact bytes. Historical/source/
-scripted document checks cannot substitute for installed real-model acceptance.
+All five approved integration PRs are merged. Main is
+`d3d683684e6c48be435c507be70efface5274523`; Ubuntu, saved evidence and Windows
+checks passed on that exact source. The unsigned installer SHA-256 is
+`cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2`.
 
-| Deliverable | Executed evidence | Boundary |
-| --- | --- | --- |
-| Document example journey | Provisional installed CPU suite/browser checks executed; final rebuild acceptance outstanding | Summary/question, correctness against the source, receipt/limits, protection and clear/navigation must be exercised on the final binary |
-| Researcher website and Studio | CI-built site; download/hash, navigation, mobile/theme and installed home | Local preview; public hosting remains recorded-only |
-| Assessment and free kit | Actual export → browser import → API save → re-export; installed UI ZIP download | Metadata inspection is not model execution or compatibility |
-| Model serving and security controls | Exact installed Qwen and Granite CPU journeys | Two pinned recipes on one Windows/Docker machine |
-| Evaluation and reproducibility | Qwen 11/12, Granite 7/12 quality rules; both 12/12 repeat/relaunch output equality | Wrong answers remain; equality is not correctness |
-| Monitoring, recovery and export | Container failure, explicit restart, hard Studio crash/reopen, metrics, manifest export | Single-user local operation; no remote alerting or hosted failover |
-| Self-contained Windows installation | Current-account install, bundled interpreter, application PATH without developer tools, uninstall | Independent account, SmartScreen and interactive choices still need people |
+One actual installation of those bytes passed both technical journeys on November 30:
+starter-kit round trip, Studio Qwen/Granite CPU lifecycle/crash recovery and the real
+CPU document suite/browser journey. Quality failures remain: Qwen 11/12, Granite 7/12,
+documents 38/42. Both Studio models repeated 12/12 outputs after relaunch.
+[Raw records, screenshots, exact workflow links, reproduction and limitations](installer-verification/candidate-d3d6836/README.md).
+The result is `machine_evidence_consistent`, **not human acceptance or publication approval**.
+No new GPU, cold download or independent-account result is claimed.
 
-Custom models require a reviewed adapter/dependency image or compatible local server
-and task-specific cases. Folder inspection does not automatically support an architecture.
-This candidate has fresh CPU acceptance; earlier GPU records keep their original source.
+### Historical provisional preview
+
+The earlier unsigned 9598d6d preview and its 37/42 document trial remain unchanged:
+[Studio evidence](installer-verification/candidate-9598d6d/README.md),
+[document evidence](installer-verification/candidate-9598d6d/document-2026-11-28/README.md).
+They do not substitute for the final-source evidence above. The original pilot ZIP
+also remains historical; never relabel its bytes as this frozen candidate.
 
 ## Remaining delivery gates
 
@@ -50,9 +45,9 @@ This candidate has fresh CPU acceptance; earlier GPU records keep their original
 | Comprehension | Explain purpose, free/proposed service, fixture/inference, requirements and next action without implementation coaching | Owner and unfamiliar participant |
 | Interactive retention | Observe agreed keep/delete choices in a test account; never delete live project data for the test | Owner/participant |
 | Linux gate | Hosted Ubuntu CI on each exact head is accepted for this release; retain the local diagnostic separately | Maintainer; do not change Docker Desktop settings |
-| Distribution review | Root-notice packaging omission corrected with regression/installed smoke checks; [installed notice inventory available](distribution-notices/installed-9d0a08e/README.md); review terms, draft policies and unsigned-preview disclosure | Owner; [packaging evidence](distribution-notices/README.md) |
-| Integration | Apply the revised automated technical gate, then integrate #18 → #19 → #20, then #15/#16; preserve ancestry, retarget and verify exact green heads; keep main green | Owner approved November 29 |
-| Final frozen installer | Rebuild, repeat both installed journeys on the exact bytes, then run the [record consistency check](final-acceptance.md); replacements repeat both | Maintainer, with human checks separate |
+| Distribution review | Root-notice packaging omission corrected with regression/installed smoke checks; [final installed notice inventory available](installer-verification/candidate-d3d6836/notices/inventory.json); review terms, draft policies and unsigned-preview disclosure | Owner; [packaging evidence](distribution-notices/README.md) |
+| Integration | Complete: #18 → #19 → #20 → #15 → #16, normal merges and exact-head/main checks | [Integration record](integration-2026-11-29.md) |
+| Final frozen installer | Complete: d3d6836 exact-byte installed CPU journeys and consistency check; replacements repeat both | [Final machine evidence](installer-verification/candidate-d3d6836/README.md); human checks separate |
 | Publication | Separately approve the exact artifact/hash and recorded-only site after selected gates pass | Owner explicit approval |
 | Future operated service | Proposal only; not a December 4 release gate or implemented offering | Coming later |
 
@@ -66,9 +61,9 @@ The original November 24 walkthrough is unchanged.
   by the owner. Tests/thresholds remain unchanged. The local Docker-contained Python
   runner's loopback limitation remains a [retained diagnostic](local-linux-verification/README.md),
   not a pass and not a blocker requiring Docker Desktop changes for this release.
-- Frozen-candidate [Python/web/image](https://github.com/dilipna/Furnace4LLM/actions/runs/46040961684),
-  [Windows](https://github.com/dilipna/Furnace4LLM/actions/runs/46040961559) and
-  [saved evidence](https://github.com/dilipna/Furnace4LLM/actions/runs/46040961640)
+- Final frozen-candidate [Python/web/image](https://github.com/dilipna/Furnace4LLM/actions/runs/46310203019),
+  [Windows](https://github.com/dilipna/Furnace4LLM/actions/runs/46310279776) and
+  [saved evidence](https://github.com/dilipna/Furnace4LLM/actions/runs/46310203048)
   checks are separate from checks on later documentation/verification heads.
 - If the compiled candidate changes, repeat the installed-interpreter procedure in
   [Windows operations](../operations/windows-download.md#real-installed-model-validation).

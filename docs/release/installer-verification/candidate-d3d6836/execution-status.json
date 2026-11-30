@@ -1,0 +1,59 @@
+{
+  "schema": "furnace-private-acceptance-execution-v1",
+  "source_commit": "d3d683684e6c48be435c507be70efface5274523",
+  "installer_sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+  "phases": [
+    {
+      "phase": "installed-smoke",
+      "started_at": "2026-11-30T05:07:39.311353+00:00",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 15.0
+    },
+    {
+      "phase": "qwen-cpu",
+      "started_at": "2026-11-30T05:07:54.320129+00:00",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 53.02
+    },
+    {
+      "phase": "granite-cpu",
+      "started_at": "2026-11-30T05:08:47.355088+00:00",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 44.69
+    },
+    {
+      "phase": "everyday-cpu",
+      "started_at": "2026-11-30T05:09:32.063692+00:00",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 298.12
+    },
+    {
+      "phase": "document-browser",
+      "started_at": "2026-11-30T05:14:30.212515+00:00",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 63.92
+    },
+    {
+      "phase": "installed-notices",
+      "started_at": "2026-11-30T05:15:34.158715+00:00",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 2.26
+    },
+    {
+      "phase": "record-consistency",
+      "started_at": "2026-11-30T05:15:36.441039+00:00",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 0.23
+    }
+  ],
+  "status": "machine_evidence_consistent",
+  "human_acceptance": false,
+  "publication_authorized": false
+}

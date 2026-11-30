@@ -1,0 +1,8 @@
+{
+  "human_interactive_choices_verified": false,
+  "registration_removed": true,
+  "uninstaller_exit_code": 0,
+  "app_removed": true,
+  "silent_defaults_only": true,
+  "weight_cleanup_requested": false
+}
