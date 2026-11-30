@@ -1,0 +1,10 @@
+import json,subprocess,time
+from pathlib import Path
+from datetime import datetime,timezone
+root=Path(__file__).resolve().parent
+image=json.loads((root/'result.json').read_text())["image"]
+command=['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--user','65532:65532','--memory','3072m','--cpus','4','--pids-limit','256','--tmpfs','/tmp:rw,noexec,nosuid,size=64m','--mount',f'type=bind,src={root/"adapter"},dst=/adapter,readonly','--mount',f'type=bind,src={root/"model"},dst=/weights,readonly',image,'python','-I','-c','import sys;sys.path.insert(0,"/adapter");from researcher_adapter import ResearcherModel;m=ResearcherModel();m.load("/weights");print("LOAD_COMPLETED")']
+start=time.monotonic();r=subprocess.run(command,capture_output=True,text=True,timeout=240)
+(root/'direct-load.log').write_text(r.stdout+r.stderr,encoding='utf-8')
+(root/'direct-load.json').write_text(json.dumps({'schema':'furnace-adapter-load-diagnostic-v1','recorded_at':datetime.now(timezone.utc).isoformat(),'scope':'Dependency/adapter-only load in isolated Docker; no Furnace server, no inference, no GPU','command':command,'exit_code':r.returncode,'seconds':time.monotonic()-start,'stdout':r.stdout,'stderr':r.stderr},indent=2)+'\n',encoding='utf-8')
+print('Exit',r.returncode);print(r.stdout);print(r.stderr[-3000:])

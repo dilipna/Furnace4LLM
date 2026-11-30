@@ -1,0 +1,4 @@
+torch @ https://download.pytorch.org/whl/cpu/torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl
+transformers==4.51.3
+safetensors==0.5.3
+numpy==2.2.6

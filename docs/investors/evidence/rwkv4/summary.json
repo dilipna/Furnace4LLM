@@ -1,0 +1,23 @@
+{
+  "schema": "furnace-researcher-trial-summary-v1",
+  "complete": true,
+  "planned_cases": 12,
+  "passed": 3,
+  "failed": 9,
+  "repeat_identical": 12,
+  "restart_identical": 12,
+  "folder_to_first_evaluation_minutes": 8.065366666666524,
+  "folder_to_stop_minutes": 11.605483333333298,
+  "initial_recorded_investigation_to_first_evaluation_minutes": 10.803899999999945,
+  "timing_limits": "Maintainer-run researcher-style integration, not an outside user onboarding time; overlapping downloads/builds are included, not summed. Early repository review before investigation clock was not timed. Optional later control probe excluded from folder-to-stop interval.",
+  "furnace_changes_required": false,
+  "human_participant": false,
+  "new_gpu_run": false,
+  "model_recommended_as_assistant": false,
+  "qualification_status": "mixed; later Studio load failure remains unexplained",
+  "successful_serving_launches": 3,
+  "failed_serving_launches": 1,
+  "later_control_launch_completed": false,
+  "standalone_dependency_load_exit_code": 0,
+  "platform_failure_cause": "undetermined; no Furnace fix established or applied"
+}
