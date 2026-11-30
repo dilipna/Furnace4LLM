@@ -70,3 +70,20 @@ entirely under `docs/investors/`; fresh checks target the synchronized head.
 The failed run remains evidence; it was not assigned to flaky infrastructure or
 rerun unchanged until green. Any preview binary built by this draft's CI is not
 the accepted frozen d3d6836 installer and is not selected for release.
+
+### Later local host health — unresolved, not assigned as root cause
+
+After the completed trial and separate load diagnostic, a read-only
+`docker ps --filter ancestor=furnace-researcher-rwkv4:experiment` query returned
+Docker Desktop Linux engine HTTP 500. Subsequent `subprocess.run(..., timeout=30)`
+queries each timed out: all containers with `furnace.managed.workspace` labels,
+containers using the experiment image, and networks with that workspace label.
+No Docker Desktop restart, settings change or further model trial was performed.
+
+The earlier lifecycle/control records reported empty scoped resources and the
+standalone `docker run --rm` load exited successfully. These later host queries
+do **not** freshly verify current cleanup. There is no evidence establishing that
+the later daemon problem caused the earlier `server_load_failed`; keep both
+uncertainties. Restore/observe host health before any further local qualification.
+The frozen source and original EXE hash were rechecked unchanged; hosted CI is
+independent of this local Docker state.
