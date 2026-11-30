@@ -18,7 +18,12 @@ the proposed operated service is coming later.”**
   No driver, Docker setting or model experiment is part of the presentation.
 - Use synthetic inputs only. Keep session URLs, launch keys and Docker environment
   inspection off screen. Have the exported evidence folder ready.
-- For the prepared local control folder, double-click `Open-Furnace-Demo.cmd`.
+- Before opening the app, run `Check-Demo-Ready.cmd` from the prepared local control
+  folder. It checks accepted bytes, saved configuration/cases, cached weight hashes,
+  Docker/resources/images and leftover demo resources without starting a model.
+  A pass is a prerequisite snapshot, not an inference test or future guarantee.
+  Missing resources report a blocker; no downloads, resets, cleanup or settings changes.
+- Then double-click `Open-Furnace-Demo.cmd`.
   It opens the installed desktop app on the dedicated workspace; it does not start
   a model. Keep the small Furnace app window available for Quit.
 - Select the retained Qwen project. Its recipe/cases are saved. If setting up a new
@@ -75,3 +80,5 @@ No outside-user comprehension, traction, public distribution or operated SaaS is
 established by this solo demonstration. No public release is required for December 4.
 
 [Executed installed rehearsal, screenshots and retained harness failures](../release/installer-verification/candidate-d3d6836/solo-2026-11-30/README.md).
+
+[Presentation-day check evidence and current owner sheet](../release/installer-verification/candidate-d3d6836/solo-2026-11-30/readiness/README.md).

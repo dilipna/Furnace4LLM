@@ -1,0 +1,13 @@
+{
+  "schema": "furnace-frozen-gui-evidence-review-v1",
+  "verification_kind": "Read existing exact-frozen-build hosted log; not new local GUI execution",
+  "workflow": {
+    "conclusion": "success",
+    "headSha": "d3d683684e6c48be435c507be70efface5274523",
+    "url": "https://github.com/dilipna/Furnace4LLM/actions/runs/46310279776"
+  },
+  "matched_execution_lines": [
+    "installed-app\tUNKNOWN STEP\t2026-11-29T21:08:23.0417868Z Actual installer window captured; installed app opened and closed through WM_CLOSE; lease released."
+  ],
+  "installer_sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2"
+}

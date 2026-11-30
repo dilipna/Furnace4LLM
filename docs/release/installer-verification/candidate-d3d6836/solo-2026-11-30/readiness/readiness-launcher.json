@@ -1,0 +1,7 @@
+{
+  "schema": "furnace-solo-readiness-launcher-v1",
+  "execution": "Actual Check-Demo-Ready.cmd invocation; bundled interpreter, no model inference",
+  "exit_code": 0,
+  "stdout": "READY - prerequisites passed; inference is still a separate live step.\n  PASS: accepted installer hash and installed build identity\n  PASS: saved recipe and twelve reference cases unchanged\n  PASS: cached weights fully hashed without moving or modifying them\n  PASS: Linux Docker, resources, pinned images and no leftover demo resources\nOpen-Furnace-Demo.cmd, approve Start in Studio, then follow START-HERE.txt.\nPress any key to continue . . . \n",
+  "stderr": ""
+}
