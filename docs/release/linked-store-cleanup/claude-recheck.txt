@@ -1,0 +1,10 @@
+SOURCE REVIEW ONLY; Claude did not execute tests.
+
+The guard addresses the proven defect: a junction at the `artifacts` root is caught by `artifacts.is_symlink() or artifacts.is_junction()` and raises before any Docker/deletion action, so the reproduced root-redirection of the nested external blobs file is refused. Ordering (inside the lease, pre-Supervisor) is correct.
+
+Remaining concerns, not defects:
+- Coverage is only the root plus top-level `STORE_PARTS`. A junction at an *intermediate* directory (below root, above a part) or deeper within a part's subtree isn't checked — if such redirection is reachable it would slip through. The reproduced case doesn't prove that, so treat it as an open question, not a failure.
+- `is_junction()` requires Python 3.12+; confirm that's the floor.
+- Confirm `STORE_PARTS` enumerates every externally-materializable store path.
+
+The disproven LEAF claim is correctly not relied upon here. For the single reproduced case, the patch is sufficient.

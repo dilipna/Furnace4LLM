@@ -1,0 +1,8 @@
+{
+  "url": "http://127.0.0.1:4108/scans/",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "directory_listing": true,
+  "has_main": false,
+  "scope": "Read-only request against the current local static export; no longer linked by Earlier work"
+}

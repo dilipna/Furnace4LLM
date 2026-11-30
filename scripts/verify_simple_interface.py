@@ -6,6 +6,7 @@ import argparse
 import faulthandler
 import gc
 import json
+import re
 import secrets
 import shutil
 import socket
@@ -14,106 +15,21 @@ import tempfile
 import threading
 import time
 import urllib.request
+import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import uvicorn
+from furnace.starter import export_starter
 from furnace_api.studio import create_app
 from playwright.sync_api import expect, sync_playwright
 from studio_connector_checks import verify_connector
+from verify_download_site import verify_site
 
 
 def public_journey(site: str, channel: str | None, screenshots: Path) -> dict:
-    errors = []
-    writes = []
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel=channel)
-        context = browser.new_context(viewport={"width": 1440, "height": 1000})
-        page = context.new_page()
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on(
-            "request",
-            lambda request: writes.append(request.url) if request.method == "POST" else None,
-        )
-        try:
-            page.goto(site, wait_until="networkidle", timeout=120000)
-            expect(
-                page.get_by_role("heading", name="What would you like to build?")
-            ).to_be_visible()
-            page.screenshot(path=str(screenshots / "public-home-desktop.png"), full_page=True)
-            search = page.get_by_label("Search Furnace setup help")
-            search.fill("install")
-            search.press("Enter")
-            expect(
-                page.get_by_role("region", name="Setup help results").get_by_role(
-                    "link", name="Set up Furnace", exact=False
-                )
-            ).to_be_visible()
-            search.fill("no-such-guide-987654")
-            search.press("Enter")
-            expect(page.get_by_role("status")).to_contain_text("No matching guides")
-            search.fill("")
-            expect(page.get_by_role("region", name="Setup help results")).to_have_count(0)
-            page.set_viewport_size({"width": 390, "height": 844})
-            page.reload(wait_until="networkidle")
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.screenshot(path=str(screenshots / "public-home-mobile.png"), full_page=True)
-            toggle = page.get_by_role("button", name="Toggle navigation")
-            toggle.click()
-            expect(toggle).to_have_attribute("aria-expanded", "true")
-            page.get_by_role("navigation", name="Main navigation").get_by_role(
-                "link", name="Get started", exact=True
-            ).click()
-            expect(
-                page.get_by_role("heading", name="Your first workspace, one step at a time.")
-            ).to_be_visible()
-            expect(toggle).to_have_attribute("aria-expanded", "false")
-            page.get_by_label("Linux", exact=True).check()
-            for label in ("Git", "Python 3.12", "uv", "Internet access for the first installation"):
-                page.get_by_label(label, exact=True).check()
-            expect(page.get_by_text("Your checklist is complete.", exact=False)).to_be_visible()
-            page.get_by_label("macOS", exact=True).check()
-            expect(
-                page.get_by_text("macOS onboarding has not been verified.", exact=False)
-            ).to_be_visible()
-            # Test browser-local success/denial paths without reading/writing the user's OS clipboard.
-            page.evaluate("""() => {
-              Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{
-                writeText:async text => { window.copiedFurnaceCommands = text; }
-              }});
-            }""")
-            page.get_by_role("button", name="Copy commands").click()
-            expect(page.get_by_role("status")).to_contain_text("Commands copied")
-            commands = page.evaluate("window.copiedFurnaceCommands")
-            assert commands.startswith("git clone https://github.com/dilipna/Furnace4LLM.git\n")
-            assert commands.endswith("uv run furnace studio")
-            page.evaluate(
-                "() => { navigator.clipboard.writeText = async () => { throw new Error('denied'); }; }"
-            )
-            page.get_by_role("button", name="Copy commands").click()
-            expect(page.get_by_role("status")).to_contain_text("Copy is unavailable")
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.screenshot(path=str(screenshots / "setup-mobile.png"), full_page=True)
-            for route, expected in [
-                ("/pricing", "Start with the free workspace."),
-                ("/research", "Same runbook."),
-                ("/demo", "Everything on this page is a recording, not a live run."),
-            ]:
-                page.goto(site + route, wait_until="networkidle", timeout=120000)
-                expect(page.get_by_text(expected, exact=False).first).to_be_visible()
-            assert not errors, errors
-            assert not writes, "Public setup/search unexpectedly sent POST requests"
-            return {
-                "engine": browser.version,
-                "desktop_mobile": "passed",
-                "help_search": "matched_unmatched_and_clear",
-                "navigation": "passed",
-                "prerequisites": "self_report_not_machine_verification",
-                "clipboard": "browser_local_success_denial_stubs; OS_clipboard_not_tested",
-                "public_post_requests": 0,
-            }
-        finally:
-            browser.close()
+    """Use the same current-product assertions as the hosted download-site check."""
+    return verify_site(site, screenshots / "public-site.json", screenshots, browser_channel=channel)
 
 
 def studio_journey(channel: str | None, screenshots: Path) -> dict:
@@ -126,6 +42,10 @@ def studio_journey(channel: str | None, screenshots: Path) -> dict:
             raise AssertionError("The metadata/connector journey must not contact Docker")
 
         app.state.runtime.manager._docker = no_docker
+        app.state.runtime.manager.readiness = lambda: {
+            "status": "unavailable",
+            "reason": "test_no_docker",
+        }
         app.state.managed.supervisor._docker = no_docker
         app.state.managed.supervisor.daemon = lambda: {
             "status": "unavailable",
@@ -173,6 +93,13 @@ def studio_journey(channel: str | None, screenshots: Path) -> dict:
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(channel=channel)
                 page = browser.new_page(viewport={"width": 1440, "height": 1000})
+                server_errors = []
+                page.on(
+                    "response",
+                    lambda response: (
+                        server_errors.append(response.status) if response.status >= 500 else None
+                    ),
+                )
                 try:
                     page.goto(base + "/#session=" + token)
                     expect(
@@ -204,6 +131,81 @@ def studio_journey(channel: str | None, screenshots: Path) -> dict:
                         item for item in saved_projects if item.get("origin") == "guided_example"
                     )
                     assert guided["evaluation"] is None
+                    with page.expect_download() as exported:
+                        page.locator("#download").click()
+                    archive_path = exported.value.path()
+                    assert archive_path is not None
+                    with zipfile.ZipFile(archive_path) as archive:
+                        assert archive.namelist()
+                    # The second project must survive workspace/model navigation and
+                    # reload. A missing explicit identity must not pick the first.
+                    page.goto(base + "/?project=" + guided["id"] + "#session=" + token)
+                    expect(page.locator("#project-title")).to_have_text(guided["name"])
+                    expect(page).not_to_have_url(re.compile("#session"))
+                    page.locator("#model-workspace-link").click()
+                    expect(page.locator("#model-project")).to_have_value(guided["id"])
+                    page.goto(base + "/model?project=" + guided["id"] + "#session=" + token)
+                    expect(page.locator("#model-project")).to_have_value(guided["id"])
+                    expect(page).not_to_have_url(re.compile("#session"))
+                    page.reload(wait_until="networkidle")
+                    expect(page.locator("#model-project")).to_have_value(guided["id"])
+                    page.get_by_role("link", name="Back to workspace", exact=False).click()
+                    expect(page.locator("#project-title")).to_have_text(guided["name"])
+                    page.goto(base + "/model?project=deleted-project")
+                    expect(page.locator("#model-notice")).to_contain_text("unavailable")
+                    expect(page.locator("#model-project")).to_have_value("")
+                    expect(page.locator("#model-workspace")).not_to_be_visible()
+                    page.reload(wait_until="networkidle")
+                    expect(page.locator("#model-project")).to_have_value("")
+                    expect(page.locator("#model-workspace")).not_to_be_visible()
+                    # Run the actual CLI kit -> browser parser -> saved API cases ->
+                    # UI kit export round trip, not a hand-authored imitation.
+                    cli_kit = root / "cli-kit"
+                    export_starter(model, cli_kit)
+                    page.goto(base + "/?project=" + project["id"])
+                    page.locator('[data-view="evaluations"]').click()
+                    page.locator("#case-import-file").set_input_files(
+                        cli_kit / "evaluation-cases.example.jsonl"
+                    )
+                    expect(page.locator("#case-import-status")).to_contain_text(
+                        "cases ready for review"
+                    )
+                    page.locator("#case-import-save").click()
+                    expect(page.locator("#notice")).to_contain_text("saved")
+                    imported = api(f"projects/{project['id']}")
+                    assert isinstance(imported, dict)
+                    assert imported["cases"][0]["scoring"]["number"] == 180
+                    assert imported["cases"][0]["status"] == "not_run"
+                    assert imported["model_endpoint"]["evaluation"] is None
+                    page.locator('[data-view="overview"]').click()
+                    with page.expect_download() as roundtrip:
+                        page.locator("#download").click()
+                    with zipfile.ZipFile(roundtrip.value.path()) as archive:
+                        exported_case = json.loads(archive.read("evaluation-cases.example.jsonl"))
+                        assert exported_case == imported["cases"][0]
+                    api(
+                        f"projects/{project['id']}/contract",
+                        "PUT",
+                        {"notes": "Reviewed test interface"},
+                    )
+                    api(
+                        f"projects/{project['id']}/plan",
+                        "PUT",
+                        {
+                            "compute": "customer",
+                            "memory_gb": 2,
+                            "timeout_seconds": 30,
+                            "log_retention_days": 7,
+                        },
+                    )
+                    page.reload(wait_until="networkidle")
+                    expect(page.locator("#next-action")).to_have_text("Open model infrastructure →")
+                    page.locator("#next-action").click()
+                    expect(page.locator("#model-project")).to_have_value(project["id"])
+                    current = api(f"projects/{project['id']}")
+                    assert isinstance(current, dict)
+                    assert current["evaluation"] is None
+                    page.goto(base + "/?project=" + guided["id"])
                     expect(page.locator("#capabilities")).not_to_be_visible()
                     page.locator(".assessment-details > summary").click()
                     expect(page.locator("#capabilities > *")).to_have_count(6)
@@ -213,6 +215,7 @@ def studio_journey(channel: str | None, screenshots: Path) -> dict:
                         path=str(screenshots / "studio-workspace-desktop.png"), full_page=True
                     )
                     print("Studio metadata and guided example saved", flush=True)
+                    assert not server_errors, server_errors
                     api(f"projects/{project['id']}", "DELETE")
                     assert (model / "research.py").is_file()
                     page.set_viewport_size({"width": 390, "height": 844})
@@ -255,6 +258,10 @@ def studio_journey(channel: str | None, screenshots: Path) -> dict:
                 "welcome_project_disclosure": "passed",
                 "metadata_project_and_guided_example": "actual_API_persistence_no_execution",
                 "docker_calls": 0,
+                "starter_kit_ui_download": "actual_zip_downloaded_and_opened",
+                "cli_kit_cases": "exported_parsed_saved_and_reexported_through_UI; not_run",
+                "project_handoff": "second_project_preserved_across_navigation_and_reload; missing_refused",
+                "researcher_next_action": "real_model_workspace_without_fixture_execution; setup_persisted_via_API",
                 "managed_selection": "persisted_without_consent_download_or_execution; advanced_values_preserved",
                 "hardware_catalog": "mocked_unavailable; no_machine_compatibility_claim",
                 "connector": result,
