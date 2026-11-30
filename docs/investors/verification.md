@@ -57,3 +57,16 @@ directly. Every new raw artifact is pinned to its first evidence commit in prove
 Fresh hosted checks on the updated draft are separate from frozen-binary acceptance.
 The earlier online-source bot-challenge failure remains unresolved; offline passes
 and model execution do not establish current live-link verification.
+
+### Draft synchronization after inspecting a hosted failure
+
+The updated draft's [Windows run](https://github.com/dilipna/Furnace4LLM/actions/runs/46373792555)
+failed before compilation: `scripts/install_compiler.ps1` was absent from the old
+draft head, while the current workflow invoked it. The failed log was inspected.
+Frozen main already contains the script. A normal merge of unchanged main d3d6836
+into this draft (`31f0bf4d13b55d585e537aaf43620c2f301a65c9`) resolved that branch synchronization gap without
+rewriting history, editing CI or changing main. The resulting child-only diff is
+entirely under `docs/investors/`; fresh checks target the synchronized head.
+The failed run remains evidence; it was not assigned to flaky infrastructure or
+rerun unchanged until green. Any preview binary built by this draft's CI is not
+the accepted frozen d3d6836 installer and is not selected for release.
