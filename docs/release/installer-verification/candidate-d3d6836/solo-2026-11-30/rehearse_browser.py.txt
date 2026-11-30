@@ -1,0 +1,47 @@
+import contextlib,json,subprocess,sys
+from pathlib import Path
+import httpx
+from playwright.sync_api import sync_playwright,expect
+ROOT=Path(__file__).resolve().parents[2];OUT=Path(__file__).parent;APP=ROOT.parent/"Furnace-demo-app-d3d6836";CONTROL=ROOT.parent/"Furnace-solo-demo-control"
+identity=json.loads((CONTROL/"demo-identity.json").read_text());pid=identity["project_id"]
+child=subprocess.Popen([str(APP/"runtime/python.exe"),"-I",str(ROOT/"scripts/installed_probe.py"),str(APP),identity["workspace"],str(Path.home()/".furnace/artifacts")],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+record={"schema":"furnace-solo-installed-browser-rehearsal-v1","source_commit":identity["source_commit"],"installer_sha256":identity["installer_sha256"],"completed":False,"human_comprehension":False,"checks":{}};checks=record["checks"];token=""
+try:
+ ready=json.loads(child.stdout.readline());token=ready["token"]
+ with httpx.Client(base_url=ready["url"],headers={"x-furnace-session":token},timeout=180,trust_env=False) as api,sync_playwright() as p:
+  browser=p.chromium.launch();page=browser.new_page(viewport={"width":1440,"height":1050});errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+  try:
+   page.goto(ready["url"]+"/model?project="+pid+"#session="+token)
+   expect(page.locator("#model-project")).to_have_value(pid)
+   page.locator("#managed-consent").check();expect(page.locator("#managed-start")).to_be_enabled()
+   with page.expect_response(lambda r:r.url.endswith("/managed/start"),timeout=180000) as started:page.locator("#managed-start").click()
+   checks["ui_started_real_installed_model"]=started.value.status==200 and started.value.json()["status"]=="ready";assert checks["ui_started_real_installed_model"]
+   page.locator('#model-prompt-form textarea').fill('What is 17 + 25? Reply with only the number.')
+   with page.expect_response(lambda r:r.url.endswith('/model/predict'),timeout=180000) as predicted:page.locator('#model-prompt-form button').click()
+   reply=predicted.value.json();record["prediction"]=reply;expect(page.locator('#model-output')).to_contain_text(reply['output'])
+   checks['actual_ui_prediction']=predicted.value.status==200 and bool(reply['output']);assert checks['actual_ui_prediction']
+   page.locator('#endpoint-checks summary').click()
+   with page.expect_response(lambda r:r.url.endswith('/model/evaluate'),timeout=180000) as evaluated:page.locator('#model-evaluate').click()
+   endpoint=evaluated.value.json()['model_endpoint'];record['evaluation']=endpoint['evaluation'];record['reproducibility']=endpoint['reproducibility']
+   checks['ui_evaluated_all_cases']=endpoint['evaluation']['status']=='completed' and len(endpoint['evaluation']['results'])==12;assert checks['ui_evaluated_all_cases']
+   page.locator('#managed-observe-refresh').click();expect(page.locator('#managed-observe')).to_be_visible();expect(page.locator('#managed-observe')).to_contain_text('running true',timeout=30000)
+   checks['ui_health_metrics_logs_visible']=True
+   page.screenshot(path=str(OUT/'live-model-browser.png'),full_page=True)
+   with page.expect_download() as exported:page.locator('#model-export').click()
+   exported.value.save_as(CONTROL/'live-browser-evidence.zip');checks['ui_export_download']=True
+   with page.expect_response(lambda r:r.url.endswith('/managed/stop'),timeout=60000) as stopped:page.locator('#managed-stop').click()
+   checks['ui_stopped_model']=stopped.value.status==200 and stopped.value.json()['status']=='stopped';assert checks['ui_stopped_model']
+   page.reload();expect(page.locator('#model-project')).to_have_value(pid)
+   state=api.get(f'/api/projects/{pid}/managed').json();checks['reload_kept_project_without_starting']=state['status']=='stopped';assert checks['reload_kept_project_without_starting']
+   page.screenshot(path=str(OUT/'stopped-model-browser.png'),full_page=True)
+   checks['no_browser_errors']=not errors;record['browser_errors']=[e.replace(token,'<redacted>') for e in errors];assert not errors
+  finally:
+   with contextlib.suppress(Exception):api.post(f'/api/projects/{pid}/managed/stop')
+   browser.close()
+except Exception as e:record['error']={'type':type(e).__name__,'detail':str(e).replace(token,'<redacted>') if token else type(e).__name__}
+finally:
+ with contextlib.suppress(Exception):child.stdin.write('quit\n');child.stdin.flush()
+ stdout,stderr=child.communicate(timeout=180);checks['quit_and_lease_released']=child.returncode==0 and '"lease_released": true' in stdout
+ record['completed']=all(checks.values()) and len(checks)==8 and 'error' not in record
+ (OUT/'browser.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'completed':record['completed'],'checks':checks,'error':record.get('error')},indent=2));raise SystemExit(0 if record['completed'] else 1)

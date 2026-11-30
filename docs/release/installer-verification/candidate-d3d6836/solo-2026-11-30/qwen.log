@@ -1,0 +1,35 @@
+Validating qwen2.5-0.5b-instruct-q8_0 on cpu; workspace C:\Users\Dilip\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-solo-demo-workspace
+  ok   selection saved
+  ok   images pulled and weights verified
+  ok   server ready
+  ok   connected automatically
+  ok   container hardened
+  ok   per-launch key generated
+  ok   server refuses requests without the key
+  ok   model network has no internet route
+  ok   real completion returned
+  ok   evaluation 1 completed every case
+  ok   evaluation 2 completed every case
+  ok   second run reproduced every output
+  ok   server metrics collected
+  ok   server log omits prompt text
+  ok   server log omits the key
+  ok   crash interrupts the run with an error, never a pass
+  ok   server exit detected and recorded
+  ok   no hidden retry after the crash
+  ok   crashed server cleaned up
+  ok   explicit restart ready
+  ok   evaluation after restart completed
+  ok   outputs identical across server launches
+  ok   Docker-owned server outlives the crashed Studio
+  ok   reopen marks the launch interrupted
+  ok   reopen removed the orphaned containers
+  ok   reopen never reconnects by itself
+  ok   start after reopen ready
+  ok   exported manifest matches its recorded digest
+  ok   export omits keys
+  ok   database omits keys
+  ok   operations log omits keys
+  ok   operations log omits prompts
+  ok   stop removed every container
+Result: passed (0 failed checks) -> dist\solo-rehearsal-2026-11-30\qwen-cpu.json
