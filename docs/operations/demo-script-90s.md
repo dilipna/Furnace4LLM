@@ -3,6 +3,9 @@
 Status: **draft, not recorded or published**. Dilip records after the November 24
 walkthrough and review. This script contains no new execution results.
 
+For an unedited solo demonstration, use the [live sheet](solo-live-demo.md).
+Load the reference cases before starting the model.
+
 ## Before recording
 
 - Choose a reviewed source commit after the merge decisions. Record `git rev-parse HEAD`
@@ -33,8 +36,8 @@ state; preserve the full source recording and raw evidence separately.
 | --- | --- | --- |
 | 0–10 s | Studio; select pinned Qwen CPU recipe. | “Furnace takes a supported open-weight model and provides its local serving, evaluations, logs and recovery. Here I’m selecting Qwen in Studio.” |
 | 10–22 s | Review resource requests and consent; **Prepare (download and verify)**. Show verified state; label elapsed-time cut/cache state. | “I approve preparation. Furnace pulls the pinned image and checks the weights by SHA-256. This edit skips waiting; the caption shows whether the assets were cached.” |
-| 22–32 s | **Start server**; wait for ready; show health/metrics. | “Start is a separate action. The model runs in a non-root, read-only container on an internal network. Studio connects only when it is ready.” |
-| 32–47 s | **Load reference suite**, acknowledging replacement of project cases; **Run endpoint cases**. Show a completed baseline and an actual failed/unscored result if present. | “These are real model requests. The reference suite uses bounded rules, not a semantic judge. A failed answer stays visible.” |
+| 22–32 s | Load the reference suite before starting; **Start server**; wait for ready; show health/metrics. | “Start is a separate action. The model runs in a non-root, read-only container on an internal network. Studio connects only when it is ready.” |
+| 32–47 s | With the already-loaded cases, **Run endpoint cases**. Show a completed baseline and an actual failed/unscored result if present. | “These are real model requests. The reference suite uses bounded rules, not a semantic judge. A failed answer stays visible.” |
 | 47–61 s | Start a second batch; while it is running, kill the verified model container. Show interrupted batch/error and failed server state. | “Now I deliberately kill this model server during evaluation. Furnace records the interruption and keeps partial results. It does not silently restart or call the interrupted batch successful.” |
 | 61–78 s | **Start server** explicitly; wait for ready; **Run endpoint cases** again with identical configuration. | “I restart explicitly and rerun the same cases. The earlier interrupted attempt remains in history.” |
 | 78–90 s | Show actual reproducibility count/reference and export. | “Here is the actual output comparison with the completed attempt before the crash. Identical text means reproducibility, not correctness. The export retains the configuration, results and failures.” |

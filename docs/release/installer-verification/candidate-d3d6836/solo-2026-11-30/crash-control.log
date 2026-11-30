@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-dec4-candidate\dist\solo-rehearsal-2026-11-30\rehearse_control.py", line 31, in <module>
+    record["restart"]=studio.api("POST",f"projects/{pid}/managed/start",json={"consent":True}).json();assert record["restart"]["status"]=="ready"
+                                                                                                             ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'status'

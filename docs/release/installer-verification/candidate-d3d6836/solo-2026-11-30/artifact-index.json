@@ -1,0 +1,155 @@
+{
+  "schema": "furnace-solo-rehearsal-artifacts-v1",
+  "files": [
+    {
+      "file": "browser-final/browser.json",
+      "bytes": 10609,
+      "sha256": "cfd134c320a98af432d4072ca74f8cadb33cf594373dfc281dbb0fabe2e5aedc"
+    },
+    {
+      "file": "browser-final/live-model-browser.png",
+      "bytes": 366156,
+      "sha256": "3aef4e7b3f66c3b2f52b333b146d168ed2fdf8ffac8c428553319cd89c7e8a1b"
+    },
+    {
+      "file": "browser-final/stopped-model-browser.png",
+      "bytes": 197271,
+      "sha256": "6819bc1b32f4b6d5e6d25ba3e5a45e1a82c2b7dd92cd23ef8ce0288e86be859f"
+    },
+    {
+      "file": "browser-final.log",
+      "bytes": 413,
+      "sha256": "3c841af9b19f9574954ea2b355257072b50d014478e1ec55743982ab02bcc695"
+    },
+    {
+      "file": "browser.json",
+      "bytes": 10609,
+      "sha256": "baf42734f08cec33e4e6a63e92f8dcd1750ea8201755e7fffa33fd2c9b88df24"
+    },
+    {
+      "file": "browser.log",
+      "bytes": 414,
+      "sha256": "f6274bf0e5f1fc35ebe04119fbaa83d69d908489f01298d0dd12c31b42ee1392"
+    },
+    {
+      "file": "control-snapshots/Crash-DEMO-model.cmd.txt",
+      "bytes": 184,
+      "sha256": "313a0f1ef376779569f8ce7151d541fe0e3417fcafccee3fbe1b9d5c33483bd5"
+    },
+    {
+      "file": "control-snapshots/crash_demo.py.txt",
+      "bytes": 2489,
+      "sha256": "b35a95e77d4b3a5e8821e7f4906b0d548df9620dc348935677d3015b83d4ca75"
+    },
+    {
+      "file": "control-snapshots/demo-identity.json",
+      "bytes": 405,
+      "sha256": "802ab51e2e44d377747255d6d6f99e66d766d0361db07539fbf0254139cbc320"
+    },
+    {
+      "file": "control-snapshots/live-browser-evidence.zip",
+      "bytes": 21000,
+      "sha256": "50d2d994c5918fbb9cd9d5cfb03e8606256c27ce7e34a6cf4329259ef54cf76a"
+    },
+    {
+      "file": "control-snapshots/Open-Furnace-Demo.cmd.txt",
+      "bytes": 317,
+      "sha256": "c943ac535d1565a6d531b53717abae3f894812de2840ea2e52ccaf90a9b1cbeb"
+    },
+    {
+      "file": "control-snapshots/rehearsed-evidence.zip",
+      "bytes": 18213,
+      "sha256": "98a6115d6583025b65b6f0ff90a4c748ac27cea690a9bd2313d3eea2d7fb2836"
+    },
+    {
+      "file": "control-snapshots/START-HERE.txt",
+      "bytes": 2464,
+      "sha256": "edaf6c7aebaa4d79c54481cdfebb7a68ec26e0c034589bbcb7e10af4e9ba880c"
+    },
+    {
+      "file": "control-snapshots/test_crash_demo.py.txt",
+      "bytes": 1895,
+      "sha256": "06a0a419893e4790844cd1d0e6f3bdfdc54309461f65f4622712785cfa6ed8c4"
+    },
+    {
+      "file": "crash-control-02.json",
+      "bytes": 26972,
+      "sha256": "59fd708f3998b6a434a80e929ff85d2b63872079ddd3ab76e30929cba4d1cf24"
+    },
+    {
+      "file": "crash-control-02.log",
+      "bytes": 92,
+      "sha256": "ceb685cce32f9201003c1bce7b6dc23f5ae777eb0581dfe4c314e9dd1f86341c"
+    },
+    {
+      "file": "crash-control.json",
+      "bytes": 8415,
+      "sha256": "23abc771640dc1be13a8679a5742e92c2466ac6f31e025365013e9ca6f485587"
+    },
+    {
+      "file": "crash-control.log",
+      "bytes": 542,
+      "sha256": "afaaaa3b5262249755b55bf0d349a1eab62687565cec60635e916ea4c44dc49e"
+    },
+    {
+      "file": "final-readiness.json",
+      "bytes": 1029,
+      "sha256": "985da93ccecfe2e4e0f0fb02d2d4c33646978c9d94e223173d5353b02b9c2626"
+    },
+    {
+      "file": "install.json",
+      "bytes": 502,
+      "sha256": "ba26f303741e29ef81adb39acd249307309a0f9671fefa2c1f0c9ea8caa6bb70"
+    },
+    {
+      "file": "install.log",
+      "bytes": 2855561,
+      "sha256": "a7c97715d92bbf4a3d8449f868801759e3f3250d84761b1fca67c8888cab6057"
+    },
+    {
+      "file": "live-model-browser.png",
+      "bytes": 365733,
+      "sha256": "cb64f2094252d7d83c190a5fb452297a86a45b04b59d3ef01b2d742686089730"
+    },
+    {
+      "file": "qwen-cpu.json",
+      "bytes": 20497,
+      "sha256": "73ec3ebd99cd1f4f351f84acca1a9c81f057c784e8dd8d0edb8f0483fe3db685"
+    },
+    {
+      "file": "qwen.log",
+      "bytes": 1535,
+      "sha256": "f46a74d815275d0c2dc87017820f6ebb1b28d411846dd7f652ec171c735acd58"
+    },
+    {
+      "file": "rehearse_browser.py.txt",
+      "bytes": 4882,
+      "sha256": "c110e9a69e6edd1d5983365cc78372e8611b0674bb6ecb478154edc9f77f311d"
+    },
+    {
+      "file": "rehearse_browser_final.py.txt",
+      "bytes": 5158,
+      "sha256": "435c9d9b3440f8e777bc7e16d5bb6b74f8d4250eeb81b8ca888bf05c8374e468"
+    },
+    {
+      "file": "rehearse_control.py.txt",
+      "bytes": 3517,
+      "sha256": "5bf1552dd3384c02e792080d2273ee7838147266d8517984c0e9074ce20a88a3"
+    },
+    {
+      "file": "rehearse_control_02.py.txt",
+      "bytes": 3801,
+      "sha256": "38b2ac9f5e5ca62515ec849b49e8a2969b15b6407ed4935f5d7b5e576c86f0a4"
+    },
+    {
+      "file": "rehearse_qwen.py.txt",
+      "bytes": 28212,
+      "sha256": "d562f3b1926b88620e13bb6e0efa867a5670aa3c4a2f4f95c22cc014b86c3673"
+    },
+    {
+      "file": "stopped-model-browser.png",
+      "bytes": 197271,
+      "sha256": "6819bc1b32f4b6d5e6d25ba3e5a45e1a82c2b7dd92cd23ef8ce0288e86be859f"
+    }
+  ]
+}

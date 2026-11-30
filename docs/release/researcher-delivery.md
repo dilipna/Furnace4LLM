@@ -14,6 +14,14 @@ his personal clean-account report as a condition for merging. Independent consum
 testing and human comprehension remain unverified. [Authorization and integration record](integration-2026-11-29.md).
 Publication still needs a separate message naming the final installer's exact SHA-256.
 
+## Owner clarification — solo live demonstration
+
+On November 30 the owner clarified that he is working solo and the deadline's only
+deliverable is a live demonstration. Use the [solo live-demo sheet](../operations/solo-live-demo.md).
+Independent participant installation, comprehension interviews and customer traction
+remain unverified later validation; they are not prerequisites for this private demo.
+No public distribution, subscription or operated service is added by this decision.
+
 ## Frozen final-source candidate — machine acceptance complete
 
 All five approved integration PRs are merged. Main is
@@ -41,11 +49,11 @@ also remains historical; never relabel its bytes as this frozen candidate.
 
 | Gate | Done criterion | Who |
 | --- | --- | --- |
-| Independent install | Unverified; collect actual clean-account/consumer-machine observations when available; no longer a main-integration prerequisite | Owner/pilot participant |
-| Comprehension | Explain purpose, free/proposed service, fixture/inference, requirements and next action without implementation coaching | Owner and unfamiliar participant |
-| Interactive retention | Observe agreed keep/delete choices in a test account; never delete live project data for the test | Owner/participant |
+| Independent install | Later field validation; not a solo-demo gate. Remains unverified | Owner when available |
+| Comprehension | Later unfamiliar-user validation; no feedback invented. Owner rehearses the live narrative now | Owner |
+| Interactive retention | Later consumer/distribution review; not required to show local serving. Never delete live data to rehearse | Owner |
 | Linux gate | Hosted Ubuntu CI on each exact head is accepted for this release; retain the local diagnostic separately | Maintainer; do not change Docker Desktop settings |
-| Distribution review | Root-notice packaging omission corrected with regression/installed smoke checks; [final installed notice inventory available](installer-verification/candidate-d3d6836/notices/inventory.json); review terms, draft policies and unsigned-preview disclosure | Owner; [packaging evidence](distribution-notices/README.md) |
+| Distribution review | Before external distribution; not the owner-only demo. Root-notice packaging omission corrected with regression/installed smoke checks; [final installed notice inventory available](installer-verification/candidate-d3d6836/notices/inventory.json); review terms, draft policies and unsigned-preview disclosure | Owner; [packaging evidence](distribution-notices/README.md) |
 | Integration | Complete: #18 → #19 → #20 → #15 → #16, normal merges and exact-head/main checks | [Integration record](integration-2026-11-29.md) |
 | Final frozen installer | Complete: d3d6836 exact-byte installed CPU journeys and consistency check; replacements repeat both | [Final machine evidence](installer-verification/candidate-d3d6836/README.md); human checks separate |
 | Publication | Separately approve the exact artifact/hash and recorded-only site after selected gates pass | Owner explicit approval |

@@ -1,0 +1,2 @@
+@echo off
+"C:\Users\user\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-demo-app-d3d6836\runtime\pythonw.exe" -I -m furnace_api.desktop --workspace "C:\Users\user\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-solo-demo-workspace"

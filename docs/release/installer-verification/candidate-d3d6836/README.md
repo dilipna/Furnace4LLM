@@ -98,3 +98,9 @@ All members were read back and compared; the nested EXE still has the frozen has
 [blank feedback](handoff/optional-feedback.txt). The binary/ZIP is not in this PR
 and has not been uploaded, sent or published. This packet replaces no historical
 pilot artifact; owner distribution remains a separate action.
+
+## Later solo live-demo preparation
+
+[November 30 fresh installed Qwen/browser/control rehearsal](solo-2026-11-30/README.md).
+This retains a dedicated app/workspace for the owner and does not replace or rescore
+the original dual-journey acceptance above.

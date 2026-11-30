@@ -1,0 +1,49 @@
+import contextlib,importlib.util,json,socket,sys,threading,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+control=ROOT.parent/"Furnace-solo-demo-control"
+identity=json.loads((control/"demo-identity.json").read_text())
+app=ROOT.parent/"Furnace-demo-app-d3d6836"
+assert Path(sys.executable).resolve().is_relative_to(app)
+def module(name,path):
+ s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+helper=module("frozen_helper",ROOT/"scripts/validate_managed_model.py")
+crash_helper=module("crash_helper",control/"crash_demo.py")
+with socket.socket() as sock:sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
+studio=helper.Studio(Path(identity["workspace"]),Path.home()/".furnace/artifacts",port)
+pid=identity["project_id"];scope="label=furnace.managed.workspace="+identity["workspace_scope"]
+record={"schema":"furnace-solo-live-control-rehearsal-v1","installer_sha256":identity["installer_sha256"],"source_commit":identity["source_commit"],"completed":False,"human_comprehension":False}
+try:
+ studio.start()
+ start=studio.api("POST",f"projects/{pid}/managed/start",json={"consent":True});record["start"]=start.json();assert start.status_code==200
+ holder={}
+ def evaluate():holder["response"]=studio.api("POST",f"projects/{pid}/model/evaluate").json()
+ thread=threading.Thread(target=evaluate);thread.start();deadline=time.monotonic()+90
+ while time.monotonic()<deadline:
+  current=studio.api("GET",f"projects/{pid}/model").json()["model_endpoint"]["evaluation"]
+  if current and current["status"]=="running" and len(current.get("results",[]))>=1:break
+  time.sleep(.02)
+ else:raise RuntimeError("No actual in-flight evaluation observed")
+ record["before_crash"]=current;record["killed_container_id"]=crash_helper.crash(identity)
+ thread.join(180);assert not thread.is_alive()
+ interrupted=holder["response"]["model_endpoint"]["evaluation"];record["interrupted"]=interrupted
+ assert interrupted["status"]=="interrupted" and interrupted["results"][-1]["status"]=="error"
+ failed=studio.api("GET",f"projects/{pid}/managed").json();record["failed_server"]=failed
+ assert failed["status"]=="failed" and failed["reason"].startswith("server_exited")
+ restarted=studio.api("POST",f"projects/{pid}/managed/start",json={"consent":True});record["restart_http_status"]=restarted.status_code;record["restart"]=restarted.json()
+ assert restarted.status_code==200 and record["restart"]["status"]=="ready"
+ endpoint=studio.api("POST",f"projects/{pid}/model/evaluate").json()["model_endpoint"]
+ record["evaluation_after_restart"]=endpoint["evaluation"];record["reproducibility"]=endpoint["reproducibility"]
+ assert endpoint["evaluation"]["status"]=="completed" and len(endpoint["evaluation"]["results"])==12
+ assert endpoint["reproducibility"]["identical"]==12 and endpoint["reproducibility"]["compared"]==12
+ response=studio.api("POST",f"projects/{pid}/kit");assert response.status_code==200
+ (control/"rehearsed-evidence.zip").write_bytes(response.content)
+ record["stop"]=studio.api("POST",f"projects/{pid}/managed/stop").json();assert record["stop"]["status"]=="stopped"
+ studio.stop_gracefully();record["completed"]=True
+except BaseException as e:record["error"]={"type":type(e).__name__,"detail":str(e)[:1000]};raise
+finally:
+ with contextlib.suppress(Exception):
+  if studio.process and studio.process.poll() is None:studio.api("POST",f"projects/{pid}/managed/stop");studio.stop_gracefully()
+ record["remaining_containers"]=helper.model_container(scope)
+ (Path(__file__).parent/"crash-control-02.json").write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
+print("Actual scoped demo control, interrupted evaluation, explicit restart and comparison passed")
