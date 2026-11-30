@@ -28,7 +28,8 @@ Free kit and Studio: inspect the model, select a recipe or supply an adapter,
 explicitly prepare/start, evaluate, inspect logs and recover. Documents is an example
 application using the infrastructure.
 
-Speaker notes: Show Studio first. Verified bytes, pinned runtime, bounded execution
+Speaker notes: Show Studio first. Pinned recipes verify weight bytes; custom adapters
+retain separate verification limits. Pinned runtime, bounded execution
 and retained results are the engineering product. Operated service is coming later;
 local software is not a multi-tenant hosted platform.
 
@@ -41,8 +42,14 @@ local software is not a multi-tenant hosted platform.
 
 Speaker notes: Same provisional installer, same developer Windows machine, cached
 weights. Crashes were injected and recovery required explicit action. Identical wrong
-answers remain wrong. These are engineering trials, not traction. Outside-researcher
-adapter proof is pending final freeze. [Evidence scope](evidence-room.md).
+answers remain wrong. These are historical engineering trials, not traction.
+A later recurrent-model integration through unchanged Studio executed
+[12](evidence/rwkv4/result.json "claim:rwkv-total") native tasks: [3](evidence/rwkv4/result.json "claim:rwkv-pass")
+passed, [9](evidence/rwkv4/result.json "claim:rwkv-fail") failed. Repeat and restart each
+matched [12](evidence/rwkv4/result.json "claim:rwkv-repeat") outputs. A subsequent
+Studio load failed; root cause is unresolved, so adapter qualification remains incomplete.
+This was maintainer-run, not an outside customer. [Trial and limits](adapter-proof.md).
+[Evidence scope](evidence-room.md).
 
 ## Slide 5 — Traction
 

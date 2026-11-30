@@ -20,7 +20,8 @@ independent human review. No undated test-count safety guarantee.
 
 **Unsupported architecture?** The existing PythonAdapter accepts researcher code and
 pinned dependencies. It is not a universal converter. The [real outside trial](adapter-proof.md)
-is pending. A required Furnace change becomes a recorded post-release proposal, not
+has a mixed maintainer result: full lifecycle passed, a later load failed, and no
+outside user participated. Qualification remains incomplete. A required Furnace change becomes a recorded post-release proposal, not
 an excuse to alter the frozen candidate or claim compatibility.
 
 **Secure?** Specific boundaries reduce risk. Docker administrators, dependency builds,

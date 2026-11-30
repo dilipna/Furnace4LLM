@@ -285,5 +285,41 @@
     "file": "evidence/granite-cpu.json",
     "pointer": "/steps/suite/cases",
     "value": 12
+  },
+  "rwkv-total": {
+    "label": "12",
+    "kind": "derived",
+    "file": "evidence/rwkv4/result.json",
+    "pointer": "/steps/evaluation_1/evaluation/results",
+    "value": 12,
+    "operation": "length"
+  },
+  "rwkv-pass": {
+    "label": "3",
+    "kind": "measured",
+    "file": "evidence/rwkv4/result.json",
+    "pointer": "/first_evaluation_statuses/check_pass",
+    "value": 3
+  },
+  "rwkv-fail": {
+    "label": "9",
+    "kind": "measured",
+    "file": "evidence/rwkv4/result.json",
+    "pointer": "/first_evaluation_statuses/check_fail",
+    "value": 9
+  },
+  "rwkv-repeat": {
+    "label": "12",
+    "kind": "measured",
+    "file": "evidence/rwkv4/result.json",
+    "pointer": "/steps/repeat_equality/identical",
+    "value": 12
+  },
+  "rwkv-restart": {
+    "label": "12",
+    "kind": "measured",
+    "file": "evidence/rwkv4/result.json",
+    "pointer": "/steps/restart_equality/identical",
+    "value": 12
   }
 }

@@ -26,6 +26,14 @@ and reproducibility are separate: wrong answers repeated too. These developer tr
 used cached weights on the same machine, not a customer installation or an arbitrary
 new architecture. [Records and limits](evidence-room.md).
 
+A later researcher-style recurrent-model trial through unchanged Studio completed
+[12](evidence/rwkv4/result.json "claim:rwkv-total") native tasks with
+[3](evidence/rwkv4/result.json "claim:rwkv-pass") passes and
+[9](evidence/rwkv4/result.json "claim:rwkv-fail") failures; outputs matched on repeat
+and restart. A subsequent Studio load failed, with cause unresolved. The
+[recorded trial](adapter-proof.md) extends the engineering evidence but leaves custom
+adapter qualification incomplete. No outside researcher participated.
+
 Open model supply, custom research code and reproducibility expectations make the
 problem timely. Existing hosted platforms and local runners are strong alternatives;
 Furnace must earn adoption through the complete researcher workflow and personal
@@ -41,7 +49,7 @@ pricing. Neither price nor margins have been validated.
 
 [OWNER: actual pilot observations, partners, repeat usage and paid commitments.]
 Near-term milestones are the accepted release, founder-assisted deployment and
-outside-researcher adapter proof. Expansion to labs and private-model teams depends
+resolution of the custom adapter load failure and an outside researcher trial. Expansion to labs and private-model teams depends
 on repeated use and operational needs. [OWNER: founder biography, funding ask, use
 of funds and runway.] No traction or fundraising amount is asserted.
 [Known limitations](known-limitations.md).

@@ -26,7 +26,7 @@ paper count. That manual read does not turn the automated failure into a pass.
 The source registry records this retrieval-method distinction. Do not weaken or
 skip this check to claim fully verified live citations. Recheck before external sharing.
 
-## Scope
+## Original November 27 scope
 
 No Furnace product code, dependency, CI threshold, release artifact or app interface
 changed. No new model inference, outside-adapter proof, demand measurement or human
@@ -38,3 +38,22 @@ hosted checks will be reported separately after it is opened.
 The initial costing draft failed arithmetic validation and was corrected: allocated
 control plane approximately $5.03/month, hypothetical shared allocation approximately
 $0.50/user/month before support. This is still an assumption-based estimate.
+
+## November 30 — separate real adapter experiment
+
+The earlier no-inference scope above describes November 27 only. The frozen main
+installer is now machine-accepted; its bytes were not changed by this work. A separate
+CPU-only RWKV adapter trial ran through the exact frozen source's real Studio API and
+Docker. Raw cases, outputs, repeat/restart hashes, interrupted states, export and
+cleanup are retained. A later explicit Studio load failed; its operation log and a
+subsequent successful standalone dependency load are retained without assigning cause.
+[Result, times and scope](adapter-proof.md). This is neither new GPU evidence nor
+installed-binary acceptance nor an outside-user result. No Furnace code changed.
+
+The offline checker passed after the update; all nine regression tests passed.
+Ruff check/format and Git whitespace checks passed. Raw lifecycle output hashes,
+interruption, recovery, cleanup and the retained later failed launch were checked
+directly. Every new raw artifact is pinned to its first evidence commit in provenance.
+Fresh hosted checks on the updated draft are separate from frozen-binary acceptance.
+The earlier online-source bot-challenge failure remains unresolved; offline passes
+and model execution do not establish current live-link verification.
