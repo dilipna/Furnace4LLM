@@ -1,0 +1,32 @@
+FURNACE PRIVATE PILOT - ACTUAL OBSERVATIONS ONLY
+
+Date / participant alias:
+Installer filename received:
+Expected SHA-256:
+Actual SHA-256:
+Separate Windows account? Standard/admin? Existing developer tools?
+Windows version / Docker availability:
+
+INSTALLATION: not tested / passed / failed / blocked / partial
+Actual installer prompts, policy warnings and errors:
+Open / export kit / quit / reopen outcomes:
+Assistance required:
+
+PARTICIPANT TASKS
+Purpose in your own words:
+Recorded / fixture / live distinction:
+Prerequisites and next action found:
+Document answers and unsupported/wrong answers:
+Receipt meaning and limitations:
+Studio model / evaluation / recovery / export observations:
+
+RETENTION: not tested / passed / failed / blocked / partial
+Actual keep/delete choices and retained external files:
+
+Biggest confusion or requested change:
+Permission for follow-up:
+Permission to quote anonymously (separate, optional):
+Permission for recording (separate, optional):
+
+Leave fields blank until observed. Assistance is not independent success.
+A recorded or scripted demonstration is not a completed live-model task.

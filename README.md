@@ -1,11 +1,38 @@
 # Furnace
+Furnace turns a supported research model into an isolated local service with evaluations, logs and crash recovery.
+For researchers who have a model but need the infrastructure around it: start with a free kit and local Studio. The proposed $20/month Furnace-operated service is Coming later.
+
+**Quickstart** — Git, Python 3.12 and uv; Docker with Linux containers for model serving:
+1. `git clone -c core.longpaths=true https://github.com/dilipna/Furnace4LLM.git`
+2. In the `Furnace4LLM` folder, run `uv sync --frozen`.
+3. Run `uv run furnace studio`. Open its private link, choose **Add my model project**, inspect your folder and export the free kit. Open **Model infrastructure** to select a supported recipe/server/adapter; review and approve execution explicitly. The guided example is available without a model.
+![Studio model setup](docs/assets/studio-model-setup.png)
+*Recorded setup snapshot from PR #14; no model running. [Capture source](docs/assets/studio-model-setup.json). The guided fixture is not an LLM.*
+
+| Historical Windows/Docker CPU trial | Operational checks | Model rule score |
+| --- | --- | --- |
+| [Qwen2.5 0.5B](docs/release/integration-verification/real-model-qwen-cpu-584e1b9.json) | 33/33 | 11/12 |
+| [Granite 4.0 H 350M, Mamba-2 hybrid](docs/product/verification/real-model-granite-cpu.json) | 33/33 | 7/12 |
+Recorded on one Windows 11 + Docker Desktop machine (RTX 3050 Ti); raw records linked.
+Both models also passed the operational journey on NVIDIA GPU: [Qwen GPU record](docs/product/verification/real-model-qwen-nvidia.json) · [Granite GPU record](docs/product/verification/real-model-granite-nvidia.json).
+Rule scores are not semantic quality; failures remain recorded. [Trial scope and limits](docs/product/real-model-validation.md).
+[Architecture and bug stories](docs/interview-guide.md) · [Pilot checklist](docs/operations/pilot-checklist.md) · [Results and limits](docs/product/real-model-validation.md)
+
+## Earlier work
+Guard, Scan, Forge, FurnaceBench and the kernel lab are earlier engineering work. The original project notes and measurements are preserved below.
+
+<details>
+<summary>Expand earlier project notes, tooling and research</summary>
+
+# Furnace
 
 ## Researcher-platform direction (local development branch)
 
 Furnace is being developed for model researchers who need the operational infrastructure
 around their models, including new architectures. The owner-defined product is a free
-starter kit followed by a $20/month managed-infrastructure subscription, supporting
-both Furnace-provided and customer-provided compute. Application development precedes model selection/testing. This branch
+starter kit followed by a proposed $20/month Furnace-operated infrastructure service.
+The managed service is not operating yet; the current product is the free local workflow.
+Initial demonstrations focus on one or two supported models before expansion. This branch
 implements local assessment, the Studio application and an isolated Docker framework runtime.
 The runnable fixture verifies infrastructure only; it is not a model and supports no model-quality claims.
 
@@ -18,7 +45,10 @@ Docker Desktop and an RTX 3050 Ti 4 GiB. [Runtime contract](docs/product/managed
 [validation results](docs/product/real-model-validation.md) · [roadmap status](docs/release/roadmap-status.md) ·
 [recovery runbook](docs/operations/recovery-runbook.md) · [privacy and retention](docs/operations/privacy-and-retention.md).
 
-A wheel-based downloadable preview requires Python/uv; a native installer, paid checkout and a
+A wheel-based downloadable preview requires Python/uv. An unpublished, self-contained
+Windows installer is now built by `scripts/build_windows.py`; see the
+[installer and website preview guide](docs/operations/windows-download.md) for build,
+verification, retention and unsigned-download details. Paid checkout and a
 hosted managed service are not yet available.
 
 ```bash
@@ -242,3 +272,6 @@ GPU numbers depend on the laptop's power state and on the clock the driver picks
 serving load (780 MHz on Oct 6-9, ~1,960 MHz on Oct 11 after a reboot; never throttled), so every
 result records its clock and comparisons are made only inside a set that shares one
 (`bench/results/2026-10-11-live-clock/`). FurnaceBench GPU drivers refuse to run on battery.
+
+
+</details>
