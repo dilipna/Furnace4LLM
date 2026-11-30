@@ -1,0 +1,192 @@
+{
+  "schema": "furnace-acceptance-artifact-index-v1",
+  "source_commit": "d3d683684e6c48be435c507be70efface5274523",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 145,
+      "sha256": "7812b98cd81797cf949099739eded2c8e3ec84166803289b6f0def3bfc81fa70"
+    },
+    {
+      "file": "browser/deadline.png",
+      "bytes": 14030,
+      "sha256": "e20cd3b08998906facbbc02429a1620b4affb6d0e5a5846260cf6a4aa5a79c15"
+    },
+    {
+      "file": "browser/injection.png",
+      "bytes": 16015,
+      "sha256": "2137dd8449d6dcd096448e5062bcb15b13ef1f07ee1b32821d6fd73626fd57f9"
+    },
+    {
+      "file": "browser/missing-info.png",
+      "bytes": 15370,
+      "sha256": "f8d508eaddbef0d5155578768f43af2f03fcf1a458d1a75007c8008ddcd7287f"
+    },
+    {
+      "file": "browser/record.json",
+      "bytes": 16449,
+      "sha256": "58867d82d1c17590004da48b5fccb4a759b04e8949f59ed39fd527a2e0c63a19"
+    },
+    {
+      "file": "browser/set-aside.png",
+      "bytes": 8673,
+      "sha256": "f3d92ee7f0b0fa445f862e8e07b6e42dc141d8a50931d0bbcefa9be37a769c42"
+    },
+    {
+      "file": "browser/stopped-model.png",
+      "bytes": 79706,
+      "sha256": "5ad403e424380f7f665edfa3790e556b3f17dc933ff4a86291563783e975fc6a"
+    },
+    {
+      "file": "browser/summary.png",
+      "bytes": 14413,
+      "sha256": "1df4b92b814b75c18f6770baa03be97408d86c6712c65f759b61b89ecd28edcb"
+    },
+    {
+      "file": "browser/synthetic-workshop.pdf",
+      "bytes": 677,
+      "sha256": "7e8569afc85dd04a2e35ed9cf0715017a6e48f6a1b9dfc60bd1ab85ce1adb7bc"
+    },
+    {
+      "file": "document-browser.log",
+      "bytes": 279,
+      "sha256": "5e9ab295731f2d913ab40239167a5c6683086299fcbff935c56aa89c4b91db33"
+    },
+    {
+      "file": "everyday-cpu.json",
+      "bytes": 181062,
+      "sha256": "452e2d9d0e5b93b9cb412766814f919cc08d41621f0a8a6655dcda8d0ae57845"
+    },
+    {
+      "file": "everyday-cpu.log",
+      "bytes": 2026,
+      "sha256": "d45e3a2a0ed7b410b61b41332ebdb6d430bfa847d14bf2c3921e10dc5d226e56"
+    },
+    {
+      "file": "execution-status.json",
+      "bytes": 1624,
+      "sha256": "b64b46304bf7bbf744c23748946d1ed05a2bfebc95f97f4ac315dc913e7d2c06"
+    },
+    {
+      "file": "freeze.json",
+      "bytes": 529,
+      "sha256": "7a09d627f4bc6aac6971b16f8eb9efb8811a400e3f48c79ddd0523a8e9b5ca76"
+    },
+    {
+      "file": "granite-cpu.json",
+      "bytes": 20688,
+      "sha256": "d5dcb126737b2b687ff4e92f88586e911abc385ae559b2780a3d44a8b00dd1e7"
+    },
+    {
+      "file": "granite-cpu.log",
+      "bytes": 1583,
+      "sha256": "d6c14fd2f1a388e627bf8f1afbf8e5391938d41605d9d166939e8427df220a05"
+    },
+    {
+      "file": "handoff/optional-feedback.txt",
+      "bytes": 678,
+      "sha256": "531ced259a96f7df96192cf1c783548a899ba41d8ed4f68240a028ee777f40f1"
+    },
+    {
+      "file": "handoff/START-HERE.txt",
+      "bytes": 4140,
+      "sha256": "ff64cb594be1cf144dc693b9231f56f315ce2f7299f421a4309e2c351977c3d6"
+    },
+    {
+      "file": "handoff/verification.json",
+      "bytes": 802,
+      "sha256": "864f979e3ef94a8b4ffa6e6d3ad4759e3826d2056a133e0b7731d38894ead796"
+    },
+    {
+      "file": "inputs.json",
+      "bytes": 343,
+      "sha256": "65f43d721ce0649d90fce79ed3c4d71e8be2b5bde1f9fb28909162592dbcaaf5"
+    },
+    {
+      "file": "install.json",
+      "bytes": 549,
+      "sha256": "86064240fcec0fb08eb5eb9472cd2425a07094e333ab60708b8afc814300d403"
+    },
+    {
+      "file": "installed-notices.log",
+      "bytes": 85,
+      "sha256": "7a42ec904e1b6bebcd76c54dd494760f3f8f3bdb802779b31ee0e259b615ec53"
+    },
+    {
+      "file": "installed-smoke.json",
+      "bytes": 1872,
+      "sha256": "70c4cba75e25980f7473a7c6c79927a8243c077ad784734977ac0057edaf1d87"
+    },
+    {
+      "file": "installed-smoke.log",
+      "bytes": 164,
+      "sha256": "e2c2363fe08fe3c281cec349b1e3f952b1848579889e65905ad8daa9cdf6fb73"
+    },
+    {
+      "file": "installer.json",
+      "bytes": 1063,
+      "sha256": "272c721d7365ffb71071d213cdf5b8404806f43d0f6c9a21182ecabd5f1469b0"
+    },
+    {
+      "file": "notices/inventory.json",
+      "bytes": 39424,
+      "sha256": "1fae6cdd57b0bfa07388613b6f7b168a80b96e134cebf5627bf0165d58a9dc07"
+    },
+    {
+      "file": "notices/notice-texts.zip",
+      "bytes": 144156,
+      "sha256": "a62c144a75418719e3f9b24c26cec7095af4c24926a0ba0a7f1d8840e4c514f3"
+    },
+    {
+      "file": "qwen-cpu.json",
+      "bytes": 20489,
+      "sha256": "ca8339436b07c8e5223814ade74cc209772c280ebd676f82d99e5adf93a29395"
+    },
+    {
+      "file": "qwen-cpu.log",
+      "bytes": 1583,
+      "sha256": "302cefce50f558283f815e5f0e86f935af018592a7076f554848088b90f7310e"
+    },
+    {
+      "file": "record-consistency.log",
+      "bytes": 577,
+      "sha256": "86a1f7f232a1f26d2f8d9423cb594b781590a6322babcc0a079ca419f43023a8"
+    },
+    {
+      "file": "resource-check.json",
+      "bytes": 244,
+      "sha256": "b2a396cdba44d832842a37f28e0f531b9c68326ac4d2ccfdb16f3fed45d6eb7f"
+    },
+    {
+      "file": "run_acceptance.py.txt",
+      "bytes": 5071,
+      "sha256": "11500fa70fc1da6711c9110533d8c9d7c589e8cbf75e5ce0de1ae62c551f9781",
+      "original_file": "run_acceptance.py"
+    },
+    {
+      "file": "smoke-screenshots/researcher-kit-round-trip.png",
+      "bytes": 113047,
+      "sha256": "226abf07d0da703c4c66e6e21f12f924e5646cd87e55024cb743fdcaa38e42bd"
+    },
+    {
+      "file": "smoke-screenshots/studio-example.png",
+      "bytes": 117367,
+      "sha256": "ec3b0767f05994118ee325398e9fbce0feaf2098afd1a55e57af30ed233cabb0"
+    },
+    {
+      "file": "smoke-screenshots/studio-home.png",
+      "bytes": 94991,
+      "sha256": "aa7ced723b0dd8b685b94560fb69ed92bd6ba9f9d6dc230aa3e9392d7be8bf20"
+    },
+    {
+      "file": "suite.json",
+      "bytes": 115627,
+      "sha256": "de9cc6a4e4a67b143bc2a2763be58b3abddcaf41b56a211dcb4c24ffc1ca6619"
+    },
+    {
+      "file": "uninstall.json",
+      "bytes": 212,
+      "sha256": "68d896262362bb1a88769febdb7fa9f9232f4affdbf6f54383655f8b1dc99db2"
+    }
+  ]
+}

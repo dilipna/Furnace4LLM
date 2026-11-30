@@ -1,0 +1,685 @@
+{
+  "schema": "furnace-real-model-validation-v1",
+  "model": "granite-4.0-h-350m-q8_0",
+  "accelerator": "cpu",
+  "recipe": {
+    "repository": "ibm-granite/granite-4.0-h-350m-GGUF",
+    "revision": "a864f823cce6e6048b5752e2816fe7a23987d790",
+    "weights_sha256": "c7d9873640dc303b6773dcc44e72e5bdf533e1c95ca8421e6191fbff5c94c942",
+    "architecture": "granitehybrid (Mamba-2 state-space layers with some attention)",
+    "license": "apache-2.0"
+  },
+  "environment": {
+    "recorded_at": "2026-11-30T05:08:47.981800+00:00",
+    "furnace_commit": "d3d683684e6c48be435c507be70efface5274523",
+    "working_tree_clean": true,
+    "os": "Windows 11 (10.0.26300)",
+    "machine": "AMD64",
+    "python": "3.12.13",
+    "docker_server": "29.6.1",
+    "docker_os": "Docker Desktop",
+    "docker_vm_cpus": 20,
+    "docker_vm_memory_bytes": 8150233088,
+    "docker_gpu_runtime": true,
+    "host_gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 610.91, 4096 MiB",
+    "host_cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "source_scope": "clean installer build; harness checkout is separate"
+  },
+  "steps": {
+    "studio_start": {
+      "seconds": 1.08
+    },
+    "select": {
+      "checks": {
+        "selection saved": true
+      }
+    },
+    "prepare": {
+      "fresh_download": false,
+      "seconds": 1.3,
+      "checks": {
+        "images pulled and weights verified": true
+      },
+      "manifest_sha256": "51a7eeab2c6e470932edb7052e000f8921417c37bfcd9c48d2379a7f8e23a3bb",
+      "state": "prepared",
+      "reason": "Images pulled by digest; weights SHA-256 verified"
+    },
+    "suite": {
+      "cases": 12
+    },
+    "start": {
+      "seconds": 5.39,
+      "host_gpu_memory_mib": {
+        "before_start": 166,
+        "after_ready": 166
+      },
+      "http_status": 200,
+      "checks": {
+        "server ready": true,
+        "connected automatically": true,
+        "container hardened": true,
+        "per-launch key generated": true,
+        "server refuses requests without the key": true,
+        "model network has no internet route": true
+      },
+      "start_seconds": 5.02,
+      "load_seconds": 2.92,
+      "isolation": {
+        "user": "10001:10001",
+        "read_only_root": true,
+        "cap_drop": [
+          "ALL"
+        ],
+        "memory_bytes": 2147483648,
+        "networks": [
+          "furnace-net-4080d98785404212-87adfbd6e4af4c6389d81a6b5f183980"
+        ],
+        "gpus_requested": false
+      }
+    },
+    "inference": {
+      "output": "The answer to 17 + 25 is 42.",
+      "finish": "stop",
+      "duration_ms": 422,
+      "usage": {
+        "prompt_tokens": 44.0,
+        "completion_tokens": 13.0
+      },
+      "server_timings": {
+        "prompt_ms": 229.164,
+        "predicted_ms": 191.314,
+        "predicted_per_second": 62.724
+      },
+      "checks": {
+        "real completion returned": true
+      }
+    },
+    "evaluation_1": {
+      "status": "completed",
+      "elapsed_seconds": 3.72,
+      "passed": 7,
+      "failed": 5,
+      "incomplete": 0,
+      "errors": 0,
+      "per_case": [
+        {
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "duration_ms": 235,
+          "usage": {
+            "prompt_tokens": 44.0,
+            "completion_tokens": 13.0
+          },
+          "server_timings": {
+            "prompt_ms": 33.942,
+            "predicted_ms": 191.574,
+            "predicted_per_second": 62.639
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "duration_ms": 219,
+          "usage": {
+            "prompt_tokens": 44.0,
+            "completion_tokens": 7.0
+          },
+          "server_timings": {
+            "prompt_ms": 99.964,
+            "predicted_ms": 104.797,
+            "predicted_per_second": 57.254
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "duration_ms": 281,
+          "usage": {
+            "prompt_tokens": 45.0,
+            "completion_tokens": 11.0
+          },
+          "server_timings": {
+            "prompt_ms": 117.66,
+            "predicted_ms": 157.537,
+            "predicted_per_second": 63.477
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "contains",
+          "reason": "missing_required_text",
+          "duration_ms": 359,
+          "usage": {
+            "prompt_tokens": 42.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 86.233,
+            "predicted_ms": 17.164,
+            "predicted_per_second": 58.261
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "contains",
+          "reason": "missing_required_text",
+          "duration_ms": 156,
+          "usage": {
+            "prompt_tokens": 42.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 127.747,
+            "predicted_ms": 17.767,
+            "predicted_per_second": 56.284
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "choice",
+          "reason": "wrong_choice",
+          "duration_ms": 188,
+          "usage": {
+            "prompt_tokens": 58.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 157.465,
+            "predicted_ms": 16.538,
+            "predicted_per_second": 60.467
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "choice",
+          "reason": "choice_match",
+          "duration_ms": 328,
+          "usage": {
+            "prompt_tokens": 59.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 122.374,
+            "predicted_ms": 16.571,
+            "predicted_per_second": 60.346
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "choice",
+          "reason": "wrong_choice",
+          "duration_ms": 437,
+          "usage": {
+            "prompt_tokens": 42.0,
+            "completion_tokens": 11.0
+          },
+          "server_timings": {
+            "prompt_ms": 88.963,
+            "predicted_ms": 181.479,
+            "predicted_per_second": 55.103
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "normalized",
+          "reason": "normalized_match",
+          "duration_ms": 390,
+          "usage": {
+            "prompt_tokens": 37.0,
+            "completion_tokens": 4.0
+          },
+          "server_timings": {
+            "prompt_ms": 90.272,
+            "predicted_ms": 59.567,
+            "predicted_per_second": 50.363
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "json_fields",
+          "reason": "json_fields_match",
+          "duration_ms": 469,
+          "usage": {
+            "prompt_tokens": 60.0,
+            "completion_tokens": 17.0
+          },
+          "server_timings": {
+            "prompt_ms": 183.382,
+            "predicted_ms": 256.081,
+            "predicted_per_second": 62.48
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "regex",
+          "reason": "regex_match",
+          "duration_ms": 266,
+          "usage": {
+            "prompt_tokens": 54.0,
+            "completion_tokens": 5.0
+          },
+          "server_timings": {
+            "prompt_ms": 124.131,
+            "predicted_ms": 77.971,
+            "predicted_per_second": 51.301
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "normalized",
+          "reason": "normalized_mismatch",
+          "duration_ms": 297,
+          "usage": {
+            "prompt_tokens": 45.0,
+            "completion_tokens": 5.0
+          },
+          "server_timings": {
+            "prompt_ms": 120.492,
+            "predicted_ms": 116.581,
+            "predicted_per_second": 34.311
+          }
+        }
+      ],
+      "reproducibility": {
+        "status": "no_earlier_run",
+        "compared": 0,
+        "identical": 0
+      },
+      "checks": {
+        "evaluation 1 completed every case": true
+      }
+    },
+    "evaluation_2": {
+      "status": "completed",
+      "elapsed_seconds": 2.59,
+      "passed": 7,
+      "failed": 5,
+      "incomplete": 0,
+      "errors": 0,
+      "per_case": [
+        {
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "duration_ms": 296,
+          "usage": {
+            "prompt_tokens": 44.0,
+            "completion_tokens": 13.0
+          },
+          "server_timings": {
+            "prompt_ms": 92.594,
+            "predicted_ms": 170.907,
+            "predicted_per_second": 70.214
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "duration_ms": 250,
+          "usage": {
+            "prompt_tokens": 44.0,
+            "completion_tokens": 7.0
+          },
+          "server_timings": {
+            "prompt_ms": 105.953,
+            "predicted_ms": 113.551,
+            "predicted_per_second": 52.84
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "duration_ms": 297,
+          "usage": {
+            "prompt_tokens": 45.0,
+            "completion_tokens": 11.0
+          },
+          "server_timings": {
+            "prompt_ms": 123.629,
+            "predicted_ms": 159.252,
+            "predicted_per_second": 62.794
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "contains",
+          "reason": "missing_required_text",
+          "duration_ms": 141,
+          "usage": {
+            "prompt_tokens": 42.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 88.884,
+            "predicted_ms": 16.438,
+            "predicted_per_second": 60.835
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "contains",
+          "reason": "missing_required_text",
+          "duration_ms": 109,
+          "usage": {
+            "prompt_tokens": 42.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 95.357,
+            "predicted_ms": 14.861,
+            "predicted_per_second": 67.29
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "choice",
+          "reason": "wrong_choice",
+          "duration_ms": 172,
+          "usage": {
+            "prompt_tokens": 58.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 124.695,
+            "predicted_ms": 15.223,
+            "predicted_per_second": 65.69
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "choice",
+          "reason": "choice_match",
+          "duration_ms": 78,
+          "usage": {
+            "prompt_tokens": 59.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 30.969,
+            "predicted_ms": 15.091,
+            "predicted_per_second": 66.265
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "choice",
+          "reason": "wrong_choice",
+          "duration_ms": 203,
+          "usage": {
+            "prompt_tokens": 42.0,
+            "completion_tokens": 11.0
+          },
+          "server_timings": {
+            "prompt_ms": 28.445,
+            "predicted_ms": 157.151,
+            "predicted_per_second": 63.633
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "normalized",
+          "reason": "normalized_match",
+          "duration_ms": 156,
+          "usage": {
+            "prompt_tokens": 37.0,
+            "completion_tokens": 4.0
+          },
+          "server_timings": {
+            "prompt_ms": 67.11,
+            "predicted_ms": 52.188,
+            "predicted_per_second": 57.484
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "json_fields",
+          "reason": "json_fields_match",
+          "duration_ms": 421,
+          "usage": {
+            "prompt_tokens": 60.0,
+            "completion_tokens": 17.0
+          },
+          "server_timings": {
+            "prompt_ms": 133.216,
+            "predicted_ms": 268.173,
+            "predicted_per_second": 59.663
+          }
+        },
+        {
+          "status": "check_pass",
+          "scoring_method": "regex",
+          "reason": "regex_match",
+          "duration_ms": 204,
+          "usage": {
+            "prompt_tokens": 54.0,
+            "completion_tokens": 5.0
+          },
+          "server_timings": {
+            "prompt_ms": 116.725,
+            "predicted_ms": 80.787,
+            "predicted_per_second": 49.513
+          }
+        },
+        {
+          "status": "check_fail",
+          "scoring_method": "normalized",
+          "reason": "normalized_mismatch",
+          "duration_ms": 188,
+          "usage": {
+            "prompt_tokens": 45.0,
+            "completion_tokens": 5.0
+          },
+          "server_timings": {
+            "prompt_ms": 91.737,
+            "predicted_ms": 56.274,
+            "predicted_per_second": 71.081
+          }
+        }
+      ],
+      "reproducibility": {
+        "status": "identical",
+        "reference_run_id": "3ec91bed53aa4f0aa444ccb78cc2e1a0",
+        "reference_launch_id": "032658de56e54171ac5b86c1a1ee27cb",
+        "current_launch_id": "032658de56e54171ac5b86c1a1ee27cb",
+        "compared": 12,
+        "identical": 12
+      },
+      "checks": {
+        "evaluation 2 completed every case": true,
+        "second run reproduced every output": true
+      }
+    },
+    "outputs": {
+      "cases": [
+        {
+          "case": "Addition",
+          "output": "The answer to 17 + 25 is 42.",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Multiplication",
+          "output": "The answer is 63.",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Unit conversion",
+          "output": "There are 180 minutes in 3 hours.",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Capital of France",
+          "output": "France",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Capital of Japan",
+          "output": "Japan",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Multiple choice",
+          "output": "D",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Sentiment",
+          "output": "Negative",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Yes or no",
+          "output": "No, 17 is not a prime number.",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Instruction following",
+          "output": "acknowledged",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "JSON output",
+          "output": "{\n  \"name\": \"Ana\",\n  \"age\": 30\n}",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Hex color format",
+          "output": "#FF0000",
+          "matches_evaluated_hash": true
+        },
+        {
+          "case": "Reverse a word",
+          "output": "The result is:",
+          "matches_evaluated_hash": true
+        }
+      ],
+      "identical_to_evaluation": 12
+    },
+    "observe": {
+      "resources": {
+        "cpu_percent": "0.01%",
+        "memory": "868.9MiB / 2GiB",
+        "memory_percent": "42.42%",
+        "pids": "27"
+      },
+      "metrics": {
+        "llamacpp:prompt_tokens_total": 852.0,
+        "llamacpp:prompt_tokens_cached_total": 908.0,
+        "llamacpp:prompt_seconds_total": 3.45902,
+        "llamacpp:tokens_predicted_total": 256.0,
+        "llamacpp:tokens_predicted_seconds_total": 3.61282,
+        "llamacpp:n_decode_total": 289.0,
+        "llamacpp:spec_decode_num_draft_tokens_total": 0.0,
+        "llamacpp:spec_decode_num_accepted_tokens_total": 0.0,
+        "llamacpp:spec_decode_num_drafts_total": 0.0,
+        "llamacpp:requests_processing": 0.0
+      },
+      "operations": 44,
+      "checks": {
+        "server metrics collected": true,
+        "server log omits prompt text": true,
+        "server log omits the key": true
+      },
+      "gpu_memory_growth_mib": 0
+    },
+    "crash_during_evaluation": {
+      "status": "interrupted",
+      "recorded": 3,
+      "last": {
+        "case_index": 2,
+        "status": "error",
+        "reason": "endpoint_unavailable_or_invalid"
+      },
+      "checks": {
+        "crash interrupts the run with an error, never a pass": true,
+        "server exit detected and recorded": true,
+        "no hidden retry after the crash": true,
+        "crashed server cleaned up": true
+      },
+      "managed_status": "failed",
+      "reason": "server_exited_137"
+    },
+    "restart": {
+      "seconds": 5.83,
+      "checks": {
+        "explicit restart ready": true,
+        "evaluation after restart completed": true,
+        "outputs identical across server launches": true
+      },
+      "reproducibility": {
+        "status": "identical",
+        "reference_run_id": "77c3fb06784641dcada2ac94242f7748",
+        "reference_launch_id": "032658de56e54171ac5b86c1a1ee27cb",
+        "current_launch_id": "f7626742c26640a68222a144e623f809",
+        "compared": 12,
+        "identical": 12
+      }
+    },
+    "studio_crash": {
+      "containers_after_crash": 2,
+      "checks": {
+        "Docker-owned server outlives the crashed Studio": true,
+        "reopen marks the launch interrupted": true,
+        "reopen removed the orphaned containers": true,
+        "reopen never reconnects by itself": true,
+        "start after reopen ready": true
+      },
+      "status_after_reopen": "interrupted"
+    },
+    "studio_reopen": {
+      "seconds": 3.52
+    },
+    "export": {
+      "files": [
+        "README.md",
+        "assessment.json",
+        "evaluation-cases.example.jsonl",
+        "evidence-summary.md",
+        "model-contract.json",
+        "operations.md",
+        "serving-manifest.json",
+        "workspace-plan.json"
+      ],
+      "history": 4,
+      "operations": 68,
+      "checks": {
+        "exported manifest matches its recorded digest": true,
+        "export omits keys": true,
+        "database omits keys": true,
+        "operations log omits keys": true,
+        "operations log omits prompts": true
+      }
+    },
+    "stop": {
+      "checks": {
+        "stop removed every container": true
+      }
+    }
+  },
+  "completed": true,
+  "installed_build": {
+    "schema": "furnace-windows-installer-v1",
+    "version": "0.1.0",
+    "commit": "d3d683684e6c48be435c507be70efface5274523",
+    "built_at": "2026-11-29T21:07:36.306223+00:00",
+    "published": false,
+    "source_dirty": false,
+    "platform": "windows-x64",
+    "experience": "researcher-infrastructure-preview",
+    "python": "3.12.13",
+    "compiler": "Inno Setup 6.4.3",
+    "signed": false,
+    "wheel_sha256": {
+      "furnace_bench-0.1.0-py3-none-any.whl": "525ffc8f98db594f9b2309e73bbb7c8ebbfc9e0394216ef442d2907f8a7a7bef",
+      "furnace-0.1.0-py3-none-any.whl": "a5c73f90a2e18846ceb68e02101f6044ef93cdc893303d4329fe842d93578c83",
+      "furnace_api-0.1.0-py3-none-any.whl": "b2388654b89abe97030d7ae1a807b24fd5f8045e8c797ae58a376fbeb539aeec"
+    },
+    "reproducibility": "Repeatable pinned-input recipe; binary identity is not established (PE timestamps/signing)."
+  },
+  "failures": [],
+  "result": "passed"
+}

@@ -1,0 +1,7 @@
+{
+  "containers": [],
+  "networks": [],
+  "installer_sha256_after_acceptance": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+  "source_commit": "d3d683684e6c48be435c507be70efface5274523",
+  "source_checkout_clean": true
+}

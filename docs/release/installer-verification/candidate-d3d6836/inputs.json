@@ -1,0 +1,11 @@
+{
+  "schema": "furnace-installed-acceptance-inputs-v1",
+  "studio_install": "install.json",
+  "document_install": "install.json",
+  "smoke": "installed-smoke.json",
+  "qwen": "qwen-cpu.json",
+  "granite": "granite-cpu.json",
+  "document_suite": "everyday-cpu.json",
+  "document_ui": "browser/record.json",
+  "suite": "suite.json"
+}
