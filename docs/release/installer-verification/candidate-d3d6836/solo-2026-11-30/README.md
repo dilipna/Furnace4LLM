@@ -24,7 +24,7 @@ for owner use; no model is left running. The original frozen acceptance stays un
 
 [Live model screenshot](browser-final/live-model-browser.png),
 [stopped/reloaded screenshot](browser-final/stopped-model-browser.png),
-[owner start sheet](control-snapshots/START-HERE.txt),
+[historical owner start sheet](control-snapshots/START-HERE.txt),
 [portable narrative](../../../../operations/solo-live-demo.md).
 Snapshots retain the machine's paths; `.py.txt`/`.cmd.txt` files are forensic text,
 not portable commands to execute blindly. The actual launchers are in the owner's
@@ -54,3 +54,8 @@ original same-byte acceptance is separate. RWKV remains experimental with its
 previous mixed result and is not the selected demo model. Later Docker recovery
 and this successful rehearsal do not establish the cause of its earlier load failure.
 Nothing was published, deployed, merged to main or billed.
+
+## Presentation-day readiness finish
+
+[Current one-click prerequisite check, owner sheet and actual verification](readiness/README.md).
+The earlier snapshots and model results above stay unchanged.

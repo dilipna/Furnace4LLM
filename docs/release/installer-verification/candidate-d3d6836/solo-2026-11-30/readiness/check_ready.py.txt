@@ -1,0 +1,224 @@
+"""Local solo-demo prerequisite check. No model start, download, deletion or DB writes."""
+
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+
+class NotReady(RuntimeError):
+    pass
+
+
+def file_matches(path, size, expected):
+    if not path.is_file() or path.is_symlink() or path.stat().st_size != size:
+        raise NotReady("Expected file is missing or has the wrong size: " + path.name)
+    with path.open("rb") as stream:
+        actual = hashlib.file_digest(stream, "sha256").hexdigest()
+    if actual != expected:
+        raise NotReady("File hash mismatch; file retained unchanged: " + path.name)
+
+
+def configuration_matches(project, expected, count):
+    cases = project.get("cases", [])
+    content = {
+        "selection": project.get("managed_server", {}).get("selection"),
+        "cases": [
+            {
+                k: c.get(k)
+                for k in ("name", "input", "expected_behavior", "expected_output", "scoring")
+            }
+            for c in cases
+        ],
+    }
+    actual = hashlib.sha256(
+        json.dumps(content, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    if len(cases) != count or actual != expected:
+        raise NotReady(
+            "Saved model/cases changed. Review them in Studio; do not silently reset or replace evidence."
+        )
+
+
+def checked(command, run=subprocess.run):
+    try:
+        result = run(command, capture_output=True, text=True, timeout=15)
+    except subprocess.TimeoutExpired:
+        raise NotReady(
+            "Docker query timed out. Wait for engine health; this helper does not restart Docker."
+        ) from None
+    if result.returncode != 0:
+        raise NotReady(
+            "Docker query failed. Open Docker Desktop and inspect its status; nothing was changed."
+        )
+    return result.stdout
+
+
+def docker_ready(selection, images, scope, run=subprocess.run):
+    info = json.loads(checked(["docker", "info", "--format", "{{json .}}"], run))
+    if (
+        not isinstance(info, dict)
+        or not isinstance(info.get("MemTotal"), int)
+        or not isinstance(info.get("NCPU"), int)
+    ):
+        raise NotReady("Docker returned unexpected resource data; readiness is not confirmed.")
+    if info.get("OSType") != "linux":
+        raise NotReady("Linux containers are required for this demo.")
+    if (
+        info.get("MemTotal", 0) < (selection["memory_mb"] + 512) * 1024 * 1024
+        or info.get("NCPU", 0) < selection["cpus"]
+    ):
+        raise NotReady(
+            "Docker lacks the saved demo's CPU/memory prerequisites. Review Studio preflight; no settings were changed."
+        )
+    for image in images:
+        try:
+            image_id = checked(
+                ["docker", "image", "inspect", image, "--format", "{{.Id}}"], run
+            ).strip()
+        except NotReady:
+            raise NotReady(
+                "Pinned image could not be inspected. Check Docker health, then use explicit Prepare in Studio if the image is missing; nothing was downloaded."
+            ) from None
+        if not re.fullmatch(r"sha256:[a-f0-9]{64}", image_id):
+            raise NotReady(
+                "Pinned image identity could not be inspected; prepare it explicitly in Studio."
+            )
+    for command in (
+        [
+            "docker",
+            "ps",
+            "--all",
+            "--filter",
+            "label=furnace.managed.workspace=" + scope,
+            "--format",
+            "{{.Names}}",
+        ],
+        [
+            "docker",
+            "network",
+            "ls",
+            "--filter",
+            "label=furnace.managed.workspace=" + scope,
+            "--format",
+            "{{.Name}}",
+        ],
+    ):
+        if checked(command, run).strip():
+            raise NotReady(
+                "This demo workspace still has managed resources. Use Studio's existing Stop/recovery path before a fresh rehearsal."
+            )
+    return {
+        "server": info.get("ServerVersion"),
+        "os": info["OSType"],
+        "memory_bytes": info["MemTotal"],
+        "cpus": info["NCPU"],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    if args.out and args.out.exists():
+        raise SystemExit("Choose a new report filename; earlier observations are retained.")
+    import furnace_api
+    from furnace.runtime.catalog import ENGINES, MODELS, RELAY_IMAGE
+    from furnace.runtime.lease import WorkspaceLease
+    from furnace.runtime.serving import workspace_scope
+
+    root = Path(__file__).resolve().parent
+    identity = json.loads((root / "demo-identity.json").read_text())
+    config = json.loads((root / "readiness-config.json").read_text())
+    app = Path(config["app"])
+    report = {
+        "schema": "furnace-solo-demo-readiness-v1",
+        "ready": False,
+        "recorded_at": datetime.now(UTC).isoformat(),
+        "scope": "Prerequisites only, not inference, human comprehension, or a guarantee of future availability",
+        "checks": [],
+    }
+    try:
+        if not Path(sys.executable).resolve().is_relative_to(app) or not Path(
+            furnace_api.__file__
+        ).resolve().is_relative_to(app):
+            raise NotReady("Run using this demo app's bundled interpreter.")
+        build = json.loads((app / "build.json").read_text())
+        if build["commit"] != identity["source_commit"]:
+            raise NotReady("Installed build does not match the accepted demo source.")
+        file_matches(Path(config["installer"]), 33561383, identity["installer_sha256"])
+        report["checks"].append("accepted installer hash and installed build identity")
+        workspace = Path(identity["workspace"])
+        if (
+            not (workspace / "studio.sqlite3").is_file()
+            or not (workspace / "studio.lock").is_file()
+            or (workspace / "studio.lock").stat().st_size == 0
+        ):
+            raise NotReady(
+                "Prepared workspace is missing. Do not create an empty replacement during the demo."
+            )
+        with WorkspaceLease(workspace):
+            with sqlite3.connect(
+                (workspace / "studio.sqlite3").as_uri() + "?mode=ro", uri=True
+            ) as db:
+                row = db.execute(
+                    "SELECT data FROM projects WHERE id=?", (identity["project_id"],)
+                ).fetchone()
+                if row is None:
+                    raise NotReady("Prepared project is missing.")
+                project = json.loads(row[0])
+            selection = project.get("managed_server", {}).get("selection", {})
+            if (
+                selection.get("model") != config["model"]
+                or selection.get("accelerator") != "cpu"
+                or workspace_scope(workspace) != identity["workspace_scope"]
+            ):
+                raise NotReady(
+                    "Demo model, CPU choice or workspace identity differs from the reviewed setup."
+                )
+            configuration_matches(project, config["configuration_sha256"], config["case_count"])
+            report["checks"].append("saved recipe and twelve reference cases unchanged")
+            recipe = MODELS[config["model"]]
+            weights = Path(config["artifacts"]) / "blobs/sha256" / recipe.weights.sha256
+            try:
+                file_matches(weights, recipe.weights.size, recipe.weights.sha256)
+            except NotReady:
+                raise NotReady(
+                    "Cached model weights are missing or changed. Use explicit Prepare in Studio; this check retained the files unchanged."
+                ) from None
+            report["checks"].append("cached weights fully hashed without moving or modifying them")
+            report["docker"] = docker_ready(
+                project["managed_server"]["selection"],
+                [ENGINES[recipe.engine].images["cpu"], RELAY_IMAGE],
+                identity["workspace_scope"],
+            )
+            report["checks"].append(
+                "Linux Docker, resources, pinned images and no leftover demo resources"
+            )
+        report["ready"] = True
+        report["next_action"] = (
+            "Open-Furnace-Demo.cmd, approve Start in Studio, then follow START-HERE.txt."
+        )
+    except (OSError, ValueError, KeyError, RuntimeError, sqlite3.Error) as error:
+        report["blocker"] = str(error)
+    if args.out:
+        args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(
+        "READY - prerequisites passed; inference is still a separate live step."
+        if report["ready"]
+        else "NOT READY - " + report.get("blocker", "inspection failed")
+    )
+    for check in report["checks"]:
+        print("  PASS:", check)
+    if report["ready"]:
+        print(report["next_action"])
+    return 0 if report["ready"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
