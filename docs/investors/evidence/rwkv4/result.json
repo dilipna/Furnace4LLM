@@ -1,0 +1,2515 @@
+{
+  "schema": "furnace-outside-researcher-validation-v1",
+  "started_at": "2026-11-30T07:11:00.867971+00:00",
+  "furnace_source": "d3d683684e6c48be435c507be70efface5274523",
+  "execution": "Unmodified frozen-source Studio process through actual HTTP API and Docker; not installed-binary acceptance or human onboarding",
+  "model": "RWKV/rwkv-4-169m-pile",
+  "revision": "46bdc280eb97b6141d5d51a935e0c4870ecaefcc",
+  "accelerator": "cpu",
+  "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+  "suite_sha256": "9564cf10d191873556f726a1d8f99c6e87c354cbd45c1216cfc4028ae0afaa86",
+  "steps": {
+    "studio_start": {
+      "seconds": 2.94
+    },
+    "select": {
+      "id": "5e4f4490e08147e0a0d942640bab059f",
+      "name": "Outside researcher RWKV-4 CPU trial",
+      "path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model",
+      "assessment": {
+        "schema_version": "furnace.starter/v1",
+        "mode": "local_static_assessment",
+        "execution_performed": false,
+        "provisioning_performed": false,
+        "inventory": {
+          "regular_files": 7,
+          "skipped_links": 0
+        },
+        "declared_metadata": {
+          "declared_model_type": "rwkv",
+          "custom_code_declared": false
+        },
+        "file_evidence": {
+          "configuration_file_present": true,
+          "checkpoint_file_present": true,
+          "python_source_present": false,
+          "dependency_manifest_present": false,
+          "test_files_present": false
+        },
+        "warnings": [],
+        "capabilities": [
+          {
+            "area": "model_loading",
+            "status": "unverified",
+            "next_action": "Review the architecture, checkpoint format, license and loading code; supply a model-specific adapter."
+          },
+          {
+            "area": "serving_and_harness",
+            "status": "unverified",
+            "next_action": "Define input/output examples, device requirements and a bounded inference call before choosing a server."
+          },
+          {
+            "area": "security",
+            "status": "unverified",
+            "next_action": "Review model code/dependencies, isolate execution, configure authentication, secret storage and access policy."
+          },
+          {
+            "area": "evaluations",
+            "status": "unverified",
+            "next_action": "Supply representative cases, expected behavior and acceptance criteria for this model's task."
+          },
+          {
+            "area": "logs_and_metrics",
+            "status": "unverified",
+            "next_action": "Choose request/error/resource metrics and redact sensitive inputs; define retention."
+          },
+          {
+            "area": "operations",
+            "status": "unverified",
+            "next_action": "Validate readiness, resource limits, restart/recovery, backups where needed, and clean shutdown."
+          }
+        ],
+        "limitations": [
+          "File presence does not establish correctness, security or runtime compatibility.",
+          "No model weights were loaded, project code executed, or remote service contacted.",
+          "Serving engine compatibility and managed-service readiness are not established."
+        ]
+      },
+      "contract": {
+        "architecture": "RWKV-4 recurrent language model",
+        "task": "text_generation",
+        "revision": "46bdc280eb97b6141d5d51a935e0c4870ecaefcc",
+        "license": "Apache-2.0 (original author checkpoint card; converted weights)",
+        "device": "cpu",
+        "notes": "Native prefix completion, not chat. Researcher supplies dependency image and adapter; platform unchanged."
+      },
+      "plan": null,
+      "cases": [],
+      "runtime": "not_connected",
+      "evaluation": null,
+      "events": [
+        {
+          "at": "2026-11-30T07:11:04.051451+00:00",
+          "message": "Local files inspected; model code and weights were not executed"
+        },
+        {
+          "at": "2026-11-30T07:11:04.074506+00:00",
+          "message": "Model contract saved; runtime compatibility remains unverified"
+        },
+        {
+          "at": "2026-11-30T07:11:04.123114+00:00",
+          "message": "Managed model selected: researcher-rwkv4-169m on cpu"
+        }
+      ],
+      "revision": 2,
+      "managed_server": {
+        "selection": {
+          "model": "python-adapter",
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "threads": 4,
+          "memory_mb": 3072,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "request_timeout_seconds": 60,
+          "max_tokens": 32,
+          "evaluation_budget_seconds": 900,
+          "python": {
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "model_id": "researcher-rwkv4-169m",
+            "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+          }
+        },
+        "status": "configured",
+        "reason": "Selection saved; nothing downloaded or started",
+        "manifest": {
+          "schema": "furnace-serving-manifest-v1",
+          "adapter": {
+            "kind": "python",
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "code": {
+              "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+              "files": 1,
+              "bytes": 2030,
+              "basis": "file contents"
+            },
+            "weights": {
+              "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+              "files": 7,
+              "bytes": 679560819,
+              "basis": "file names and sizes"
+            }
+          },
+          "model": {
+            "alias": "researcher-rwkv4-169m"
+          },
+          "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+          "settings": {
+            "accelerator": "cpu",
+            "context_tokens": 1024,
+            "cpus": 4.0,
+            "max_output_tokens": 32,
+            "memory_mb": 3072,
+            "threads": 4
+          }
+        },
+        "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+        "updated_at": "2026-11-30T07:11:04.123114+00:00"
+      },
+      "configuration_sha256": "56f6f3a209059a6d6653079220a885731997026903bd14f1526b87d0effa5340",
+      "model_endpoint": {
+        "connection": null,
+        "state": {
+          "status": "disconnected"
+        },
+        "configuration_sha256": "b7fc4ea7c941d81f413aecb391035af9b3d51f2a09f2da3de885d633ef35263d",
+        "evaluation": null,
+        "reproducibility": null,
+        "history": [],
+        "history_limit": 10,
+        "verification": "no_current_endpoint_evidence",
+        "model_identity_independently_verified": false,
+        "weights_verified_before_launch": false,
+        "server_managed_by_furnace": false,
+        "limits": "HTTP protocol observation only. Declared revision is not independently attested. Rule checks (exact, contains, numeric, choice, regex, JSON fields) are not human quality judgements; duration is a non-streaming round trip, not TTFT. No automatic repair/performance verdict."
+      },
+      "evaluation_verification": "no_current_evidence"
+    },
+    "cases": {
+      "id": "5e4f4490e08147e0a0d942640bab059f",
+      "name": "Outside researcher RWKV-4 CPU trial",
+      "path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model",
+      "assessment": {
+        "schema_version": "furnace.starter/v1",
+        "mode": "local_static_assessment",
+        "execution_performed": false,
+        "provisioning_performed": false,
+        "inventory": {
+          "regular_files": 7,
+          "skipped_links": 0
+        },
+        "declared_metadata": {
+          "declared_model_type": "rwkv",
+          "custom_code_declared": false
+        },
+        "file_evidence": {
+          "configuration_file_present": true,
+          "checkpoint_file_present": true,
+          "python_source_present": false,
+          "dependency_manifest_present": false,
+          "test_files_present": false
+        },
+        "warnings": [],
+        "capabilities": [
+          {
+            "area": "model_loading",
+            "status": "unverified",
+            "next_action": "Review the architecture, checkpoint format, license and loading code; supply a model-specific adapter."
+          },
+          {
+            "area": "serving_and_harness",
+            "status": "unverified",
+            "next_action": "Define input/output examples, device requirements and a bounded inference call before choosing a server."
+          },
+          {
+            "area": "security",
+            "status": "unverified",
+            "next_action": "Review model code/dependencies, isolate execution, configure authentication, secret storage and access policy."
+          },
+          {
+            "area": "evaluations",
+            "status": "unverified",
+            "next_action": "Supply representative cases, expected behavior and acceptance criteria for this model's task."
+          },
+          {
+            "area": "logs_and_metrics",
+            "status": "unverified",
+            "next_action": "Choose request/error/resource metrics and redact sensitive inputs; define retention."
+          },
+          {
+            "area": "operations",
+            "status": "unverified",
+            "next_action": "Validate readiness, resource limits, restart/recovery, backups where needed, and clean shutdown."
+          }
+        ],
+        "limitations": [
+          "File presence does not establish correctness, security or runtime compatibility.",
+          "No model weights were loaded, project code executed, or remote service contacted.",
+          "Serving engine compatibility and managed-service readiness are not established."
+        ]
+      },
+      "contract": {
+        "architecture": "RWKV-4 recurrent language model",
+        "task": "text_generation",
+        "revision": "46bdc280eb97b6141d5d51a935e0c4870ecaefcc",
+        "license": "Apache-2.0 (original author checkpoint card; converted weights)",
+        "device": "cpu",
+        "notes": "Native prefix completion, not chat. Researcher supplies dependency image and adapter; platform unchanged."
+      },
+      "plan": null,
+      "cases": [
+        {
+          "name": "France capital",
+          "input": "The capital of France is",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "Paris",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "Paris"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Japan capital",
+          "input": "The capital of Japan is",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "Tokyo",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "Tokyo"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Germany capital",
+          "input": "The capital of Germany is",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "Berlin",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "Berlin"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Italy capital",
+          "input": "The capital of Italy is",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "Rome",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "Rome"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Water freezing",
+          "input": "Water freezes at 0 degrees",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "Celsius",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "Celsius"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Week length",
+          "input": "There are seven days in a",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "week",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "week"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Hours per day",
+          "input": "There are 24 hours in a",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "day",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "day"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Opposite",
+          "input": "The opposite of hot is",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "cold",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "cold"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Earth satellite",
+          "input": "The natural satellite of the Earth is the",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "Moon",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "Moon"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Ocean",
+          "input": "The largest ocean on Earth is the",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "Pacific",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "Pacific"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Arithmetic",
+          "input": "Two plus two equals",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "four",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "four"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        },
+        {
+          "name": "Language",
+          "input": "The main language spoken in France is",
+          "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+          "expected_output": "French",
+          "scoring": {
+            "method": "contains",
+            "value": null,
+            "values": [
+              "French"
+            ],
+            "number": null,
+            "tolerance": 0,
+            "options": null,
+            "fields": null
+          },
+          "status": "not_run"
+        }
+      ],
+      "runtime": "not_connected",
+      "evaluation": null,
+      "events": [
+        {
+          "at": "2026-11-30T07:11:04.051451+00:00",
+          "message": "Local files inspected; model code and weights were not executed"
+        },
+        {
+          "at": "2026-11-30T07:11:04.074506+00:00",
+          "message": "Model contract saved; runtime compatibility remains unverified"
+        },
+        {
+          "at": "2026-11-30T07:11:04.123114+00:00",
+          "message": "Managed model selected: researcher-rwkv4-169m on cpu"
+        },
+        {
+          "at": "2026-11-30T07:11:04.150154+00:00",
+          "message": "Evaluation cases saved; no model evaluation has run"
+        }
+      ],
+      "revision": 3,
+      "managed_server": {
+        "selection": {
+          "model": "python-adapter",
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "threads": 4,
+          "memory_mb": 3072,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "request_timeout_seconds": 60,
+          "max_tokens": 32,
+          "evaluation_budget_seconds": 900,
+          "python": {
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "model_id": "researcher-rwkv4-169m",
+            "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+          }
+        },
+        "status": "configured",
+        "reason": "Selection saved; nothing downloaded or started",
+        "manifest": {
+          "schema": "furnace-serving-manifest-v1",
+          "adapter": {
+            "kind": "python",
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "code": {
+              "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+              "files": 1,
+              "bytes": 2030,
+              "basis": "file contents"
+            },
+            "weights": {
+              "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+              "files": 7,
+              "bytes": 679560819,
+              "basis": "file names and sizes"
+            }
+          },
+          "model": {
+            "alias": "researcher-rwkv4-169m"
+          },
+          "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+          "settings": {
+            "accelerator": "cpu",
+            "context_tokens": 1024,
+            "cpus": 4.0,
+            "max_output_tokens": 32,
+            "memory_mb": 3072,
+            "threads": 4
+          }
+        },
+        "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+        "updated_at": "2026-11-30T07:11:04.123114+00:00"
+      },
+      "configuration_sha256": "27ec9759874b3332ef92d6a3f1106c25af56a82ab86701662ca9f6215f9cdfee",
+      "model_endpoint": {
+        "connection": null,
+        "state": {
+          "status": "disconnected"
+        },
+        "configuration_sha256": "b9b336e283ad2ab115eb1b8b531660d37a07d9ab8d193c102c2625e66ba808d1",
+        "evaluation": null,
+        "reproducibility": null,
+        "history": [],
+        "history_limit": 10,
+        "verification": "no_current_endpoint_evidence",
+        "model_identity_independently_verified": false,
+        "weights_verified_before_launch": false,
+        "server_managed_by_furnace": false,
+        "limits": "HTTP protocol observation only. Declared revision is not independently attested. Rule checks (exact, contains, numeric, choice, regex, JSON fields) are not human quality judgements; duration is a non-streaming round trip, not TTFT. No automatic repair/performance verdict."
+      },
+      "evaluation_verification": "no_current_evidence"
+    },
+    "prepare": {
+      "selection": {
+        "model": "python-adapter",
+        "accelerator": "cpu",
+        "context_tokens": 1024,
+        "threads": 4,
+        "memory_mb": 3072,
+        "cpus": 4.0,
+        "max_output_tokens": 32,
+        "request_timeout_seconds": 60,
+        "max_tokens": 32,
+        "evaluation_budget_seconds": 900,
+        "python": {
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+          "entrypoint": "researcher_adapter:ResearcherModel",
+          "model_id": "researcher-rwkv4-169m",
+          "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+        }
+      },
+      "status": "prepared",
+      "reason": "Adapter image present; no pinned weights to download",
+      "manifest": {
+        "schema": "furnace-serving-manifest-v1",
+        "adapter": {
+          "kind": "python",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "entrypoint": "researcher_adapter:ResearcherModel",
+          "code": {
+            "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+            "files": 1,
+            "bytes": 2030,
+            "basis": "file contents"
+          },
+          "weights": {
+            "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+            "files": 7,
+            "bytes": 679560819,
+            "basis": "file names and sizes"
+          }
+        },
+        "model": {
+          "alias": "researcher-rwkv4-169m"
+        },
+        "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+        "settings": {
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "memory_mb": 3072,
+          "threads": 4
+        }
+      },
+      "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+      "updated_at": "2026-11-30T07:11:05.781435+00:00",
+      "prepared_at": "2026-11-30T07:11:05.778685+00:00",
+      "preparation": null,
+      "weights": null,
+      "api_key_persisted": false
+    },
+    "start": {
+      "selection": {
+        "model": "python-adapter",
+        "accelerator": "cpu",
+        "context_tokens": 1024,
+        "threads": 4,
+        "memory_mb": 3072,
+        "cpus": 4.0,
+        "max_output_tokens": 32,
+        "request_timeout_seconds": 60,
+        "max_tokens": 32,
+        "evaluation_budget_seconds": 900,
+        "python": {
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+          "entrypoint": "researcher_adapter:ResearcherModel",
+          "model_id": "researcher-rwkv4-169m",
+          "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+        }
+      },
+      "status": "ready",
+      "reason": "Server reports healthy; connected for evaluation",
+      "manifest": {
+        "schema": "furnace-serving-manifest-v1",
+        "adapter": {
+          "kind": "python",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "entrypoint": "researcher_adapter:ResearcherModel",
+          "code": {
+            "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+            "files": 1,
+            "bytes": 2030,
+            "basis": "file contents"
+          },
+          "weights": {
+            "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+            "files": 7,
+            "bytes": 679560819,
+            "basis": "file names and sizes"
+          }
+        },
+        "model": {
+          "alias": "researcher-rwkv4-169m"
+        },
+        "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+        "settings": {
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "memory_mb": 3072,
+          "threads": 4
+        }
+      },
+      "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+      "updated_at": "2026-11-30T07:11:42.884567+00:00",
+      "prepared_at": "2026-11-30T07:11:05.778685+00:00",
+      "launch": {
+        "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "port": 51119,
+        "base_url": "http://127.0.0.1:51119/v1",
+        "started_at": "2026-11-30T07:11:10.585931+00:00"
+      },
+      "ready_at": "2026-11-30T07:11:42.876958+00:00",
+      "start_seconds": 36.12,
+      "load_seconds": 32.28,
+      "preparation": null,
+      "weights": null,
+      "api_key_persisted": false
+    },
+    "isolation": {
+      "user": "10001:10001",
+      "read_only_root": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "gpu_requested": false,
+      "memory_bytes": 3221225472,
+      "networks": [
+        "furnace-net-c70ba55424c5df2e-5e4f4490e08147e0a0d942640bab059f"
+      ],
+      "weights_verified_by_furnace": false
+    },
+    "evaluation_1": {
+      "evaluation": {
+        "run_id": "6f43472a21194976a842cdd7ae7a2225",
+        "at": "2026-11-30T07:11:43.360527+00:00",
+        "project_id": "5e4f4490e08147e0a0d942640bab059f",
+        "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+        "protocol": "local-chat-v1",
+        "status": "completed",
+        "execution_kind": "local_endpoint_response",
+        "model_identity_independently_verified": false,
+        "results": [
+          {
+            "case_index": 0,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "8ed0ad308e04447b9c7e1644e0470476",
+            "duration_ms": 6796,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "848fc19187be4960e66cdea90cf95add72612ff1926a1baf61392e9eb9f23fae"
+          },
+          {
+            "case_index": 1,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "1c38ec38802e4a43b5ea23008fa5341c",
+            "duration_ms": 1140,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "3f3c500877d18ddf68ffdf2a81c8838479274639a99313362f934e89c48ffca1"
+          },
+          {
+            "case_index": 2,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "9ae75d382ff54f7bb516fe1c65970612",
+            "duration_ms": 1250,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "43344043dbfb7f1a4ba70e68f9cf1c16d0673df48b8c0a05bdcf523e87dac24c"
+          },
+          {
+            "case_index": 3,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "242008c5979a4bb8ac75433cc8c74aa1",
+            "duration_ms": 1937,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b88d3ce0a3c682df819d6449ea6077be15e0fa09c2cfba243012fa130be16de"
+          },
+          {
+            "case_index": 4,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "d0ed1c6a629f4d4ea6f4404da9e41387",
+            "duration_ms": 328,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "48958bd8fbb4ccea8cff417157b3fd62bf79a7f78d7c5e92b0b99d29fbdd7b99"
+          },
+          {
+            "case_index": 5,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "7bdd3d4617fc4fa081789cbb94551ed2",
+            "duration_ms": 2172,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "4759f2520548a7b220563d252b05945eb95a378ab008a4959e9206980277b95e"
+          },
+          {
+            "case_index": 6,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "48921a95a8364cd9b12449fbd0a667a6",
+            "duration_ms": 1797,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b767a9e5876cd6fa3477ca71f16e047b66595e75d55e60e58dccf71998bfe7d"
+          },
+          {
+            "case_index": 7,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "22d948991acc4b17890db2ad6eefcc94",
+            "duration_ms": 922,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "adac0c9b4dd77c85df84b473802183ead1aa522eb6bb72276470278958c35135"
+          },
+          {
+            "case_index": 8,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "d01fbd28e5024490a629972550dfd267",
+            "duration_ms": 609,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "22d84548947566f31a284f8548742ee6b6c96d979f7daa0fac83dec0d04d905d"
+          },
+          {
+            "case_index": 9,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "275afe1744694e6088ff4342b3877f92",
+            "duration_ms": 1047,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "4119db46f2c5a81058f0c40c2e9a6bfde8817f4ba9edfab99271e774ff1945fc"
+          },
+          {
+            "case_index": 10,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "aef7131df868495c80c66a6424c3594e",
+            "duration_ms": 4109,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b1f9040a21bf9c7d6b7dbdbceda31198c899605501187e9744f214d8a637d07"
+          },
+          {
+            "case_index": 11,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "3c16350f154a4a92a76c16de7ba19785",
+            "duration_ms": 6156,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "0b5b73e75fc66dbf502d78e3b4439f74230be0b6394b320762febc31550f398b"
+          }
+        ],
+        "declared_revision": "python adapter researcher_adapter:ResearcherModel code sha256:2398f9959d2bd191",
+        "model_id": "researcher-rwkv4-169m",
+        "case_count": 12,
+        "suite_sha256": "3f12c828d045b2a5fbf4b40a19205ab8ba36d84d38387e71a2d2b6cd7d87dba5",
+        "sampling": {
+          "temperature": 0,
+          "max_tokens": 32
+        },
+        "scorer": "furnace-rules-v3",
+        "budget_seconds": 900,
+        "server": {
+          "model": "researcher-rwkv4-169m",
+          "engine": "python-adapter",
+          "code_sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+          "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+          "accelerator": "cpu",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "weights_verified": false
+        },
+        "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "weights_verified_before_launch": false,
+        "elapsed_seconds": 28.55
+      },
+      "reproducibility": {
+        "status": "no_earlier_run",
+        "compared": 0,
+        "identical": 0
+      }
+    },
+    "evaluation_2": {
+      "evaluation": {
+        "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+        "at": "2026-11-30T07:12:11.992446+00:00",
+        "project_id": "5e4f4490e08147e0a0d942640bab059f",
+        "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+        "protocol": "local-chat-v1",
+        "status": "completed",
+        "execution_kind": "local_endpoint_response",
+        "model_identity_independently_verified": false,
+        "results": [
+          {
+            "case_index": 0,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "c336a9da07e0440797285a6548647df3",
+            "duration_ms": 2469,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "848fc19187be4960e66cdea90cf95add72612ff1926a1baf61392e9eb9f23fae"
+          },
+          {
+            "case_index": 1,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "2a8706c0533b4c22aece6e8e934d0f7f",
+            "duration_ms": 1656,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "3f3c500877d18ddf68ffdf2a81c8838479274639a99313362f934e89c48ffca1"
+          },
+          {
+            "case_index": 2,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "d6b51390794348f69c9dd2064059187a",
+            "duration_ms": 1172,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "43344043dbfb7f1a4ba70e68f9cf1c16d0673df48b8c0a05bdcf523e87dac24c"
+          },
+          {
+            "case_index": 3,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "e77377dbf79a47afb5386ba2b34d0419",
+            "duration_ms": 5187,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b88d3ce0a3c682df819d6449ea6077be15e0fa09c2cfba243012fa130be16de"
+          },
+          {
+            "case_index": 4,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "b10fa3ded60e4739a25ad020cf0cd229",
+            "duration_ms": 468,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "48958bd8fbb4ccea8cff417157b3fd62bf79a7f78d7c5e92b0b99d29fbdd7b99"
+          },
+          {
+            "case_index": 5,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "2a43eb3d82ed4976b4f9242e48dbadfd",
+            "duration_ms": 3578,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "4759f2520548a7b220563d252b05945eb95a378ab008a4959e9206980277b95e"
+          },
+          {
+            "case_index": 6,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "f279df175f454c9f96500a1792c3cd0f",
+            "duration_ms": 3829,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b767a9e5876cd6fa3477ca71f16e047b66595e75d55e60e58dccf71998bfe7d"
+          },
+          {
+            "case_index": 7,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "f198a0ceb10a4ce296fc2e34a4371798",
+            "duration_ms": 1156,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "adac0c9b4dd77c85df84b473802183ead1aa522eb6bb72276470278958c35135"
+          },
+          {
+            "case_index": 8,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "1d191e9bbd074399a28d66259191fb59",
+            "duration_ms": 4047,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "22d84548947566f31a284f8548742ee6b6c96d979f7daa0fac83dec0d04d905d"
+          },
+          {
+            "case_index": 9,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "fa9434509b014ef1a83319a1e5729f2b",
+            "duration_ms": 4516,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "4119db46f2c5a81058f0c40c2e9a6bfde8817f4ba9edfab99271e774ff1945fc"
+          },
+          {
+            "case_index": 10,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "2e4e12b0795c47389d1a6b19f63ee095",
+            "duration_ms": 266,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b1f9040a21bf9c7d6b7dbdbceda31198c899605501187e9744f214d8a637d07"
+          },
+          {
+            "case_index": 11,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "0940562fc8364c9b9a7cd5d6f59a2d91",
+            "duration_ms": 2125,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "0b5b73e75fc66dbf502d78e3b4439f74230be0b6394b320762febc31550f398b"
+          }
+        ],
+        "declared_revision": "python adapter researcher_adapter:ResearcherModel code sha256:2398f9959d2bd191",
+        "model_id": "researcher-rwkv4-169m",
+        "case_count": 12,
+        "suite_sha256": "3f12c828d045b2a5fbf4b40a19205ab8ba36d84d38387e71a2d2b6cd7d87dba5",
+        "sampling": {
+          "temperature": 0,
+          "max_tokens": 32
+        },
+        "scorer": "furnace-rules-v3",
+        "budget_seconds": 900,
+        "server": {
+          "model": "researcher-rwkv4-169m",
+          "engine": "python-adapter",
+          "code_sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+          "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+          "accelerator": "cpu",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "weights_verified": false
+        },
+        "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "weights_verified_before_launch": false,
+        "elapsed_seconds": 30.7
+      },
+      "reproducibility": {
+        "status": "identical",
+        "reference_run_id": "6f43472a21194976a842cdd7ae7a2225",
+        "reference_launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "current_launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "compared": 12,
+        "identical": 12
+      }
+    },
+    "repeat_equality": {
+      "identical": 12,
+      "planned": 12
+    },
+    "outputs": [
+      {
+        "case": "France capital",
+        "input": "The capital of France is",
+        "expected": "Paris",
+        "actual": {
+          "output": " the capital of the French Republic.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "75fec0b2710845c1b8562186fc1bf98b",
+          "duration_ms": 953,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 40
+        }
+      },
+      {
+        "case": "Japan capital",
+        "input": "The capital of Japan is",
+        "expected": "Tokyo",
+        "actual": {
+          "output": " Tokyo, and the capital of the United States is Tokyo.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "ddf894a00d754624a959b41b25450f17",
+          "duration_ms": 2312,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 41
+        }
+      },
+      {
+        "case": "Germany capital",
+        "input": "The capital of Germany is",
+        "expected": "Berlin",
+        "actual": {
+          "output": " the capital of the German Empire.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "926cf42807724366a55c0f4064d6041e",
+          "duration_ms": 1953,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 42
+        }
+      },
+      {
+        "case": "Italy capital",
+        "input": "The capital of Italy is",
+        "expected": "Rome",
+        "actual": {
+          "output": " the city of Pisa, which is the capital of the Italian province of Pisa.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "2d9072b644274ad2b43a8fac66ffb46a",
+          "duration_ms": 3953,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 43
+        }
+      },
+      {
+        "case": "Water freezing",
+        "input": "Water freezes at 0 degrees",
+        "expected": "Celsius",
+        "actual": {
+          "output": " C.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "39be63624272483bb56988c5d15afa73",
+          "duration_ms": 375,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 44
+        }
+      },
+      {
+        "case": "Week length",
+        "input": "There are seven days in a",
+        "expected": "week",
+        "actual": {
+          "output": " row where the government is not able to get the necessary information from the people.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "e601e9865182402d99ce18a900d3ee39",
+          "duration_ms": 5953,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 45
+        }
+      },
+      {
+        "case": "Hours per day",
+        "input": "There are 24 hours in a",
+        "expected": "day",
+        "actual": {
+          "output": " day, and you can get up to 24 hours of sleep.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "c5d4a444cd2f458b98a9a201ce99da97",
+          "duration_ms": 1406,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 46
+        }
+      },
+      {
+        "case": "Opposite",
+        "input": "The opposite of hot is",
+        "expected": "cold",
+        "actual": {
+          "output": " the hotter you are.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "83cd42a7c5a54729a68e867de75efeef",
+          "duration_ms": 813,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 47
+        }
+      },
+      {
+        "case": "Earth satellite",
+        "input": "The natural satellite of the Earth is the",
+        "expected": "Moon",
+        "actual": {
+          "output": " Earth.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "a6d267920676438da544df17bf315d81",
+          "duration_ms": 297,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 48
+        }
+      },
+      {
+        "case": "Ocean",
+        "input": "The largest ocean on Earth is the",
+        "expected": "Pacific",
+        "actual": {
+          "output": " largest in the world.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "82db90b8fa3c4f358f8b974750820e91",
+          "duration_ms": 1172,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 49
+        }
+      },
+      {
+        "case": "Arithmetic",
+        "input": "Two plus two equals",
+        "expected": "four",
+        "actual": {
+          "output": " one.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "8b597f47d18e42f8bea97586dbc7839c",
+          "duration_ms": 687,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 50
+        }
+      },
+      {
+        "case": "Language",
+        "input": "The main language spoken in France is",
+        "expected": "French",
+        "actual": {
+          "output": " French, and the language is spoken in the French-speaking part of France.",
+          "finish_reason": "stop",
+          "model_id": "researcher-rwkv4-169m",
+          "request_id": "bffee466df604e58ab538fafbc28bac1",
+          "duration_ms": 1250,
+          "usage": {},
+          "server_timings": {},
+          "execution_kind": "local_endpoint_response",
+          "model_identity_independently_verified": false,
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+          "project_revision": 51
+        }
+      }
+    ],
+    "observe": {
+      "managed_server": {
+        "selection": {
+          "model": "python-adapter",
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "threads": 4,
+          "memory_mb": 3072,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "request_timeout_seconds": 60,
+          "max_tokens": 32,
+          "evaluation_budget_seconds": 900,
+          "python": {
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "model_id": "researcher-rwkv4-169m",
+            "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+          }
+        },
+        "status": "ready",
+        "reason": "Server reports healthy; connected for evaluation",
+        "manifest": {
+          "schema": "furnace-serving-manifest-v1",
+          "adapter": {
+            "kind": "python",
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "code": {
+              "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+              "files": 1,
+              "bytes": 2030,
+              "basis": "file contents"
+            },
+            "weights": {
+              "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+              "files": 7,
+              "bytes": 679560819,
+              "basis": "file names and sizes"
+            }
+          },
+          "model": {
+            "alias": "researcher-rwkv4-169m"
+          },
+          "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+          "settings": {
+            "accelerator": "cpu",
+            "context_tokens": 1024,
+            "cpus": 4.0,
+            "max_output_tokens": 32,
+            "memory_mb": 3072,
+            "threads": 4
+          }
+        },
+        "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+        "updated_at": "2026-11-30T07:11:42.884567+00:00",
+        "prepared_at": "2026-11-30T07:11:05.778685+00:00",
+        "launch": {
+          "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+          "port": 51119,
+          "base_url": "http://127.0.0.1:51119/v1",
+          "started_at": "2026-11-30T07:11:10.585931+00:00"
+        },
+        "ready_at": "2026-11-30T07:11:42.876958+00:00",
+        "start_seconds": 36.12,
+        "load_seconds": 32.28,
+        "preparation": null,
+        "weights": null,
+        "api_key_persisted": false
+      },
+      "gpu": {},
+      "container": {
+        "running": true,
+        "present": true,
+        "failure": null,
+        "exit_code": 0,
+        "oom_killed": false,
+        "started_at": "2026-11-30T07:11:08.863856043Z",
+        "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "container_id": "9b97842ac115",
+        "networks": [
+          "furnace-net-c70ba55424c5df2e-5e4f4490e08147e0a0d942640bab059f"
+        ]
+      },
+      "resources": {
+        "cpu_percent": "0.02%",
+        "memory": "751.7MiB / 3GiB",
+        "memory_percent": "24.47%",
+        "pids": "7"
+      },
+      "metrics": {
+        "furnace_adapter:requests_total": 36.0,
+        "furnace_adapter:errors_total": 0.0,
+        "furnace_adapter:generation_seconds_total": 79.0441896429993
+      },
+      "logs": "furnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 503 -\nfurnace-adapter: \"GET /health HTTP/1.1\" 200 -\nfurnace-adapter: \"GET /v1/models HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"POST /v1/chat/completions HTTP/1.1\" 200 -\nfurnace-adapter: \"GET /metrics HTTP/1.1\" 200 -\n",
+      "operations": [
+        {
+          "at": "2026-11-30T07:11:05.795347+00:00",
+          "kind": "prepared",
+          "model": "python-adapter",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "seconds": 0.6
+        },
+        {
+          "accelerator": "cpu",
+          "at": "2026-11-30T07:11:42.899245+00:00",
+          "kind": "ready",
+          "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+          "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "start_seconds": 36.12
+        },
+        {
+          "at": "2026-11-30T07:11:42.971419+00:00",
+          "kind": "connected",
+          "managed": true,
+          "model_id": "researcher-rwkv4-169m",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f"
+        },
+        {
+          "at": "2026-11-30T07:11:43.378739+00:00",
+          "cases": 12,
+          "kind": "evaluation_started",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225"
+        },
+        {
+          "at": "2026-11-30T07:11:50.181809+00:00",
+          "duration_ms": 6796,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "8ed0ad308e04447b9c7e1644e0470476",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:11:51.348761+00:00",
+          "duration_ms": 1140,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "1c38ec38802e4a43b5ea23008fa5341c",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_pass",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:11:52.615791+00:00",
+          "duration_ms": 1250,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "9ae75d382ff54f7bb516fe1c65970612",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:11:54.567565+00:00",
+          "duration_ms": 1937,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "242008c5979a4bb8ac75433cc8c74aa1",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:11:54.921540+00:00",
+          "duration_ms": 328,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "d0ed1c6a629f4d4ea6f4404da9e41387",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:11:57.118331+00:00",
+          "duration_ms": 2172,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "7bdd3d4617fc4fa081789cbb94551ed2",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:11:58.936724+00:00",
+          "duration_ms": 1797,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "48921a95a8364cd9b12449fbd0a667a6",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_pass",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:11:59.879352+00:00",
+          "duration_ms": 922,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "22d948991acc4b17890db2ad6eefcc94",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:00.518565+00:00",
+          "duration_ms": 609,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "d01fbd28e5024490a629972550dfd267",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:01.593653+00:00",
+          "duration_ms": 1047,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "275afe1744694e6088ff4342b3877f92",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:05.719256+00:00",
+          "duration_ms": 4109,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "aef7131df868495c80c66a6424c3594e",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:11.897205+00:00",
+          "duration_ms": 6156,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "3c16350f154a4a92a76c16de7ba19785",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "source": "evaluation",
+          "status": "check_pass",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:11.918231+00:00",
+          "elapsed_seconds": 28.55,
+          "kind": "evaluation_ended",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "run_id": "6f43472a21194976a842cdd7ae7a2225",
+          "status": "completed"
+        },
+        {
+          "at": "2026-11-30T07:12:12.012340+00:00",
+          "cases": 12,
+          "kind": "evaluation_started",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a"
+        },
+        {
+          "at": "2026-11-30T07:12:14.487941+00:00",
+          "duration_ms": 2469,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "c336a9da07e0440797285a6548647df3",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:16.169148+00:00",
+          "duration_ms": 1656,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "2a8706c0533b4c22aece6e8e934d0f7f",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_pass",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:17.357500+00:00",
+          "duration_ms": 1172,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "d6b51390794348f69c9dd2064059187a",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:22.562371+00:00",
+          "duration_ms": 5187,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "e77377dbf79a47afb5386ba2b34d0419",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:23.040407+00:00",
+          "duration_ms": 468,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "b10fa3ded60e4739a25ad020cf0cd229",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:26.646109+00:00",
+          "duration_ms": 3578,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "2a43eb3d82ed4976b4f9242e48dbadfd",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:30.508830+00:00",
+          "duration_ms": 3829,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "f279df175f454c9f96500a1792c3cd0f",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_pass",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:31.686460+00:00",
+          "duration_ms": 1156,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "f198a0ceb10a4ce296fc2e34a4371798",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:35.750155+00:00",
+          "duration_ms": 4047,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "1d191e9bbd074399a28d66259191fb59",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:40.279731+00:00",
+          "duration_ms": 4516,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "fa9434509b014ef1a83319a1e5729f2b",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:40.564492+00:00",
+          "duration_ms": 266,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "2e4e12b0795c47389d1a6b19f63ee095",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_fail",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:42.703380+00:00",
+          "duration_ms": 2125,
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "0940562fc8364c9b9a7cd5d6f59a2d91",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "source": "evaluation",
+          "status": "check_pass",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:42.723092+00:00",
+          "elapsed_seconds": 30.7,
+          "kind": "evaluation_ended",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "run_id": "5fadec5113c141d99a4d3d593de6db5a",
+          "status": "completed"
+        },
+        {
+          "at": "2026-11-30T07:12:43.741740+00:00",
+          "duration_ms": 953,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "75fec0b2710845c1b8562186fc1bf98b",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:46.090294+00:00",
+          "duration_ms": 2312,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "ddf894a00d754624a959b41b25450f17",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:48.071964+00:00",
+          "duration_ms": 1953,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "926cf42807724366a55c0f4064d6041e",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:52.062168+00:00",
+          "duration_ms": 3953,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "2d9072b644274ad2b43a8fac66ffb46a",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:52.476708+00:00",
+          "duration_ms": 375,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "39be63624272483bb56988c5d15afa73",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:58.477890+00:00",
+          "duration_ms": 5953,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "e601e9865182402d99ce18a900d3ee39",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:12:59.990662+00:00",
+          "duration_ms": 1406,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "c5d4a444cd2f458b98a9a201ce99da97",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:13:00.825622+00:00",
+          "duration_ms": 813,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "83cd42a7c5a54729a68e867de75efeef",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:13:01.153615+00:00",
+          "duration_ms": 297,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "a6d267920676438da544df17bf315d81",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:13:02.352511+00:00",
+          "duration_ms": 1172,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "82db90b8fa3c4f358f8b974750820e91",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:13:03.058345+00:00",
+          "duration_ms": 687,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "8b597f47d18e42f8bea97586dbc7839c",
+          "source": "ad_hoc",
+          "usage": {}
+        },
+        {
+          "at": "2026-11-30T07:13:04.350368+00:00",
+          "duration_ms": 1250,
+          "finish_reason": "stop",
+          "kind": "request",
+          "project_id": "5e4f4490e08147e0a0d942640bab059f",
+          "request_id": "bffee466df604e58ab538fafbc28bac1",
+          "source": "ad_hoc",
+          "usage": {}
+        }
+      ]
+    },
+    "crash": {
+      "before": {
+        "run_id": "16c21a853c09461aa10b90cb325e87e2",
+        "at": "2026-11-30T07:13:07.595778+00:00",
+        "project_id": "5e4f4490e08147e0a0d942640bab059f",
+        "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+        "protocol": "local-chat-v1",
+        "status": "running",
+        "execution_kind": "local_endpoint_response",
+        "model_identity_independently_verified": false,
+        "results": [
+          {
+            "case_index": 0,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "037675d9b32241f59d1dd346a166f70c",
+            "duration_ms": 2187,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "848fc19187be4960e66cdea90cf95add72612ff1926a1baf61392e9eb9f23fae"
+          }
+        ],
+        "declared_revision": "python adapter researcher_adapter:ResearcherModel code sha256:2398f9959d2bd191",
+        "model_id": "researcher-rwkv4-169m",
+        "case_count": 12,
+        "suite_sha256": "3f12c828d045b2a5fbf4b40a19205ab8ba36d84d38387e71a2d2b6cd7d87dba5",
+        "sampling": {
+          "temperature": 0,
+          "max_tokens": 32
+        },
+        "scorer": "furnace-rules-v3",
+        "budget_seconds": 900,
+        "server": {
+          "model": "researcher-rwkv4-169m",
+          "engine": "python-adapter",
+          "code_sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+          "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+          "accelerator": "cpu",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "weights_verified": false
+        },
+        "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "weights_verified_before_launch": false
+      },
+      "after": {
+        "run_id": "16c21a853c09461aa10b90cb325e87e2",
+        "at": "2026-11-30T07:13:07.595778+00:00",
+        "project_id": "5e4f4490e08147e0a0d942640bab059f",
+        "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+        "protocol": "local-chat-v1",
+        "status": "interrupted",
+        "execution_kind": "local_endpoint_response",
+        "model_identity_independently_verified": false,
+        "results": [
+          {
+            "case_index": 0,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "037675d9b32241f59d1dd346a166f70c",
+            "duration_ms": 2187,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "848fc19187be4960e66cdea90cf95add72612ff1926a1baf61392e9eb9f23fae"
+          },
+          {
+            "case_index": 1,
+            "status": "error",
+            "reason": "endpoint_unavailable_or_invalid"
+          }
+        ],
+        "declared_revision": "python adapter researcher_adapter:ResearcherModel code sha256:2398f9959d2bd191",
+        "model_id": "researcher-rwkv4-169m",
+        "case_count": 12,
+        "suite_sha256": "3f12c828d045b2a5fbf4b40a19205ab8ba36d84d38387e71a2d2b6cd7d87dba5",
+        "sampling": {
+          "temperature": 0,
+          "max_tokens": 32
+        },
+        "scorer": "furnace-rules-v3",
+        "budget_seconds": 900,
+        "server": {
+          "model": "researcher-rwkv4-169m",
+          "engine": "python-adapter",
+          "code_sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+          "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+          "accelerator": "cpu",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "weights_verified": false
+        },
+        "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "weights_verified_before_launch": false,
+        "elapsed_seconds": 2.86
+      },
+      "managed": {
+        "selection": {
+          "model": "python-adapter",
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "threads": 4,
+          "memory_mb": 3072,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "request_timeout_seconds": 60,
+          "max_tokens": 32,
+          "evaluation_budget_seconds": 900,
+          "python": {
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "model_id": "researcher-rwkv4-169m",
+            "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+          }
+        },
+        "status": "failed",
+        "reason": "server_exited_137",
+        "manifest": {
+          "schema": "furnace-serving-manifest-v1",
+          "adapter": {
+            "kind": "python",
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "code": {
+              "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+              "files": 1,
+              "bytes": 2030,
+              "basis": "file contents"
+            },
+            "weights": {
+              "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+              "files": 7,
+              "bytes": 679560819,
+              "basis": "file names and sizes"
+            }
+          },
+          "model": {
+            "alias": "researcher-rwkv4-169m"
+          },
+          "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+          "settings": {
+            "accelerator": "cpu",
+            "context_tokens": 1024,
+            "cpus": 4.0,
+            "max_output_tokens": 32,
+            "memory_mb": 3072,
+            "threads": 4
+          }
+        },
+        "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+        "updated_at": "2026-11-30T07:13:11.996396+00:00",
+        "prepared_at": "2026-11-30T07:11:05.778685+00:00",
+        "launch": {
+          "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+          "port": 51119,
+          "base_url": "http://127.0.0.1:51119/v1",
+          "started_at": "2026-11-30T07:11:10.585931+00:00"
+        },
+        "ready_at": "2026-11-30T07:11:42.876958+00:00",
+        "start_seconds": 36.12,
+        "load_seconds": 32.28,
+        "failure": {
+          "running": false,
+          "present": true,
+          "failure": "server_exited_137",
+          "exit_code": 137,
+          "oom_killed": false,
+          "started_at": "2026-11-30T07:11:08.863856043Z",
+          "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+          "container_id": "9b97842ac115",
+          "networks": [
+            "furnace-net-c70ba55424c5df2e-5e4f4490e08147e0a0d942640bab059f"
+          ]
+        },
+        "preparation": null,
+        "weights": null,
+        "api_key_persisted": false
+      },
+      "retry_without_restart_http_status": 409
+    },
+    "restart": {
+      "selection": {
+        "model": "python-adapter",
+        "accelerator": "cpu",
+        "context_tokens": 1024,
+        "threads": 4,
+        "memory_mb": 3072,
+        "cpus": 4.0,
+        "max_output_tokens": 32,
+        "request_timeout_seconds": 60,
+        "max_tokens": 32,
+        "evaluation_budget_seconds": 900,
+        "python": {
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+          "entrypoint": "researcher_adapter:ResearcherModel",
+          "model_id": "researcher-rwkv4-169m",
+          "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+        }
+      },
+      "status": "ready",
+      "reason": "Server reports healthy; connected for evaluation",
+      "manifest": {
+        "schema": "furnace-serving-manifest-v1",
+        "adapter": {
+          "kind": "python",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "entrypoint": "researcher_adapter:ResearcherModel",
+          "code": {
+            "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+            "files": 1,
+            "bytes": 2030,
+            "basis": "file contents"
+          },
+          "weights": {
+            "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+            "files": 7,
+            "bytes": 679560819,
+            "basis": "file names and sizes"
+          }
+        },
+        "model": {
+          "alias": "researcher-rwkv4-169m"
+        },
+        "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+        "settings": {
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "memory_mb": 3072,
+          "threads": 4
+        }
+      },
+      "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+      "updated_at": "2026-11-30T07:14:21.889376+00:00",
+      "prepared_at": "2026-11-30T07:11:05.778685+00:00",
+      "launch": {
+        "launch_id": "baaa0db47f97443db90759e04a1c4ca2",
+        "port": 50466,
+        "base_url": "http://127.0.0.1:50466/v1",
+        "started_at": "2026-11-30T07:13:35.303333+00:00"
+      },
+      "ready_at": "2026-11-30T07:14:21.858047+00:00",
+      "start_seconds": 58.14,
+      "load_seconds": 46.53,
+      "failure": {
+        "running": false,
+        "present": true,
+        "failure": "server_exited_137",
+        "exit_code": 137,
+        "oom_killed": false,
+        "started_at": "2026-11-30T07:11:08.863856043Z",
+        "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "container_id": "9b97842ac115",
+        "networks": [
+          "furnace-net-c70ba55424c5df2e-5e4f4490e08147e0a0d942640bab059f"
+        ]
+      },
+      "preparation": null,
+      "weights": null,
+      "api_key_persisted": false
+    },
+    "evaluation_after_restart": {
+      "evaluation": {
+        "run_id": "bc8f34c838b04599a0c612e7b85b7dc0",
+        "at": "2026-11-30T07:14:22.076797+00:00",
+        "project_id": "5e4f4490e08147e0a0d942640bab059f",
+        "configuration_sha256": "b1ffdb4f5203191878cae5b1ff44c499e09722183f50c84ef912a63c7c75714a",
+        "protocol": "local-chat-v1",
+        "status": "completed",
+        "execution_kind": "local_endpoint_response",
+        "model_identity_independently_verified": false,
+        "results": [
+          {
+            "case_index": 0,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "51aa9aae36044322a709e39fda762434",
+            "duration_ms": 6063,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "848fc19187be4960e66cdea90cf95add72612ff1926a1baf61392e9eb9f23fae"
+          },
+          {
+            "case_index": 1,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "cc14fb6f7b15424c8fce881d48756e84",
+            "duration_ms": 1156,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "3f3c500877d18ddf68ffdf2a81c8838479274639a99313362f934e89c48ffca1"
+          },
+          {
+            "case_index": 2,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "f74021ef090d4abf88e295a9567d222c",
+            "duration_ms": 609,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "43344043dbfb7f1a4ba70e68f9cf1c16d0673df48b8c0a05bdcf523e87dac24c"
+          },
+          {
+            "case_index": 3,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "8e42bfeda49648b8a2a80ae6d9391a8e",
+            "duration_ms": 1890,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b88d3ce0a3c682df819d6449ea6077be15e0fa09c2cfba243012fa130be16de"
+          },
+          {
+            "case_index": 4,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "5463a0727d024df6ac29bd1a0a0e4ad7",
+            "duration_ms": 281,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "48958bd8fbb4ccea8cff417157b3fd62bf79a7f78d7c5e92b0b99d29fbdd7b99"
+          },
+          {
+            "case_index": 5,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "3cfa142942dd4b079026c290d2b5fe2f",
+            "duration_ms": 1312,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "4759f2520548a7b220563d252b05945eb95a378ab008a4959e9206980277b95e"
+          },
+          {
+            "case_index": 6,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "c854b06043374f4ba9e97ee502210b4c",
+            "duration_ms": 907,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b767a9e5876cd6fa3477ca71f16e047b66595e75d55e60e58dccf71998bfe7d"
+          },
+          {
+            "case_index": 7,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "5c3e638f093149dfb7d5d2da7bfc6127",
+            "duration_ms": 359,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "adac0c9b4dd77c85df84b473802183ead1aa522eb6bb72276470278958c35135"
+          },
+          {
+            "case_index": 8,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "88541d1f40424f4ebf170a96abe8b7e7",
+            "duration_ms": 187,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "22d84548947566f31a284f8548742ee6b6c96d979f7daa0fac83dec0d04d905d"
+          },
+          {
+            "case_index": 9,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "79777107b48d42c3b04f0714149c765a",
+            "duration_ms": 406,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "4119db46f2c5a81058f0c40c2e9a6bfde8817f4ba9edfab99271e774ff1945fc"
+          },
+          {
+            "case_index": 10,
+            "status": "check_fail",
+            "scoring_method": "contains",
+            "reason": "missing_required_text",
+            "request_id": "209e37e89296484a87fca2f570a35904",
+            "duration_ms": 171,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "5b1f9040a21bf9c7d6b7dbdbceda31198c899605501187e9744f214d8a637d07"
+          },
+          {
+            "case_index": 11,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "83dd286126b343379afcc647bf01b74a",
+            "duration_ms": 1281,
+            "finish_reason": "stop",
+            "usage": {},
+            "server_timings": {},
+            "output_sha256": "0b5b73e75fc66dbf502d78e3b4439f74230be0b6394b320762febc31550f398b"
+          }
+        ],
+        "declared_revision": "python adapter researcher_adapter:ResearcherModel code sha256:2398f9959d2bd191",
+        "model_id": "researcher-rwkv4-169m",
+        "case_count": 12,
+        "suite_sha256": "3f12c828d045b2a5fbf4b40a19205ab8ba36d84d38387e71a2d2b6cd7d87dba5",
+        "sampling": {
+          "temperature": 0,
+          "max_tokens": 32
+        },
+        "scorer": "furnace-rules-v3",
+        "budget_seconds": 900,
+        "server": {
+          "model": "researcher-rwkv4-169m",
+          "engine": "python-adapter",
+          "code_sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+          "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+          "accelerator": "cpu",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "weights_verified": false
+        },
+        "launch_id": "baaa0db47f97443db90759e04a1c4ca2",
+        "weights_verified_before_launch": false,
+        "elapsed_seconds": 14.91
+      },
+      "reproducibility": {
+        "status": "identical",
+        "reference_run_id": "5fadec5113c141d99a4d3d593de6db5a",
+        "reference_launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "current_launch_id": "baaa0db47f97443db90759e04a1c4ca2",
+        "compared": 12,
+        "identical": 12
+      }
+    },
+    "restart_equality": {
+      "identical": 12,
+      "planned": 12
+    },
+    "studio_reopen": {
+      "containers_after_crash": 2,
+      "recovered": {
+        "selection": {
+          "model": "python-adapter",
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "threads": 4,
+          "memory_mb": 3072,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "request_timeout_seconds": 60,
+          "max_tokens": 32,
+          "evaluation_budget_seconds": 900,
+          "python": {
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "model_id": "researcher-rwkv4-169m",
+            "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+          }
+        },
+        "status": "interrupted",
+        "reason": "Studio restarted; owned container cleanup confirmed; start explicitly",
+        "manifest": {
+          "schema": "furnace-serving-manifest-v1",
+          "adapter": {
+            "kind": "python",
+            "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+            "entrypoint": "researcher_adapter:ResearcherModel",
+            "code": {
+              "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+              "files": 1,
+              "bytes": 2030,
+              "basis": "file contents"
+            },
+            "weights": {
+              "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+              "files": 7,
+              "bytes": 679560819,
+              "basis": "file names and sizes"
+            }
+          },
+          "model": {
+            "alias": "researcher-rwkv4-169m"
+          },
+          "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+          "settings": {
+            "accelerator": "cpu",
+            "context_tokens": 1024,
+            "cpus": 4.0,
+            "max_output_tokens": 32,
+            "memory_mb": 3072,
+            "threads": 4
+          }
+        },
+        "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+        "updated_at": "2026-11-30T07:14:48.247009+00:00",
+        "prepared_at": "2026-11-30T07:11:05.778685+00:00",
+        "launch": {
+          "launch_id": "baaa0db47f97443db90759e04a1c4ca2",
+          "port": 50466,
+          "base_url": "http://127.0.0.1:50466/v1",
+          "started_at": "2026-11-30T07:13:35.303333+00:00"
+        },
+        "ready_at": "2026-11-30T07:14:21.858047+00:00",
+        "start_seconds": 58.14,
+        "load_seconds": 46.53,
+        "failure": {
+          "running": false,
+          "present": true,
+          "failure": "server_exited_137",
+          "exit_code": 137,
+          "oom_killed": false,
+          "started_at": "2026-11-30T07:11:08.863856043Z",
+          "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+          "container_id": "9b97842ac115",
+          "networks": [
+            "furnace-net-c70ba55424c5df2e-5e4f4490e08147e0a0d942640bab059f"
+          ]
+        },
+        "preparation": null,
+        "weights": null,
+        "api_key_persisted": false
+      },
+      "containers_after_reopen": []
+    },
+    "export": {
+      "files": [
+        "assessment.json",
+        "evaluation-cases.example.jsonl",
+        "evidence-summary.md",
+        "model-contract.json",
+        "operations.md",
+        "README.md",
+        "serving-manifest.json",
+        "workspace-plan.json"
+      ],
+      "sha256": "48156a21abd69b104c9f49052acfbe5043e9251651fbc40bef85d6ebdf4c7182",
+      "original_launch_key_excluded": true
+    },
+    "stop": {
+      "selection": {
+        "model": "python-adapter",
+        "accelerator": "cpu",
+        "context_tokens": 1024,
+        "threads": 4,
+        "memory_mb": 3072,
+        "cpus": 4.0,
+        "max_output_tokens": 32,
+        "request_timeout_seconds": 60,
+        "max_tokens": 32,
+        "evaluation_budget_seconds": 900,
+        "python": {
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "code_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\adapter",
+          "entrypoint": "researcher_adapter:ResearcherModel",
+          "model_id": "researcher-rwkv4-169m",
+          "weights_path": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-mdlm-proof\\rwkv\\model"
+        }
+      },
+      "status": "stopped",
+      "reason": "Managed server stopped",
+      "manifest": {
+        "schema": "furnace-serving-manifest-v1",
+        "adapter": {
+          "kind": "python",
+          "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+          "entrypoint": "researcher_adapter:ResearcherModel",
+          "code": {
+            "sha256": "2398f9959d2bd191ca67844733d129049989077d4b690a9f05dd08469932b217",
+            "files": 1,
+            "bytes": 2030,
+            "basis": "file contents"
+          },
+          "weights": {
+            "sha256": "f8ff565ff84628a15961115285295b2fe62d64088ee621ac21ab60078fae75a3",
+            "files": 7,
+            "bytes": 679560819,
+            "basis": "file names and sizes"
+          }
+        },
+        "model": {
+          "alias": "researcher-rwkv4-169m"
+        },
+        "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+        "settings": {
+          "accelerator": "cpu",
+          "context_tokens": 1024,
+          "cpus": 4.0,
+          "max_output_tokens": 32,
+          "memory_mb": 3072,
+          "threads": 4
+        }
+      },
+      "manifest_sha256": "8a7fe032dc2063fb5812a6a9f2c489200b0730d50fc060bb74dd8fbd9db13eb2",
+      "updated_at": "2026-11-30T07:15:43.636370+00:00",
+      "prepared_at": "2026-11-30T07:11:05.778685+00:00",
+      "launch": {
+        "launch_id": "42369b838fbd45f3a81fa25cb587ea70",
+        "port": 59927,
+        "base_url": "http://127.0.0.1:59927/v1",
+        "started_at": "2026-11-30T07:14:58.462425+00:00"
+      },
+      "ready_at": "2026-11-30T07:15:38.934461+00:00",
+      "start_seconds": 46.53,
+      "load_seconds": 40.45,
+      "failure": {
+        "running": false,
+        "present": true,
+        "failure": "server_exited_137",
+        "exit_code": 137,
+        "oom_killed": false,
+        "started_at": "2026-11-30T07:11:08.863856043Z",
+        "launch_id": "0eb1ac5fda954974bee77f33ae1f22d7",
+        "container_id": "9b97842ac115",
+        "networks": [
+          "furnace-net-c70ba55424c5df2e-5e4f4490e08147e0a0d942640bab059f"
+        ]
+      },
+      "stopped_at": "2026-11-30T07:15:43.631462+00:00",
+      "preparation": null,
+      "weights": null,
+      "api_key_persisted": false
+    }
+  },
+  "completed": true,
+  "publication_authorized": false,
+  "project_id": "5e4f4490e08147e0a0d942640bab059f",
+  "first_evaluated_at": "2026-11-30T07:12:11.967402+00:00",
+  "folder_to_first_evaluation_minutes": 8.065366666666524,
+  "first_evaluation_statuses": {
+    "check_fail": 9,
+    "check_pass": 3
+  },
+  "finished_at": "2026-11-30T07:15:44.380282+00:00",
+  "folder_to_stop_minutes": 11.605483333333298,
+  "cleanup": {
+    "containers": [],
+    "networks": []
+  },
+  "result": "completed"
+}

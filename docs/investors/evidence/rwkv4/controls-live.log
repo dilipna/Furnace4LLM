@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Dilip\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-mdlm-proof\rwkv\check_controls_live.py", line 15, in <module>
+    studio.start();response=studio.api("POST",f"projects/{pid}/managed/start",json={"consent":True});started=response.json();assert response.status_code==200 and started["status"]=="ready"
+                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
