@@ -4,8 +4,8 @@
   "files": [
     {
       "file": ".gitattributes",
-      "bytes": 166,
-      "sha256": "b853fa98576b544404b8235254cc9b2af45b5a6975060c215f11d689ea6edffa"
+      "bytes": 160,
+      "sha256": "5484c34152b6f180995a9dbfd7ba4f0874980318929f4527e40fb36b4ec97df5"
     },
     {
       "file": "browser/deadline.png",
