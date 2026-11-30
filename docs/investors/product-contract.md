@@ -21,12 +21,12 @@ It does not mean every checkpoint becomes runnable without model-specific code.
 
 | Stage | Acceptance behavior | Current evidence / remaining gate |
 | --- | --- | --- |
-| Download | Install and open without requiring developer tools; explain inference prerequisites | Provisional installer exercised by developer; owner clean-account report and final acceptance pending. |
-| Connect / bind | Select model project, compatible recipe or researcher adapter; preserve project/configuration identity | Kit and recipe paths exercised in candidate branch; genuine outside-researcher adapter trial pending. Metadata inspection alone is not runnable-model proof. |
-| Free kit | Export assessment, missing infrastructure and configuration without pretending inspection ran the model | Existing kit path; final installed journey must exercise export. |
-| Deploy locally | Explicitly prepare/start the isolated service, reach readiness and accept an actual inference request | Provisional installed Qwen/Granite CPU records linked below. No public endpoint implied. |
+| Download | Install and open without requiring developer tools; explain inference prerequisites | Final frozen d3d6836 installed technical journeys accepted on one developer account; independent consumer account and human comprehension remain unverified. |
+| Connect / bind | Select model project, compatible recipe or researcher adapter; preserve project/configuration identity | Final kit/recipe installed paths exercised. Maintainer custom-model trial is mixed; a later load failed. No outside researcher participated. Metadata inspection alone is not runnable-model proof. |
+| Free kit | Export assessment, missing infrastructure and configuration without pretending inspection ran the model | Final installed CLI/browser kit round trip exercised; export is not model compatibility verification. |
+| Deploy locally | Explicitly prepare/start the isolated service, reach readiness and accept an actual inference request | Final frozen installed Qwen/Granite CPU records linked from the evidence room. No public endpoint implied. |
 | Evaluate | Run stated cases, preserve actual failures and bind results to the exact model/configuration | Recorded quality and reproducibility outcomes, not universal quality guarantees. |
-| Operate | Show health/resources/logs; record interruption, restart explicitly, compare outputs and stop | Developer lifecycle trials; final same-byte release and human pilot gates remain. |
+| Operate | Show health/resources/logs; record interruption, restart explicitly, compare outputs and stop | Final same-byte developer lifecycle acceptance complete; human pilot and independent-machine observations remain. |
 | Furnace operates it | Approved remote operation, access control, deployment ownership, quotas, updates, backup/recovery and sustainable support | Proposal only, on customer or Furnace compute. Not delivered by the local supervisor alone. |
 
 A recipe supports its pinned model/runtime. An existing-server connector uses a
@@ -44,8 +44,9 @@ exact bytes. Keep recorded demonstrations, deterministic fixtures and live infer
 separate. The [pilot sheets](https://github.com/dilipna/Furnace4LLM/tree/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/operations/pilot-2026-11-29)
 collect actual observations; none may be filled from automation.
 
-After final candidate freeze, run the timeboxed [outside-architecture proof](adapter-proof.md)
-without changing Furnace. Record incompatibility rather than claiming arbitrary support.
+The post-freeze [custom-architecture trial](adapter-proof.md) ran without changing
+Furnace and has a mixed result. Resolve its later load failure before qualification;
+no outside researcher participated. Do not claim arbitrary support.
 The future managed service needs a separate approved milestone; no billing, accounts,
 internet-facing deployment, spending or publication is authorized by this clarification.
 A new caption is not completion of the product contract.

@@ -1,10 +1,11 @@
 # Evidence room — scope before totals
 
 [Provenance](provenance.json) binds copied bytes to original paths, exact commits and
-SHA-256. This main-based docs branch retains evidence without importing unmerged
-product code. Snapshots come from `git show COMMIT:PATH`; local attributes preserve
-original line endings so a fresh checkout keeps their hashes. No new inference was
-run for this investor PR.
+SHA-256. This docs-only branch retains evidence without changing product code.
+Historical snapshots come from `git show COMMIT:PATH`; the new external adapter
+trial was committed separately before being referenced. Local attributes preserve
+original bytes so a fresh checkout keeps their hashes. The new trial is distinct
+from historical installed/GPU records below.
 [Numerical registry](claims.json), [primary excerpts](sources.json).
 
 | Raw evidence | Observed | Not established |
@@ -18,8 +19,7 @@ Keep the raw GPU score even though later scorer corrections can score the same
 outputs differently. Rescoring is not new inference. Hardware, source-dirty status,
 recipe revisions and hashes stay in raw files; quote no mixed-trial speedup.
 Reproducibility uses actual identical/compared fields, quality uses passed/failed.
-The checker resolves those fields, not just the overall label. No outside-model
-onboarding minutes have been measured; [that cell is blank](adapter-proof.md).
+The checker resolves those fields, not just the overall label. No outside-user onboarding minutes have been measured. [Maintainer timing and its limits](adapter-proof.md) are separate.
 
 ## Editing rules
 
@@ -37,3 +37,14 @@ semantic accuracy and honest generalization still need human review.
 Historical document snapshots use `.txt` so their original relative references are
 literal source text, not broken rendered navigation in this room. Open their original
 GitHub provenance URLs for navigation in the original repository context.
+
+## New maintainer custom-model trial
+
+[RWKV raw trial](evidence/rwkv4/result.json), [later failed launch](evidence/rwkv4/runtime-controls.json),
+[diagnostic](evidence/rwkv4/direct-load.json) and [full interpretation](adapter-proof.md).
+Native recurrent-model lifecycle/repeat/restart worked; the later unexplained load
+failure prevents calling the integration qualified. No customer participated.
+The original release is separately frozen and machine-accepted at main d3d6836:
+[exact installer evidence](https://github.com/dilipna/Furnace4LLM/blob/fb1d1536a0de98b8c6aedc8b09259013842dc0da/docs/release/installer-verification/candidate-d3d6836/README.md).
+That document-only evidence draft does not replace the selected binary. Historical
+trials above retain their original provenance, scores and limits.

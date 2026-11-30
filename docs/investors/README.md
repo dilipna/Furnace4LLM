@@ -6,8 +6,8 @@ customer or Furnace compute is a proposed paid service. The document assistant i
 an example application, not a change of market or product.
 
 Prepared November 27, 2026. No outreach, waitlist, service, spending or publication
-is activated here. This branch is docs-only against main; some evidence describes
-unmerged candidates. Copies retain original bytes and [provenance](provenance.json).
+is activated here. This branch is docs-only against main; historical evidence describes
+earlier candidate snapshots. Updated November 30 with a real, mixed custom-adapter trial. Copies retain original bytes and [provenance](provenance.json).
 The December 4 local release and private demonstration take precedence.
 
 ## Contents
