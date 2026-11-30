@@ -1,0 +1,151 @@
+{
+  "schema": "furnace-researcher-native-suite-v1",
+  "archived_before_inference": true,
+  "sampling": "greedy, reset seed 0; first generated sentence/newline; 32-token cap",
+  "cases": [
+    {
+      "name": "France capital",
+      "input": "The capital of France is",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "Paris",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "Paris"
+        ]
+      }
+    },
+    {
+      "name": "Japan capital",
+      "input": "The capital of Japan is",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "Tokyo",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "Tokyo"
+        ]
+      }
+    },
+    {
+      "name": "Germany capital",
+      "input": "The capital of Germany is",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "Berlin",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "Berlin"
+        ]
+      }
+    },
+    {
+      "name": "Italy capital",
+      "input": "The capital of Italy is",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "Rome",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "Rome"
+        ]
+      }
+    },
+    {
+      "name": "Water freezing",
+      "input": "Water freezes at 0 degrees",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "Celsius",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "Celsius"
+        ]
+      }
+    },
+    {
+      "name": "Week length",
+      "input": "There are seven days in a",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "week",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "week"
+        ]
+      }
+    },
+    {
+      "name": "Hours per day",
+      "input": "There are 24 hours in a",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "day",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "day"
+        ]
+      }
+    },
+    {
+      "name": "Opposite",
+      "input": "The opposite of hot is",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "cold",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "cold"
+        ]
+      }
+    },
+    {
+      "name": "Earth satellite",
+      "input": "The natural satellite of the Earth is the",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "Moon",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "Moon"
+        ]
+      }
+    },
+    {
+      "name": "Ocean",
+      "input": "The largest ocean on Earth is the",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "Pacific",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "Pacific"
+        ]
+      }
+    },
+    {
+      "name": "Arithmetic",
+      "input": "Two plus two equals",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "four",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "four"
+        ]
+      }
+    },
+    {
+      "name": "Language",
+      "input": "The main language spoken in France is",
+      "expected_behavior": "Native prefix completion; first generated sentence. Contains expected factual term; not a chat/instruction task.",
+      "expected_output": "French",
+      "scoring": {
+        "method": "contains",
+        "values": [
+          "French"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-mdlm-proof\rwkv\check_controls.py", line 7, in <module>
+    name=next(n for n in names if n.startswith('furnace-model-c70ba55424c5df2e-'))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

@@ -1,0 +1,29 @@
+{
+  "schema": "furnace-outside-researcher-validation-v1",
+  "started_at": "2026-11-30T07:10:19.686429+00:00",
+  "furnace_source": "d3d683684e6c48be435c507be70efface5274523",
+  "execution": "Unmodified frozen-source Studio process through actual HTTP API and Docker; not installed-binary acceptance or human onboarding",
+  "model": "RWKV/rwkv-4-169m-pile",
+  "revision": "46bdc280eb97b6141d5d51a935e0c4870ecaefcc",
+  "accelerator": "cpu",
+  "image": "sha256:8baae29a8e0d6fee226a1146cd96769aaf6e25eedd12005eac3bcb1e2f43bf5a",
+  "suite_sha256": "9564cf10d191873556f726a1d8f99c6e87c354cbd45c1216cfc4028ae0afaa86",
+  "steps": {
+    "studio_start": {
+      "seconds": 8.08
+    }
+  },
+  "completed": false,
+  "publication_authorized": false,
+  "error": {
+    "type": "AssertionError",
+    "detail": "('POST', 'projects', 201, '{\"id\":\"2c89708ea86e47f1b2d475f4ef2607bd\",\"name\":\"Outside researcher RWKV-4 CPU trial\",\"path\":\"C:\\\\\\\\Users\\\\\\\\user\\\\\\\\Documents\\\\\\\\Codex\\\\\\\\2026-11-11\\\\\\\\audit-furnace-s-current-implementation-identify\\\\\\\\work\\\\\\\\Furnace-mdlm-proof\\\\\\\\rwkv\\\\\\\\model\",\"assessment\":{\"schema_version\":\"furnace.starter/v1\",\"mode\":\"local_static_assessment\",\"execution_performed\":false,\"provisioning_performed\":false,\"inventory\":{\"regular_files\":7,\"skipped_links\":0},\"declared_metadata\":{\"declared_model_type\":\"rwkv\",\"custom_code_declared\":false},\"file_evidence\":{\"configuration_file_present\":true,\"checkpoint_file_present\":true,\"python_source_present\":false,\"dependency_manifest_present\":false,\"test_files_present\":false},\"warnings\":[],\"capabilities\":[{\"area\":\"model_loading\",\"status\":\"unverified\",\"next_action\":\"Review the architecture, checkpoint format, license and loading code; supply a model-specific adapter.\"},{\"area\":\"serving_and_harness\",\"status\":\"unverified\",\"next_action\":\"Define input/output examples, device requirements and a b')"
+  },
+  "finished_at": "2026-11-30T07:10:28.628094+00:00",
+  "folder_to_stop_minutes": 6.342983333333298,
+  "cleanup": {
+    "containers": [],
+    "networks": []
+  },
+  "result": "blocked"
+}

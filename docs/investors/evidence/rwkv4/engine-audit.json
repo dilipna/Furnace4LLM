@@ -1,0 +1,46 @@
+{
+  "schema": "furnace-pinned-engine-audit-v1",
+  "engine_commit": "3c809f44383bcebc318b8cddd8c6d11aaa861e9b",
+  "model_architecture": "RwkvForCausalLM",
+  "evidence_kind": "Static inspection, not an attempted engine execution",
+  "sources": [
+    {
+      "local_original_name": "frozen-llama-arch.cpp",
+      "sha256": "c842acb4e32c7a3f6394772708ddd7cd6f2decf16668d6dc761f37f8575e1fb6",
+      "rwkv_lines": [
+        "{ LLM_ARCH_RWKV6,            \"rwkv6\"            },",
+        "{ LLM_ARCH_RWKV6QWEN2,       \"rwkv6qwen2\"       },",
+        "{ LLM_ARCH_RWKV7,            \"rwkv7\"            },",
+        "{ LLM_ARCH_ARWKV7,           \"arwkv7\"           },",
+        "case LLM_ARCH_RWKV6:",
+        "case LLM_ARCH_RWKV6QWEN2:",
+        "case LLM_ARCH_RWKV7:",
+        "case LLM_ARCH_ARWKV7:"
+      ],
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/3c809f44383bcebc318b8cddd8c6d11aaa861e9b/src/llama-arch.cpp"
+    },
+    {
+      "local_original_name": "llama-conversion-__init__.py.txt",
+      "sha256": "ca6e981f339f183dda1b2d129a16639965266cf67372a8fc4fb4f298107f8fc5",
+      "rwkv_lines": [
+        "\"RWKV6Qwen2ForCausalLM\": \"rwkv\",",
+        "\"RWKV7ForCausalLM\": \"rwkv\",",
+        "\"Rwkv6ForCausalLM\": \"rwkv\",",
+        "\"Rwkv7ForCausalLM\": \"rwkv\",",
+        "\"RwkvHybridForCausalLM\": \"rwkv\","
+      ],
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/3c809f44383bcebc318b8cddd8c6d11aaa861e9b/conversion/__init__.py"
+    },
+    {
+      "local_original_name": "llama-conversion-rwkv.py.txt",
+      "sha256": "0d9c40c1966c5eff5f90c088c42bd7e36ad0a9d789d558b9069d0209743a057e",
+      "rwkv_lines": [
+        "@ModelBase.register(\"Rwkv6ForCausalLM\")",
+        "@ModelBase.register(\"RWKV6Qwen2ForCausalLM\")",
+        "@ModelBase.register(\"Rwkv7ForCausalLM\", \"RWKV7ForCausalLM\")",
+        "@ModelBase.register(\"RwkvHybridForCausalLM\")"
+      ],
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/3c809f44383bcebc318b8cddd8c6d11aaa861e9b/conversion/rwkv.py"
+    }
+  ]
+}

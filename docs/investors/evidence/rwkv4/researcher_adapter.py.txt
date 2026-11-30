@@ -1,0 +1,37 @@
+"""Researcher-owned RWKV-4 native prefix completion, CPU only.
+
+Uses Transformers' built-in RWKV implementation, not remote repository code.
+Stops at the first generated sentence/newline or the caller's token bound.
+"""
+class ResearcherModel:
+    def load(self, weights_dir):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        torch.set_num_threads(4)
+        torch.set_num_interop_threads(1)
+        self.torch = torch
+        self.tokenizer = AutoTokenizer.from_pretrained(weights_dir, local_files_only=True, trust_remote_code=False)
+        self.model = AutoModelForCausalLM.from_pretrained(weights_dir, local_files_only=True, trust_remote_code=False, weights_only=True, use_safetensors=False).float().eval()
+
+    def reset(self):
+        self.torch.manual_seed(0)
+
+    def generate(self, messages, max_tokens, temperature):
+        from transformers import StoppingCriteria, StoppingCriteriaList
+        prompt = messages[-1]["content"]
+        ids = self.tokenizer(prompt, return_tensors="pt")["input_ids"]
+        start = ids.shape[1]
+        if start + max_tokens > 1024:
+            raise ValueError("Native RWKV context bound exceeded")
+        tokenizer = self.tokenizer
+        class SentenceEnd(StoppingCriteria):
+            def __call__(self, input_ids, scores, **kwargs):
+                text = tokenizer.decode(input_ids[0, start:], skip_special_tokens=True)
+                return bool(text.strip()) and any(c in text for c in ".!?\n")
+        stop = SentenceEnd()
+        with self.torch.inference_mode():
+            result = self.model.generate(ids, max_new_tokens=max_tokens, do_sample=False, pad_token_id=self.model.config.eos_token_id, stopping_criteria=StoppingCriteriaList([stop]))
+        new = result[0, start:]
+        text = tokenizer.decode(new, skip_special_tokens=True)
+        finished = new[-1].item() == self.model.config.eos_token_id or stop(result, None)
+        return text, "stop" if finished else "length"
