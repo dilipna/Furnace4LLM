@@ -1,7 +1,31 @@
+import argparse
+import atexit
 import json
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+
+parser = argparse.ArgumentParser(description="Verify the recorded-only website on loopback.")
+parser.add_argument("--serve", action="store_true", help="Serve apps/web/out during verification")
+args = parser.parse_args()
+if args.serve:
+
+    class ExportHandler(SimpleHTTPRequestHandler):
+        def send_head(self):
+            target = Path(self.translate_path(self.path))
+            if not target.suffix and target.with_suffix(".html").is_file():
+                self.path = self.path.split("?")[0].rstrip("/") + ".html"
+            return super().send_head()
+
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 3127), partial(ExportHandler, directory="apps/web/out")
+    )
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    atexit.register(server.server_close)
+    atexit.register(server.shutdown)
 
 root = Path("dist/neon-site")
 root.mkdir(parents=True, exist_ok=True)

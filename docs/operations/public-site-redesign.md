@@ -24,8 +24,7 @@ pnpm --dir apps/web build:static
 uv run python scripts/check_pages_bundle.py --website-only
 ```
 
-Serve `apps/web/out` with clean HTML routes on loopback port 3127, then run
-`uv run python scripts/verify_public_redesign.py`.
+Run `uv run python scripts/verify_public_redesign.py --serve` to start a temporary loopback preview on port 3127, verify it and shut it down automatically. Omit `--serve` if a compatible preview is already running there.
 The script writes actual screenshots and a result record under ignored `dist/neon-site/`.
 
 Local Windows verification: production static export; ESLint; TypeScript; 4 video-range
