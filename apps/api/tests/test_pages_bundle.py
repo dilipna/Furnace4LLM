@@ -18,6 +18,9 @@ def test_website_only_gate(tmp_path):
         return subprocess.run([sys.executable, str(script), "--website-only"], capture_output=True)
 
     assert run().returncode == 0
+    (export / "_redirects").write_text("/pricing /pilot#terms-h 302")
+    assert run().returncode != 0
+    (export / "_redirects").unlink()
     (export / "unapproved.exe").write_bytes(b"installer")
     assert run().returncode != 0
     (export / "unapproved.exe").unlink()
