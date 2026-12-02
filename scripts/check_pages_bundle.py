@@ -22,6 +22,13 @@ else:
         "https://github.com/dilipna/Furnace4LLM/releases/download/"
     ):
         raise SystemExit("Stage the approved public release link before a Pages deploy.")
+redirects = root / "_redirects"
+if redirects.exists():
+    for line in redirects.read_text().splitlines():
+        fields = line.split()
+        if fields and fields[0] == "/pricing":
+            raise SystemExit("The current pricing page must not redirect to the legacy pilot.")
+
 oversized = [
     str(p.relative_to(root))
     for p in root.rglob("*")
