@@ -39,3 +39,18 @@ Record the actual source commit with `--commit-hash`. Keep the installer out of 
 
 Publication was requested by the owner on December 1. Cloudflare reauthentication is
 required because the saved login expired. No replacement hosting service or paid plan is needed.
+
+## Performance correction
+
+The first hosted Windows check on `c0cb34b` failed the unchanged >=90 performance
+requirement: 89 performance, 100 accessibility, 100 SEO. Its browser journey passed.
+The retained Lighthouse report identified layout shifts while four local font files
+loaded. The public presentation now uses system sans/monospace fonts; the bundled
+fonts and earlier-work pages remain available and Studio is unchanged.
+
+A local Windows Lighthouse 13.0.1 comparison using the same existing command and
+mobile configuration measured 89/100/100 before and 99/100/100 after. Layout shift
+fell from 0.157 to 0 in these individual runs. These are single synthetic runs, not
+user measurements or a guarantee across devices. No acceptance rule was changed.
+Compressed raw reports are in [public-site-performance/](public-site-performance/).
+Fresh hosted checks must pass on the corrected head before publication.
