@@ -123,9 +123,12 @@ def verify_site(
             page.get_by_role("heading", name="A look inside your local workspace.")
         ).to_be_visible()
         checks["header_navigation"] = True
-        page.get_by_role("button", name="Switch color theme").click()
+        # The public redesign intentionally uses a fixed black/neon-blue theme,
+        # including when the visitor prefers a light OS theme.
+        page.emulate_media(color_scheme="light")
         expect(page.locator(".download-site")).to_have_attribute("data-theme", "dark")
-        checks["theme_toggle"] = True
+        expect(page.locator(".download-site")).to_have_css("color-scheme", "dark")
+        checks["fixed_public_theme"] = True
         page.goto(url + "/security")
         expect(page.get_by_role("heading", name="Manipulated documents")).to_be_visible()
         expect(page.locator("main")).to_contain_text("no internet route")
