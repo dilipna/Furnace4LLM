@@ -1,0 +1,34 @@
+{
+  "schema": "furnace-installed-recording-v1",
+  "build": {
+    "schema": "furnace-windows-installer-v1",
+    "version": "0.1.0",
+    "commit": "d3d683684e6c48be435c507be70efface5274523",
+    "built_at": "2026-11-29T21:07:36.306223+00:00",
+    "published": false,
+    "source_dirty": false,
+    "platform": "windows-x64",
+    "experience": "researcher-infrastructure-preview",
+    "python": "3.12.13",
+    "compiler": "Inno Setup 6.4.3",
+    "signed": false,
+    "wheel_sha256": {
+      "furnace_bench-0.1.0-py3-none-any.whl": "525ffc8f98db594f9b2309e73bbb7c8ebbfc9e0394216ef442d2907f8a7a7bef",
+      "furnace-0.1.0-py3-none-any.whl": "a5c73f90a2e18846ceb68e02101f6044ef93cdc893303d4329fe842d93578c83",
+      "furnace_api-0.1.0-py3-none-any.whl": "b2388654b89abe97030d7ae1a807b24fd5f8045e8c797ae58a376fbeb539aeec"
+    },
+    "reproducibility": "Repeatable pinned-input recipe; binary identity is not established (PE timestamps/signing)."
+  },
+  "cache": "Shared verified-weights store; preparation still explicitly invoked",
+  "editing": "Uncut browser recording; installer and app-window are separate still captures",
+  "events": [
+    {
+      "stage": "open",
+      "seconds": 1.31,
+      "caption": "Installed Furnace opened locally. The guided example is metadata, not an LLM."
+    }
+  ],
+  "result": "failed",
+  "workspace": "C:\\Users\\Dilip\\AppData\\Local\\Temp\\furnace-recording-_ly5ygvj",
+  "quit_and_lease_released": true
+}

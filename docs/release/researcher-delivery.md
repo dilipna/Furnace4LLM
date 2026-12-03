@@ -5,14 +5,15 @@ Owner-confirmed scope: **local MVP and private demonstration by Friday, December
 platform with the free kit and Studio; documents is an example application. Both
 journeys require installed acceptance. Keep the theme. The $20/month
 plan is **Coming later**, with [hosted-service-design.md](hosted-service-design.md)
-as its proposal. No public subscription, billing, accounts or internet-facing service
+as its proposal. No public subscription, billing, accounts or internet-facing model service
 is included in this deadline.
 
 On November 29 Dilip approved the revised integration gate: documented automated
 installed QA, passing exact-head checks and review for correctness blockers replace
 his personal clean-account report as a condition for merging. Independent consumer-machine
 testing and human comprehension remain unverified. [Authorization and integration record](integration-2026-11-29.md).
-Publication still needs a separate message naming the final installer's exact SHA-256.
+That separate exact-hash publication approval was supplied on December 2. The frozen
+Windows prerelease and recorded-only website are now public; see [current preview](current-preview.md).
 
 ## Owner clarification — solo live demonstration
 
@@ -45,6 +46,11 @@ The earlier unsigned 9598d6d preview and its 37/42 document trial remain unchang
 They do not substitute for the final-source evidence above. The original pilot ZIP
 also remains historical; never relabel its bytes as this frozen candidate.
 
+## Current publication and remaining confidence work
+
+[Published installer, public website, exact identities and current limits](current-preview.md).
+The later website approval changes its visual theme, not the frozen local Studio theme.
+
 ## Remaining delivery gates
 
 | Gate | Done criterion | Who |
@@ -56,7 +62,7 @@ also remains historical; never relabel its bytes as this frozen candidate.
 | Distribution review | Before external distribution; not the owner-only demo. Root-notice packaging omission corrected with regression/installed smoke checks; [final installed notice inventory available](installer-verification/candidate-d3d6836/notices/inventory.json); review terms, draft policies and unsigned-preview disclosure | Owner; [packaging evidence](distribution-notices/README.md) |
 | Integration | Complete: #18 → #19 → #20 → #15 → #16, normal merges and exact-head/main checks | [Integration record](integration-2026-11-29.md) |
 | Final frozen installer | Complete: d3d6836 exact-byte installed CPU journeys and consistency check; replacements repeat both | [Final machine evidence](installer-verification/candidate-d3d6836/README.md); human checks separate |
-| Publication | Separately approve the exact artifact/hash and recorded-only site after selected gates pass | Owner explicit approval |
+| Publication | Complete: owner-approved exact d3d6836 bytes published as a prerelease; recorded-only site live | [Current identity and limits](current-preview.md) |
 | Future operated service | Proposal only; not a December 4 release gate or implemented offering | Coming later |
 
 [Today's clean-account checklist and Sunday's participant packet](../operations/pilot-2026-11-29/README.md).
@@ -87,6 +93,14 @@ image. This fixes toolchain/test parity, not a reproduced current bootstrap fail
 ## Freeze rule
 
 Finish review, onboarding, final-source rebuild and same-byte dual acceptance before
-optional features. Keep the theme. Do not add billing, accounts, internet-facing
-infrastructure, new adapters, GPU experiments or automatic updates for this deadline.
-Publication stays blocked until the separate owner message names the accepted hash.
+optional features. Preserve the frozen local Studio. Do not add billing, accounts, internet-facing
+model infrastructure, new adapters, GPU experiments or automatic updates for this deadline.
+The current exact-hash publication was approved and completed on December 2. New
+installer bytes require new approval and both installed journeys; no silent replacement.
+
+## December 3 finishing check
+
+[Fresh published-build rehearsal, retained recorder failure and supplementary notice inventory](installer-verification/candidate-d3d6836/rehearsal-2026-12-03/README.md).
+The same installed d3d6836 app completed the kit-to-service/recovery/export/stop journey in
+a fresh workspace on the existing developer account. This is live CPU evidence with cached
+assets, not a new installation, independent account, cold download, Granite repeat or GPU trial.

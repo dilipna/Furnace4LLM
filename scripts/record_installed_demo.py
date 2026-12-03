@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 
 import httpx
@@ -24,9 +25,10 @@ def main() -> None:
     parser.add_argument("--app", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("dist/installed-demo"))
     parser.add_argument("--browser-executable", type=Path)
+    parser.add_argument("--expected-commit", help="Refuse a different installed source")
     args = parser.parse_args()
     args.app = args.app.resolve()
-    args.out.mkdir(parents=True, exist_ok=True)
+    args.out.mkdir(parents=True, exist_ok=False)
     workspace = Path(tempfile.mkdtemp(prefix="furnace-recording-"))
     artifacts = Path.home() / ".furnace/artifacts"
     record = {
@@ -37,6 +39,8 @@ def main() -> None:
         "events": [],
         "result": "failed",
     }
+    if args.expected_commit:
+        assert record["build"]["commit"] == args.expected_commit, "Unexpected installed source"
     record["workspace"] = str(workspace)
     child = subprocess.Popen(  # noqa: S603 -- installed runtime and owned probe
         [
@@ -52,6 +56,7 @@ def main() -> None:
         stderr=subprocess.PIPE,
         text=True,
     )
+    ready = {}
     try:
         assert child.stdout
         ready = json.loads(child.stdout.readline())
@@ -97,14 +102,43 @@ def main() -> None:
                 raise RuntimeError("Timed out waiting for actual state: " + path)
 
             page.goto(ready["url"] + "/#session=" + ready["token"])
-            page.get_by_role("button", name="Open guided example", exact=False).click()
-            expect(page.locator("#count")).to_have_text("1 / 2")
-            pid = client.get("projects").json()[0]["id"]
+            model = workspace / "metadata-example"
+            model.mkdir()
+            (model / "config.json").write_text(
+                json.dumps({"model_type": "qwen2", "architectures": ["Qwen2ForCausalLM"]}),
+                encoding="utf-8",
+            )
+            page.get_by_role("button", name="Add my model project", exact=True).click()
+            page.locator('#add-form input[name="name"]').fill("Release rehearsal metadata")
+            page.locator('#add-form input[name="path"]').fill(str(model))
+            page.locator('#add-form button[type="submit"]').click()
+            expect(page.locator("#project-title")).to_have_text("Release rehearsal metadata")
+            projects = client.get("projects").json()
+            assert len(projects) == 1
+            pid = projects[0]["id"]
+            assert not projects[0]["assessment"]["execution_performed"]
             event(
                 "open",
-                "Installed Furnace opened locally. The guided example is metadata, not an LLM.",
+                "Actual installed Studio inspected synthetic project metadata; no model code or weights were loaded.",
             )
-            page.locator('header a[href="/model"]').click()
+            with page.expect_download() as kit_download:
+                page.locator("#download").click()
+            kit_path = args.out / "starter-kit.zip"
+            kit_download.value.save_as(kit_path)
+            with zipfile.ZipFile(kit_path) as kit:
+                assert "evaluation-cases.example.jsonl" in kit.namelist()
+                record["starter_kit"] = {
+                    "file": kit_path.name,
+                    "sha256": hashlib.sha256(kit_path.read_bytes()).hexdigest(),
+                    "entries": kit.namelist(),
+                    "execution_performed": False,
+                }
+            event(
+                "kit",
+                "The free starter kit was actually downloaded. Inspection is not model inference or compatibility verification.",
+            )
+            page.locator("#model-workspace-link").click()
+            expect(page.locator("#model-project")).to_have_value(pid)
             page.locator("#managed-model").select_option(
                 "qwen2.5-0.5b-instruct-q8_0", timeout=120000
             )
@@ -166,6 +200,17 @@ def main() -> None:
             event(
                 "evaluated",
                 "The displayed rule results are actual. Failed answers are retained; rule agreement is not semantic quality.",
+            )
+            with page.expect_response(
+                lambda response: response.url.endswith("/managed/observe")
+            ) as observed:
+                page.locator("#managed-observe-refresh").click()
+            assert observed.value.status == 200
+            record["observe"] = observed.value.json()
+            expect(page.locator("#managed-observe")).to_be_visible()
+            event(
+                "observe",
+                "Health, metrics and logs are actual observations of this running local server.",
             )
             page.locator("#model-evaluate").click()
             wait_state(
@@ -230,12 +275,40 @@ def main() -> None:
                 "reproducibility",
                 f"Explicit restart and a new completed batch. Actual comparison: {repro['identical']} of {repro['compared']} outputs identical. Identity is not correctness.",
             )
+            with page.expect_download() as evidence_download:
+                page.locator("#model-export").click()
+            evidence_path = args.out / "evaluated-kit.zip"
+            evidence_download.value.save_as(evidence_path)
+            with zipfile.ZipFile(evidence_path) as evidence:
+                record["evaluated_kit"] = {
+                    "sha256": hashlib.sha256(evidence_path.read_bytes()).hexdigest(),
+                    "entries": evidence.namelist(),
+                }
+            event(
+                "export",
+                "Exported the kit with actual completed and interrupted evaluation evidence.",
+            )
+            page.locator("#managed-stop").click()
+            stopped = wait_state(
+                f"projects/{pid}/managed", lambda value: value["status"] == "stopped"
+            )
+            record["stop"] = {"status": stopped["status"]}
+            event(
+                "stop",
+                "The managed model was explicitly stopped. Closing the browser alone is not shutdown.",
+            )
             video = page.video
             context.close()
             assert video
             shutil.copy2(video.path(), args.out / "studio-journey.webm")
             record["result"] = "passed"
             browser.close()
+    except Exception as error:
+        message = str(error)
+        if ready.get("token"):
+            message = message.replace(ready["token"], "[redacted]")
+        record["failure"] = {"type": type(error).__name__, "message": message}
+        raise
     finally:
         if child.stdin:
             with contextlib.suppress(OSError):
