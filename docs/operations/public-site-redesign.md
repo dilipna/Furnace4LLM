@@ -110,3 +110,13 @@ After adding the MP4, actual local playback and seeking passed in Chromium, Fire
 Playwright WebKit, each reporting a 47.8-second duration. This is not a real iPhone/Safari
 check. The original minimal head `a0989c3` passed all five hosted checks, including Windows
 Lighthouse 96/100/100 on run 47015567739. Fresh exact-head CI is required for the MP4 update.
+
+## Approved Windows preview publication
+
+The owner separately approved the exact frozen installer hash above on December 2.
+[GitHub prerelease v0.1.0-preview.d3d6836](https://github.com/dilipna/Furnace4LLM/releases/tag/v0.1.0-preview.d3d6836)
+contains those unchanged EXE bytes, original build metadata and SHA256SUMS. GitHub's asset
+digest and size match the reviewed SHA-256 and 33,561,383 bytes. The prerelease retains the
+unsigned-preview, independent clean-account and legal-review limitations; this is not a
+new installed acceptance run. The download checker accepts the staged, already-validated
+public asset URL as well as its local candidate path and verifies the downloaded bytes.
