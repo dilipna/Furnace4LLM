@@ -1,0 +1,19 @@
+{
+  "schema": "furnace-solo-demo-readiness-v1",
+  "ready": true,
+  "recorded_at": "2026-12-03T08:53:02.363411+00:00",
+  "scope": "Prerequisites only, not inference, human comprehension, or a guarantee of future availability",
+  "checks": [
+    "accepted installer hash and installed build identity",
+    "saved recipe and twelve reference cases unchanged",
+    "cached weights fully hashed without moving or modifying them",
+    "Linux Docker, resources, pinned images and no leftover demo resources"
+  ],
+  "docker": {
+    "server": "29.6.1",
+    "os": "linux",
+    "memory_bytes": 8150216704,
+    "cpus": 20
+  },
+  "next_action": "Open-Furnace-Demo.cmd, approve Start in Studio, then follow START-HERE.txt."
+}

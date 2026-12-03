@@ -4,6 +4,7 @@ The owner is working solo. **The deadline deliverable is a live demonstration on
 his computer**, not a customer pilot, subscription launch or public release.
 No participant recruitment or external installation is required for this demo.
 This sheet contains actions, not claims that a person has completed them.
+The owner subsequently approved the public developer preview; [current published identity](../release/current-preview.md) is separate from this solo-demo checklist.
 
 Say: **“Furnace gives a supported research model local serving, isolation,
 evaluations, logs and crash recovery. The free kit and Studio work locally;

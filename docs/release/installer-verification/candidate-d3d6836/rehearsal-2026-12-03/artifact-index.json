@@ -1,0 +1,105 @@
+{
+  "schema": "furnace-rehearsal-artifact-index-v1",
+  "files": {
+    "consistency-2026-12-03.txt": {
+      "bytes": 577,
+      "sha256": "86a1f7f232a1f26d2f8d9423cb594b781590a6322babcc0a079ca419f43023a8"
+    },
+    "readiness.json": {
+      "bytes": 731,
+      "sha256": "1cac15190f55ec574cfc3addaade8f03e033cb21374cbae08458c74b3defc53c"
+    },
+    "after/ask.png": {
+      "bytes": 212098,
+      "sha256": "46a86f6e2924bbf6c59fbf4391258e21feb3671d31f470ba5eda6f1827378645"
+    },
+    "after/crashed.png": {
+      "bytes": 319675,
+      "sha256": "9bb3e2939f57e2a44f44980b5e32a3ac1fbc46a5361680052e4c281784a7980f"
+    },
+    "after/driver.py.txt": {
+      "bytes": 15374,
+      "sha256": "c46c0f23b04862dbd1a626150993ed6154cf940cb31593aba4c94d4c2062c1e7"
+    },
+    "after/evaluated-kit.zip": {
+      "bytes": 12882,
+      "sha256": "39f48f92dfb0d8700ed1d4fc16c80d79b05d694c78865e0df9f55e486e97a67c"
+    },
+    "after/evaluated.png": {
+      "bytes": 297437,
+      "sha256": "66c60641589213a1a1ed895544a371322f23978ef2639e921d7200b9059583c8"
+    },
+    "after/export.png": {
+      "bytes": 349866,
+      "sha256": "0fc627a4cce38cbc2b2710cf609350f241b7c0932bf703e955bf82ab4702fa23"
+    },
+    "after/kit.png": {
+      "bytes": 108291,
+      "sha256": "e670199e93133d7153f0edba21365ee7804727aea41ccea6c7f14bbe4b933d43"
+    },
+    "after/observe.png": {
+      "bytes": 353148,
+      "sha256": "fddcc8ef21b37e1a36845a692ac45e22662cbc4bce9c5cfd5a112a3c68fc0f41"
+    },
+    "after/open.png": {
+      "bytes": 90577,
+      "sha256": "d4acb2a8dd7e8ac6ad2131a4563f380fdda6d457525383727cc56bf78262a623"
+    },
+    "after/prepared.png": {
+      "bytes": 206262,
+      "sha256": "d3bea137b683a8bdd67250c85a2de4854d849509748c3216f4f77ae88acf05ac"
+    },
+    "after/progress.json": {
+      "bytes": 75334,
+      "sha256": "73fb3647edec1af7867c216c86c051d5bd3cd3f873251aa5b2d1a7561331a3fe"
+    },
+    "after/ready.png": {
+      "bytes": 208750,
+      "sha256": "08b6fc0572c93c2b9d293d959f429bc179150e9876c33361148528d8cbfacf50"
+    },
+    "after/record.json": {
+      "bytes": 75370,
+      "sha256": "774f2c5473ec13386ee5810fd4cf8b9331223210e6970b33ff7124e7858de6c5"
+    },
+    "after/reproducibility.png": {
+      "bytes": 349662,
+      "sha256": "90b703d4ebd425f34c6becb885332a994cf6e13c6ca5a9d8cd40ea61c8536264"
+    },
+    "after/selection.png": {
+      "bytes": 205845,
+      "sha256": "d9bc33a60ac764c7bcbb7dc801604dd9fc1a7e6b44958655a60ade4183b4af2e"
+    },
+    "after/starter-kit.zip": {
+      "bytes": 5524,
+      "sha256": "2c29765ba0bd27b008ee4601b68fd571026eba6b00e2a2e6d7c62cd2d4b7e85a"
+    },
+    "after/stop.png": {
+      "bytes": 348525,
+      "sha256": "6d5a3d7132b445b1c3f91217b98798d67d74b5b2d9b1b8dac66aec84e3104553"
+    },
+    "after/studio-journey.webm": {
+      "bytes": 4921332,
+      "sha256": "e6cbc96a47aa8bc5821b2f2ab36546437e2fbc3e18d5b4fe480d18ab74344c70"
+    },
+    "before/driver.py.txt": {
+      "bytes": 11400,
+      "sha256": "080f2aac7d65ed1032592bdcd2b09116b58512aafd0728f81e618552a28dd8cc"
+    },
+    "before/failed-take.webm": {
+      "bytes": 98438,
+      "sha256": "2de0ec538c99b567e57e8f6d61c60b766322d7be8c2384d33aff385dfec52e99"
+    },
+    "before/record.json": {
+      "bytes": 1471,
+      "sha256": "6c509aaf079130ae3ff5257787bc00c8c6732b79012e30bc17dda311257543bc"
+    },
+    "embedded-notices/inventory.json": {
+      "bytes": 1074,
+      "sha256": "c2571c585c10f95f4a6bd441fe44d641549117baa8058f58dc0c41f11e1b8782"
+    },
+    "embedded-notices/notice-texts.zip": {
+      "bytes": 1257,
+      "sha256": "2d934cd95b46d9961e1d465f0ad458f0e31dbced7cd3879ca1c015ad9d39723d"
+    }
+  }
+}

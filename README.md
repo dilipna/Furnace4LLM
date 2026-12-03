@@ -2,7 +2,9 @@
 Furnace turns a supported research model into an isolated local service with evaluations, logs and crash recovery.
 For researchers who have a model but need the infrastructure around it: start with a free kit and local Studio. The proposed $20/month Furnace-operated service is Coming later.
 
-**Quickstart** — Git, Python 3.12 and uv; Docker with Linux containers for model serving:
+**Start:** [Download the Windows preview](https://furnace-studio.pages.dev/start) · [Watch the recorded walkthrough](https://furnace-studio.pages.dev/demo) · [Release identity and limits](docs/release/current-preview.md).
+
+**Source quickstart** — Git, Python 3.12 and uv; Docker with Linux containers for model serving:
 1. `git clone -c core.longpaths=true https://github.com/dilipna/Furnace4LLM.git`
 2. In the `Furnace4LLM` folder, run `uv sync --frozen`.
 3. Run `uv run furnace studio`. Open its private link, choose **Add my model project**, inspect your folder and export the free kit. Open **Model infrastructure** to select a supported recipe/server/adapter; review and approve execution explicitly. The guided example is available without a model.
@@ -23,6 +25,8 @@ Guard, Scan, Forge, FurnaceBench and the kernel lab are earlier engineering work
 
 <details>
 <summary>Expand earlier project notes, tooling and research</summary>
+
+These are preserved historical development notes. Use the [current preview status](docs/release/current-preview.md) for current downloads, acceptance and publication.
 
 # Furnace
 
@@ -45,8 +49,7 @@ Docker Desktop and an RTX 3050 Ti 4 GiB. [Runtime contract](docs/product/managed
 [validation results](docs/product/real-model-validation.md) · [roadmap status](docs/release/roadmap-status.md) ·
 [recovery runbook](docs/operations/recovery-runbook.md) · [privacy and retention](docs/operations/privacy-and-retention.md).
 
-A wheel-based downloadable preview requires Python/uv. An unpublished, self-contained
-Windows installer is now built by `scripts/build_windows.py`; see the
+A wheel-based downloadable preview requires Python/uv. The self-contained Windows developer preview is [published](https://github.com/dilipna/Furnace4LLM/releases/tag/v0.1.0-preview.d3d6836), built by `scripts/build_windows.py`; see the
 [installer and website preview guide](docs/operations/windows-download.md) for build,
 verification, retention and unsigned-download details. Paid checkout and a
 hosted managed service are not yet available.
