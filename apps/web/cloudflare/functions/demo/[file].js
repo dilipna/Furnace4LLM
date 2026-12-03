@@ -1,10 +1,9 @@
-// Cloudflare Pages Function: HTTP byte ranges (RFC 9110 §14) for the two demo recordings.
+// Cloudflare Pages Function: HTTP byte ranges (RFC 9110 §14) for the recorded demo videos.
 //
 // Pages serves static assets with 200 and the whole file even when a request carries Range
 // (https://developers.cloudflare.com/pages/configuration/serving-pages/), and Safari/WebKit only
 // plays media from servers that answer ranges with 206. This Function runs ONLY for the two
-// recordings: public/_routes.json limits invocation to /demo/furnace-demo.webm and
-// /demo/furnace-demo.mp4; every other request (all pages, the poster, the RSC files under
+// recordings: public/_routes.json limits invocation to the three named /demo/ videos; every other request (all pages, the poster, the RSC files under
 // /demo/) is a static asset that never reaches it. It reads the file from the static assets
 // (env.ASSETS), so nothing is stored anywhere else.
 //
@@ -17,7 +16,7 @@
 //   unsatisfiable (first byte >= size, or "-0"): 416 with Content-Range "bytes */size".
 //   other methods: passed to the static asset server unchanged.
 
-const VIDEOS = new Set(["furnace-demo.webm", "furnace-demo.mp4"]);
+const VIDEOS = new Set(["furnace-demo.webm", "furnace-demo.mp4", "studio-journey.webm"]);
 
 /**
  * Parse a Range header against a representation of `size` bytes.

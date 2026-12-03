@@ -1,5 +1,9 @@
 {
   "version": 1,
-  "include": ["/demo/furnace-demo.webm", "/demo/furnace-demo.mp4"],
+  "include": [
+    "/demo/furnace-demo.webm",
+    "/demo/furnace-demo.mp4",
+    "/demo/studio-journey.webm"
+  ],
   "exclude": []
 }

@@ -1,3 +1,3 @@
-import { InstalledTour } from "@/components/download/tour";
-import { readRecording } from "@/lib/recording";
-export default function DemoPage() { return <InstalledTour recording={readRecording()} />; }
+export const metadata = { title: "What Is Furnace? · Furnace" };
+import { WhatIsFurnace } from "@/components/download/pages";
+export default function DemoPage() { return <WhatIsFurnace/>; }

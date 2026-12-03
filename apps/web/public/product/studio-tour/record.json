@@ -1,0 +1,56 @@
+{
+  "kind": "uncut automated recording of an actual installed-model journey",
+  "source_commit": "3d8a93dcee3c52afe53c7fe5daf25f24a249cfa2",
+  "cached_assets": true,
+  "installer_footage_included": false,
+  "new_inference": false,
+  "video": "/demo/studio-journey.webm",
+  "bytes": 3390261,
+  "sha256": "28441451593149f6260fe8b8264e165c742a3d25794b56bcdb1944700641e621",
+  "events": [
+    {
+      "stage": "open",
+      "seconds": 1.3,
+      "caption": "Installed Furnace opened locally. The guided example is metadata, not an LLM."
+    },
+    {
+      "stage": "selection",
+      "seconds": 5.66,
+      "caption": "Pinned Qwen CPU recipe selected. Downloads and execution require explicit consent."
+    },
+    {
+      "stage": "prepared",
+      "seconds": 9.47,
+      "caption": "Preparation completed against cached assets; weights were verified. This is not model inference."
+    },
+    {
+      "stage": "ready",
+      "seconds": 22.69,
+      "caption": "The model server is ready. The suite was loaded before Start because cases are configuration-bound."
+    },
+    {
+      "stage": "ask",
+      "seconds": 25.19,
+      "caption": "This is an actual Qwen response from the installed application, not the fixture."
+    },
+    {
+      "stage": "evaluated",
+      "seconds": 29.91,
+      "caption": "The displayed rule results are actual. Failed answers are retained; rule agreement is not semantic quality."
+    },
+    {
+      "stage": "crashed",
+      "seconds": 32.81,
+      "caption": "Deliberately killed only this model container during evaluation. The interrupted attempt stays in history."
+    },
+    {
+      "stage": "reproducibility",
+      "seconds": 46.86,
+      "caption": "Explicit restart and a new completed batch. Actual comparison: 12 of 12 outputs identical. Identity is not correctness."
+    }
+  ],
+  "rule_passed": 11,
+  "rule_total": 12,
+  "identical": 12,
+  "compared": 12
+}
