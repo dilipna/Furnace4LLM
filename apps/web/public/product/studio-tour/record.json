@@ -52,5 +52,12 @@
   "rule_passed": 11,
   "rule_total": 12,
   "identical": 12,
-  "compared": 12
+  "compared": 12,
+  "mp4": {
+    "video": "/demo/studio-journey.mp4",
+    "bytes": 1543914,
+    "sha256": "d2f410c4ee6358435e32a9f46ec13ffb7107e640be380422908fe5146159c1aa",
+    "encoder": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+    "method": "H.264 libx264 CRF 22, yuv420p, faststart; no cuts, speed changes, audio or new footage"
+  }
 }

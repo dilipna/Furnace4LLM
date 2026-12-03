@@ -60,7 +60,7 @@ Installation itself is not filmed. Captions and the transcript come from the rec
 The screenshot on home is a source preview with test metadata, not an inference screenshot.
 
 The existing media-only Pages Function also serves the new video with byte ranges. Only the
-three named media paths invoke it. There is no hosted model API, account system or billing.
+four named media paths invoke it. There is no hosted model API, account system or billing.
 
 ## Hosting
 
@@ -99,3 +99,14 @@ for the server-rendered home. Both had zero layout shift. Raw reports are retain
 folder. These unfavorable results are not discarded. The static home is now rendered on
 the server and its first preview image is eagerly loaded; this does not establish a speed
 improvement. Fresh hosted CI must meet the unchanged >=90 rule before publication.
+
+The first additional WebKit check stalled while loading the WebM-only player. An MP4
+compatibility copy was encoded from the original recording with a temporary pinned
+imageio-ffmpeg 0.6.0 tool (no runtime dependency). No cuts, speed changes or new footage
+were added. The original WebM remains, and both file digests plus encoder/method are
+recorded in the media provenance. MP4 is the preferred browser source.
+
+After adding the MP4, actual local playback and seeking passed in Chromium, Firefox and
+Playwright WebKit, each reporting a 47.8-second duration. This is not a real iPhone/Safari
+check. The original minimal head `a0989c3` passed all five hosted checks, including Windows
+Lighthouse 96/100/100 on run 47015567739. Fresh exact-head CI is required for the MP4 update.

@@ -3,7 +3,8 @@
   "include": [
     "/demo/furnace-demo.webm",
     "/demo/furnace-demo.mp4",
-    "/demo/studio-journey.webm"
+    "/demo/studio-journey.webm",
+    "/demo/studio-journey.mp4"
   ],
   "exclude": []
 }
