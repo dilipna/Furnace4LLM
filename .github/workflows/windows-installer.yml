@@ -88,6 +88,8 @@ jobs:
           try {
             uv run python scripts/verify_download_site.py
             if ($LASTEXITCODE -ne 0) { throw 'Browser verification failed' }
+            uv run python scripts/verify_public_redesign.py --url http://127.0.0.1:4010
+            if ($LASTEXITCODE -ne 0) { throw 'Public navigation and video verification failed' }
             $env:CHROME_PATH = uv run python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()"
             pnpm --dir scripts/lighthouse exec lighthouse http://127.0.0.1:4010 '--only-categories=performance,accessibility,seo' '--chrome-flags=--headless=new --no-sandbox --disable-gpu' --output=json --output-path=../../dist/lighthouse.json --quiet
             if ($LASTEXITCODE -ne 0) { throw 'Lighthouse invocation failed' }
@@ -109,6 +111,7 @@ jobs:
             dist/lighthouse.json
             dist/captures/
             dist/site-screenshots/
+            dist/neon-site/
             dist/everyday-browser/
             apps/web/out/
           retention-days: 14

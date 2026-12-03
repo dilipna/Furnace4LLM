@@ -1,56 +1,101 @@
-# Public website redesign — black and neon blue
+# Public website
 
-This branch changes only the public presentation, not Studio or the frozen installer.
-The public site explains the researcher starter kit and local infrastructure workflow.
-The $20/month operated service remains a proposal. No installer is published by this deployment.
-Actual Studio captures retain their original colors and provenance; the interactive workflow
-is an explanation, not hosted inference. Earlier work stays accessible from the footer.
+The public front door uses the approved black-and-blue palette and four destinations:
 
-## How to verify in 2 minutes
+- **Try It** (`/start`): download state, checksum, requirements and the local setup.
+- **What Is It** (`/demo`): an actual 47.8-second installed Qwen CPU recording with captions,
+  a transcript and provenance.
+- **Support** (`/support`): setup, recovery and the real GitHub issue channel.
+- **Pricing** (`/pricing`): free local kit/Studio, plus the proposed $20/month service marked coming later.
 
-1. Open the homepage on desktop and a narrow screen. Select Serve, Evaluate and Recover.
-2. Follow Tour, Get started, Compatibility and Pricing. Check the recorded-only and proposed-service labels.
-3. The installer action must say “Installer build status” when no approved public metadata is staged.
+The home page gives one short explanation, an actual Studio preview and the Connect / Run /
+Understand workflow. Earlier technical work remains in the footer. No local Studio code or
+frozen installer bytes are changed by this website work.
 
-## Reproduce
+## Verify in two minutes
 
-From the repository root (Node/pnpm and the documented Python development environment required):
+1. Open home at desktop and phone widths. Follow each of the four header links.
+2. On a phone, open Menu, press Escape, reopen it, and follow Try It. Focus and visibility
+   should follow the menu state.
+3. Play the What Is It recording, enable captions and seek near its end. Its transcript
+   identifies cached assets, the historical source and the actual failed rule.
+4. On Try It, verify the download/version/checksum when an approved public release is staged.
+   Otherwise the page must say the installer is private and offer source setup.
+5. Pricing must not redirect to the earlier pilot. The managed plan has no checkout.
+
+## Reproduce the website-only build
+
+From the repository root, with the documented Node/pnpm and Python development environment:
 
 ```powershell
 pnpm --dir apps/web install --frozen-lockfile
 $env:NEXT_PUBLIC_RECORDED_ONLY = 'true'
 $env:FURNACE_PUBLIC_SITE = 'true'
+$env:NEXT_PUBLIC_SITE_URL = 'https://furnace-studio.pages.dev'
 pnpm --dir apps/web build:static
 uv run python scripts/check_pages_bundle.py --website-only
+uv run python scripts/verify_public_redesign.py --serve
 ```
 
-Run `uv run python scripts/verify_public_redesign.py --serve` to start a temporary loopback preview on port 3127, verify it and shut it down automatically. Omit `--serve` if a compatible preview is already running there.
-The script writes actual screenshots and a result record under ignored `dist/neon-site/`.
+The browser script starts a temporary loopback server, verifies 15 routes, local links/images,
+primary navigation, mobile menu/keyboard behavior and video playback/seeking/hash, then stops.
+Actual captures/results are written to ignored `dist/neon-site/`. Windows CI runs this same
+journey in addition to installer-download and Lighthouse checks, retaining the artifacts.
+The preview supports single video byte ranges; the production handler has its own range tests.
 
-Local Windows verification: production static export; ESLint; TypeScript; 4 video-range
-tests; 47 existing JS tests; the new website-only packaging regression; and browser checks
-on 15 routes / 22 internal link targets, images, workflow controls, mobile overflow and
-reduced motion. These are website checks, not fresh model inference or human usability trials.
+For an already approved public installer, stage the exact published GitHub asset using
+`stage_download.py --published-tag TAG` and use `check_pages_bundle.py` without `--website-only`.
+Never replace it with a link to unapproved bytes. Installer publication requires the owner's
+separate exact-hash approval. The frozen unsigned d3d6836 candidate's SHA-256 is
+`cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2`.
 
-Deploy only after authorization, from `apps/web/cloudflare`, using the existing
-`furnace` Pages project and `wrangler pages deploy ../out --project-name furnace --branch main`.
-This production branch name selects the existing public alias; it does not merge the Git branch.
-Record the actual source commit with `--commit-hash`. Keep the installer out of this upload.
+## Media provenance
 
-Publication was requested by the owner on December 1. Cloudflare reauthentication is
-required because the saved login expired. No replacement hosting service or paid plan is needed.
+[record.json](../../apps/web/public/product/studio-tour/record.json) binds the committed WebM
+by SHA-256 and size. This is the original uncut automated recording from installed source
+`3d8a93dcee3c52afe53c7fe5daf25f24a249cfa2`; no new inference or human-comprehension trial is
+claimed. It includes preparation with cached assets, an actual answer, 11/12 rule passes,
+an injected interruption and restart, then 12/12 identical outputs. Equality is not correctness.
+Installation itself is not filmed. Captions and the transcript come from the recorded event log.
+The screenshot on home is a source preview with test metadata, not an inference screenshot.
 
-## Performance correction
+The existing media-only Pages Function also serves the new video with byte ranges. Only the
+three named media paths invoke it. There is no hosted model API, account system or billing.
 
-The first hosted Windows check on `c0cb34b` failed the unchanged >=90 performance
-requirement: 89 performance, 100 accessibility, 100 SEO. Its browser journey passed.
-The retained Lighthouse report identified layout shifts while four local font files
-loaded. The public presentation now uses system sans/monospace fonts; the bundled
-fonts and earlier-work pages remain available and Studio is unchanged.
+## Hosting
 
-A local Windows Lighthouse 13.0.1 comparison using the same existing command and
-mobile configuration measured 89/100/100 before and 99/100/100 after. Layout shift
-fell from 0.157 to 0 in these individual runs. These are single synthetic runs, not
-user measurements or a guarantee across devices. No acceptance rule was changed.
-Compressed raw reports are in [public-site-performance/](public-site-performance/).
-Fresh hosted checks must pass on the corrected head before publication.
+Current public project: `furnace-studio` at https://furnace-studio.pages.dev, created on the
+owner-approved account. The inaccessible older `furnace-5h6.pages.dev` site remains unchanged.
+Select the approved Cloudflare account explicitly; do not deploy into the old account.
+
+After source checks pass and publication is authorized, run from `apps/web/cloudflare`:
+
+```powershell
+wrangler pages deploy ../out --project-name furnace-studio --branch main --commit-hash FULL_SOURCE_SHA
+```
+
+The Pages production branch name does not merge Git main. Record the immutable deployment URL,
+source SHA and public browser/HTTP checks in the PR. No installer release is implied by a website deploy.
+
+## Preserved performance finding
+
+The first redesign at `c0cb34b` failed the unchanged >=90 performance gate: Lighthouse measured
+89 performance, 100 accessibility, 100 SEO. Four late font loads caused layout shifts.
+Public system typography corrected that: one local comparison measured 89 → 99 and layout shift
+0.157 → 0. The raw reports remain in [public-site-performance/](public-site-performance/).
+These are historical single synthetic runs, not measurements of every later revision.
+Fresh hosted Lighthouse checks apply to the final source; thresholds remain unchanged.
+
+## Minimal-layout verification
+
+Local Windows browser checks passed on 15 routes, 23 internal targets, mobile navigation
+and Escape/focus return, actual 47.8-second video playback/seeking and media SHA-256.
+The separate download check retrieved the staged frozen EXE and matched its checksum.
+This was a local download, not public distribution or a new clean-account installation.
+
+Local Lighthouse attempts measured 88/100/100 for the client-rendered home and 82/100/100
+for the server-rendered home. Both had zero layout shift. Raw reports are retained as
+`minimal-client-home-88.json.gz` and `minimal-server-home-82.json.gz` in the performance
+folder. These unfavorable results are not discarded. The static home is now rendered on
+the server and its first preview image is eagerly loaded; this does not establish a speed
+improvement. Fresh hosted CI must meet the unchanged >=90 rule before publication.
