@@ -133,6 +133,9 @@ with sync_playwright() as p:
     video_bytes = page.request.get(base + record["video"]).body()
     assert hashlib.sha256(video_bytes).hexdigest() == record["sha256"]
     assert len(video_bytes) == record["bytes"]
+    mp4_bytes = page.request.get(base + record["mp4"]["video"]).body()
+    assert len(mp4_bytes) == record["mp4"]["bytes"]
+    assert hashlib.sha256(mp4_bytes).hexdigest() == record["mp4"]["sha256"]
     assert not errors, errors
     (root / "verification.json").write_text(
         json.dumps(

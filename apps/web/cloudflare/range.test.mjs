@@ -37,20 +37,22 @@ test("Studio walkthrough serves byte-exact ranges and HEAD without an upstream l
   const { onRequest } = await import("./functions/demo/[file].js");
   const bytes = new TextEncoder().encode("actual-recording-bytes");
   const pending = [];
-  const context = method => ({
-    request: new Request("https://example.test/demo/studio-journey.webm", { method, headers: { Range: "bytes=2-7" } }),
-    params: { file: "studio-journey.webm" },
+  const context = (method, file = "studio-journey.webm") => ({
+    request: new Request(`https://example.test/demo/${file}`, { method, headers: { Range: "bytes=2-7" } }),
+    params: { file },
     env: { ASSETS: { fetch: async () => new Response(bytes, { headers: { "Content-Type": "video/webm" } }) } },
     waitUntil: promise => pending.push(promise),
   });
-  const response = await onRequest(context("GET"));
+  for (const format of ["studio-journey.webm", "studio-journey.mp4"]) {
+  const response = await onRequest(context("GET", format));
   assert.equal(response.status, 206);
   assert.equal(response.headers.get("Content-Range"), `bytes 2-7/${bytes.length}`);
   assert.equal(response.headers.get("x-furnace-range"), "function");
   assert.deepEqual(new Uint8Array(await response.arrayBuffer()), bytes.subarray(2, 8));
   await Promise.all(pending);
-  const head = await onRequest(context("HEAD"));
+  const head = await onRequest(context("HEAD", format));
   assert.equal(head.status, 206);
   assert.equal(head.headers.get("Content-Length"), "6");
   assert.equal((await head.arrayBuffer()).byteLength, 0);
+  }
 });
