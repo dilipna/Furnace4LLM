@@ -135,8 +135,9 @@ uv run python scripts/record_installed_demo.py --app PATH_TO_INSTALLED_APP --out
 
 This is automated real-model interaction, not an independent-user pilot. Installer and
 launcher footage are separate real still captures. Failed takes remain separate; they
-must not be labelled successful or overwritten to conceal failures. Publication still
-needs approval. Tomorrow's owner walkthrough and its separate script are unchanged.
+must not be labelled successful or overwritten to conceal failures. Recording alone
+does not authorize publication: follow the owner-approved release/deployment scope.
+The historical November 24 owner walkthrough sheet stays unchanged.
 
 ## Uninstall and retention
 

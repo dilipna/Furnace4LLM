@@ -43,7 +43,7 @@ on November 30, on one Windows 11/Docker Desktop developer account with cached a
 | Document example Qwen2.5-1.5B CPU | 38/42; four failures retained | Declared rules, not general semantic quality |
 
 [Raw frozen acceptance and limits](installer-verification/candidate-d3d6836/README.md).
-The website's 47.8-second recording is real historical execution from source `3d8a93d`,
+The website's original 47.8-second recording is retained historical execution from source `3d8a93d`,
 with cached assets. It does not film installation and is not footage of every later
 checkout. GPU trials retain their own historical source and hardware identities.
 
