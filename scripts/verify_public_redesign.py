@@ -1,12 +1,14 @@
 import argparse
 import atexit
+import hashlib
 import json
 import threading
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from preview_site import ExportHandler
 
 parser = argparse.ArgumentParser(description="Verify the recorded-only website on loopback.")
 parser.add_argument(
@@ -18,14 +20,6 @@ base = args.url.rstrip("/")
 if args.serve and base != "http://127.0.0.1:3127":
     parser.error("--serve uses the default loopback URL")
 if args.serve:
-
-    class ExportHandler(SimpleHTTPRequestHandler):
-        def send_head(self):
-            target = Path(self.translate_path(self.path))
-            if not target.suffix and target.with_suffix(".html").is_file():
-                self.path = self.path.split("?")[0].rstrip("/") + ".html"
-            return super().send_head()
-
     server = ThreadingHTTPServer(
         ("127.0.0.1", 3127), partial(ExportHandler, directory="apps/web/out")
     )
@@ -42,12 +36,19 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)))
     response = page.goto(base)
     assert response is not None and response.status == 200
-    expect(page.get_by_role("heading", name="You build the model.", exact=False)).to_be_visible()
-    page.get_by_role("button", name="Evaluate", exact=True).click()
-    expect(page.get_by_role("heading", name="See what actually works")).to_be_visible()
-    page.get_by_role("button", name="Recover", exact=True).click()
-    expect(page.get_by_role("heading", name="A restart with evidence")).to_be_visible()
-    page.get_by_role("button", name="Serve", exact=True).click()
+    expect(page.get_by_role("heading", name="Your model.", exact=False)).to_be_visible()
+    navigation = page.get_by_role("navigation", name="Main navigation", exact=True)
+    assert navigation.get_by_role("link").count() == 4
+    for name, path in [
+        ("Try It", "/start"),
+        ("What Is It", "/demo"),
+        ("Support", "/support"),
+        ("Pricing", "/pricing"),
+    ]:
+        expect(navigation.get_by_role("link", name=name, exact=True)).to_have_attribute(
+            "href", path
+        )
+    expect(page.locator(".preview-frame img")).to_have_js_property("complete", True)
     page.screenshot(path=str(root / "home-desktop.png"))
     page.screenshot(path=str(root / "home-full.png"), full_page=True)
     routes = [
@@ -94,10 +95,44 @@ with sync_playwright() as p:
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (
         "mobile overflow"
     )
-    expect(page.get_by_role("link", name="Installer build status")).to_be_visible()
-    assert not page.get_by_role("link", name="Download Furnace", exact=True).count()
-    page.emulate_media(reduced_motion="reduce")
-    assert page.locator(".orbit-one").evaluate("e=>getComputedStyle(e).animationName") == "none"
+
+    menu = page.get_by_role("button", name="Menu", exact=True)
+    expect(menu).to_have_attribute("aria-expanded", "false")
+    menu.click()
+    expect(page.get_by_role("button", name="Close", exact=True)).to_have_attribute(
+        "aria-expanded", "true"
+    )
+    page.keyboard.press("Escape")
+    expect(menu).to_have_attribute("aria-expanded", "false")
+    expect(menu).to_be_focused()
+    menu.click()
+    page.get_by_role("navigation", name="Main navigation", exact=True).get_by_role(
+        "link", name="Try It", exact=True
+    ).click()
+    expect(page).to_have_url(base + "/start")
+    expect(page.get_by_role("button", name="Menu", exact=True)).to_have_attribute(
+        "aria-expanded", "false"
+    )
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    page.goto(base + "/demo")
+    video = page.locator("video")
+    video.evaluate("v => v.load()")
+    page.wait_for_function(
+        "Number.isFinite(document.querySelector('video').duration) && document.querySelector('video').readyState >= 2"
+    )
+    duration = video.evaluate("v => v.duration")
+    assert duration > 46.86
+    video.evaluate("v => {v.muted=true; return v.play();}")
+    page.wait_for_function("document.querySelector('video').currentTime > 0.5")
+    video.evaluate("v => {v.pause(); v.currentTime=v.duration-2;}")
+    page.wait_for_function(
+        "!document.querySelector('video').seeking && document.querySelector('video').currentTime > document.querySelector('video').duration-3"
+    )
+    expect(page.locator("track")).to_have_attribute("src", "/product/studio-tour/captions.vtt")
+    record = page.request.get(base + "/product/studio-tour/record.json").json()
+    video_bytes = page.request.get(base + record["video"]).body()
+    assert hashlib.sha256(video_bytes).hexdigest() == record["sha256"]
+    assert len(video_bytes) == record["bytes"]
     assert not errors, errors
     (root / "verification.json").write_text(
         json.dumps(
@@ -105,15 +140,17 @@ with sync_playwright() as p:
                 "routes": routes,
                 "internal_links": len(links),
                 "page_errors": errors,
-                "workflow_buttons": "passed",
+                "primary_navigation": "passed",
+                "mobile_menu": "passed",
+                "video_playback_and_seeking": "passed",
+                "video_duration_seconds": duration,
+                "video_hash_matches_record": True,
                 "mobile_overflow": False,
-                "reduced_motion": "passed",
-                "installer_not_published": True,
             },
             indent=2,
         )
     )
     b.close()
 print(
-    "Browser checks passed: 15 routes, links, images, interactions, mobile layout and reduced motion."
+    "Browser checks passed: 15 routes, links, images, navigation, mobile menu and actual video playback/seek/hash."
 )
