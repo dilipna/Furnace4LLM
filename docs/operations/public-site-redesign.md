@@ -120,3 +120,17 @@ digest and size match the reviewed SHA-256 and 33,561,383 bytes. The prerelease 
 unsigned-preview, independent clean-account and legal-review limitations; this is not a
 new installed acceptance run. The download checker accepts the staged, already-validated
 public asset URL as well as its local candidate path and verifies the downloaded bytes.
+
+## December 3 released-build walkthrough
+
+The main video now uses the actual d3d6836 installed rehearsal: synthetic project metadata
+inspection, real kit export, pinned Qwen CPU preparation/inference/evaluation, health/logs,
+an intentionally interrupted run, explicit restart/comparison, evidence export and stop/quit.
+The original 47.8-second recording remains accessible with its unchanged source/provenance.
+
+[New recording metadata](../../apps/web/public/product/release-tour/record.json) binds both
+media formats, the exact published installer hash, raw evidence commit and event log. This
+reuses the installed frozen app with a fresh workspace and cached assets; it is not a new
+installation, independent account, human-comprehension test or GPU result. The browser check
+requires the clip to cover the last recorded event and bind to the selected published installer.
+Only six named video paths invoke the existing media-range Function. No model API is exposed.

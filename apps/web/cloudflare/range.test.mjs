@@ -43,7 +43,7 @@ test("Studio walkthrough serves byte-exact ranges and HEAD without an upstream l
     env: { ASSETS: { fetch: async () => new Response(bytes, { headers: { "Content-Type": "video/webm" } }) } },
     waitUntil: promise => pending.push(promise),
   });
-  for (const format of ["studio-journey.webm", "studio-journey.mp4"]) {
+  for (const format of ["studio-journey.webm", "studio-journey.mp4", "studio-release-d3d6836.webm", "studio-release-d3d6836.mp4"]) {
   const response = await onRequest(context("GET", format));
   assert.equal(response.status, 206);
   assert.equal(response.headers.get("Content-Range"), `bytes 2-7/${bytes.length}`);
