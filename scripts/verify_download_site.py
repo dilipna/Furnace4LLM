@@ -44,7 +44,9 @@ def verify_site(
         page.goto(url + "/start")
         checks["researcher_product_and_proposed_service_clear"] = True
         button = page.get_by_role("link", name="Download Furnace", exact=False)
-        expect(button).to_have_attribute("href", "/downloads/" + metadata["file"])
+        expect(button).to_have_attribute(
+            "href", metadata.get("download_url") or "/downloads/" + metadata["file"]
+        )
         checks["windows_download_target"] = True
         page.get_by_text("Version, build date & SHA-256").click()
         expect(page.get_by_test_id("checksum")).to_have_text(metadata["sha256"])
