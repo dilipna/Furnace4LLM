@@ -121,15 +121,24 @@ with sync_playwright() as p:
         "Number.isFinite(document.querySelector('video').duration) && document.querySelector('video').readyState >= 2"
     )
     duration = video.evaluate("v => v.duration")
-    assert duration > 46.86
+
     video.evaluate("v => {v.muted=true; return v.play();}")
     page.wait_for_function("document.querySelector('video').currentTime > 0.5")
     video.evaluate("v => {v.pause(); v.currentTime=v.duration-2;}")
     page.wait_for_function(
         "!document.querySelector('video').seeking && document.querySelector('video').currentTime > document.querySelector('video').duration-3"
     )
-    expect(page.locator("track")).to_have_attribute("src", "/product/studio-tour/captions.vtt")
-    record = page.request.get(base + "/product/studio-tour/record.json").json()
+    expect(page.locator("track")).to_have_attribute("src", "/product/release-tour/captions.vtt")
+    record = page.request.get(base + "/product/release-tour/record.json").json()
+    assert duration >= record["events"][-1]["seconds"]
+    assert {"kit", "observe", "export", "stop"}.issubset(
+        {event["stage"] for event in record["events"]}
+    )
+    release_metadata = page.request.get(base + "/downloads/installer.json")
+    if release_metadata.ok and release_metadata.json().get("published"):
+        selected = release_metadata.json()
+        assert record["source_commit"] == selected["commit"]
+        assert record["installer_sha256"] == selected["sha256"]
     video_bytes = page.request.get(base + record["video"]).body()
     assert hashlib.sha256(video_bytes).hexdigest() == record["sha256"]
     assert len(video_bytes) == record["bytes"]
@@ -147,6 +156,8 @@ with sync_playwright() as p:
                 "mobile_menu": "passed",
                 "video_playback_and_seeking": "passed",
                 "video_duration_seconds": duration,
+                "recording_source_commit": record["source_commit"],
+                "recording_last_event": record["events"][-1]["stage"],
                 "video_hash_matches_record": True,
                 "mobile_overflow": False,
             },
