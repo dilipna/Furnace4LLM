@@ -92,7 +92,7 @@ def _to_record(
     source = "server_usage" if out_tok is not None else None
     if out_tok is None and t.ok and t.chunk_times:
         out_tok, source = len(t.chunk_times), "chunk_count"
-    tp = tpot_ms(t.ttft_ms, t.e2e_ms, out_tok) if t.ok else None
+    tp = tpot_ms(t.ttft_ms, t.e2e_ms, out_tok) if t.ok and source != "chunk_count" else None
     rec = RequestRecord(
         idx=idx,
         level=level,
@@ -221,6 +221,10 @@ async def run_benchmark(
     limits = httpx.Limits(max_connections=8)
     timeout = httpx.Timeout(10.0)
     notes: list[str] = []
+    if adapter.name == "vllm":
+        notes.append(
+            "vLLM telemetry targets one dedicated engine; metrics with multiple label series are omitted, not summed."
+        )
 
     # httpx: untimed probes (models, tokenize, metrics). aiohttp: the timed request path.
     async with (
@@ -313,6 +317,10 @@ async def run_benchmark(
         finally:
             await collector.stop()
 
+    if any(r.token_count_source == "chunk_count" for r in records):  # noqa: S105 -- provenance label, not a credential
+        notes.append(
+            "Some output counts are stream-chunk counts, not tokens; their TPOT and affected output token throughput are unavailable."
+        )
     env = EnvManifest(
         furnace_bench_version=furnace_bench.__version__,
         furnace_git_sha=_git_sha(),
