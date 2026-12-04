@@ -1,0 +1,74 @@
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from check_ready import NotReady, configuration_matches, docker_ready, file_matches
+
+
+class Readiness(unittest.TestCase):
+    def docker(self, kind="ok"):
+        def run(command, **kwargs):
+            if kind == "timeout":
+                raise subprocess.TimeoutExpired(command, 15)
+            if kind == "error":
+                return subprocess.CompletedProcess(command, 1, "", "unavailable")
+            if command[1] == "info":
+                data = {
+                    "OSType": "windows" if kind == "windows" else "linux",
+                    "MemTotal": 1 if kind == "memory" else 8 * 1024**3,
+                    "NCPU": 4,
+                    "ServerVersion": "test",
+                }
+                out = json.dumps(data)
+            elif command[1] == "image":
+                out = "" if kind == "empty_image" else "sha256:" + "a" * 64
+            else:
+                out = "leftover" if kind == "leftover" else ""
+            return subprocess.CompletedProcess(command, 0, out, "")
+
+        return docker_ready({"memory_mb": 2048, "cpus": 4}, ["pinned-image"], "demo-scope", run)
+
+    def test_actual_requirements_pass(self):
+        self.assertEqual(self.docker()["os"], "linux")
+
+    def test_daemon_timeout_blocks(self):
+        with self.assertRaises(NotReady):
+            self.docker("timeout")
+
+    def test_daemon_error_blocks(self):
+        with self.assertRaises(NotReady):
+            self.docker("error")
+
+    def test_windows_engine_blocks(self):
+        with self.assertRaises(NotReady):
+            self.docker("windows")
+
+    def test_insufficient_memory_blocks(self):
+        with self.assertRaises(NotReady):
+            self.docker("memory")
+
+    def test_empty_image_inspection_blocks(self):
+        with self.assertRaises(NotReady):
+            self.docker("empty_image")
+
+    def test_leftovers_block_without_removal(self):
+        with self.assertRaises(NotReady):
+            self.docker("leftover")
+
+    def test_bad_hash_preserves_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / "weights"
+            p.write_bytes(b"unchanged")
+            with self.assertRaises(NotReady):
+                file_matches(p, 9, "0" * 64)
+            self.assertEqual(p.read_bytes(), b"unchanged")
+
+    def test_changed_cases_block(self):
+        with self.assertRaises(NotReady):
+            configuration_matches({"cases": []}, "0" * 64, 12)
+
+
+if __name__ == "__main__":
+    unittest.main()

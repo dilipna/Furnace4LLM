@@ -1,0 +1,44 @@
+FURNACE — YOUR SOLO LIVE DEMO
+
+You do not need to recruit a participant for this deadline.
+This folder is prepared for this computer. Do not move the installed app/workspace
+or use this local launcher pack as a portable/public installer.
+
+1. Make sure Docker Desktop is running with Linux containers.
+2. Before opening Furnace, double-click Check-Demo-Ready.cmd. Wait for READY.
+   If it reports a blocker, follow its message; it never repairs/restarts anything.
+   If the demo is already open, use that window; do not interrupt a live run just
+   to repeat this before-launch check.
+3. Double-click Open-Furnace-Demo.cmd. Keep Furnace's small app window open.
+4. In Studio, open Model infrastructure and choose the saved Qwen project.
+5. The recipe and twelve reference cases are already saved. Tick the approval
+   checkbox, then Start server and wait
+   for ready/connected. Do not reload/replace cases after starting.
+6. Send: What is 17 + 25? Reply with only the number.
+   Wait for the actual live response. Show health, metrics and logs.
+7. Run endpoint cases. Show the actual score and failed answer; never call
+   repeatability a guarantee that the model is correct.
+8. Open Crash-DEMO-model.cmd. Leave it waiting for confirmation.
+   In Studio, run the cases again. While it says Running, type CRASH and Enter
+   in that helper. It can target only this dedicated project's model container.
+9. In Studio, inspect the interrupted run and error. Wait until the server shows
+   failed; use Refresh saved state if needed. Only then click Start server.
+10. Run the same cases, show the actual output comparison, then export the kit.
+11. Stop server, then Quit Furnace using its small app window.
+
+What to say:
+Furnace gives a supported research model local serving, isolation, evaluations,
+logs and crash recovery. The free kit and Studio work locally. The proposed
+$20/month operated service is coming later. Documents is an example application.
+
+Show real waiting/loading. Preparation uses cached pinned weights/images here.
+Do not describe this as a clean-machine install or claim every architecture works.
+Keep session URLs, keys, Docker environment output and private data off screen.
+If the batch finished before the kill, say so; that is not an interrupted batch.
+The crash helper asks for confirmation and refuses ambiguous/incorrect ownership.
+A helper failure never authorizes a broad Docker stop/kill command.
+
+The app is the accepted unsigned d3d6836 build. Installer SHA-256:
+cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2
+It is installed locally for your rehearsal, not published or deployed.
+The existing historical evidence and failed rehearsal attempts are retained.

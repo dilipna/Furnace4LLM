@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-03T08:48:59.284877+00:00",
+  "method": "read installed frozen ensurepip wheels as ZIP archives; no extraction or package/model execution",
+  "installed_source": "d3d683684e6c48be435c507be70efface5274523",
+  "archives": [
+    {
+      "file": "runtime/Lib/ensurepip/_bundled/pip-25.0.1-py3-none-any.whl",
+      "bytes": 1841526,
+      "sha256": "c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f",
+      "notices": [
+        {
+          "path": "pip/_vendor/vendor.txt",
+          "bytes": 333,
+          "sha256": "116f84ddc1395c402d545cc62278a402b38c0f118fd032d45b35e96384597c56",
+          "kind": "vendor_metadata"
+        },
+        {
+          "path": "pip-25.0.1.dist-info/LICENSE.txt",
+          "bytes": 1093,
+          "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+          "kind": "notice"
+        }
+      ],
+      "entries": 438
+    }
+  ],
+  "legal_approval": false,
+  "selected_file_count": 2,
+  "notice_file_count": 1,
+  "vendor_metadata_file_count": 1
+}

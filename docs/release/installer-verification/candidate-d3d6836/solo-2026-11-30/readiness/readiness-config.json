@@ -1,0 +1,8 @@
+{
+  "app": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-demo-app-d3d6836",
+  "installer": "C:\\Users\\Dilip\\Documents\\Codex\\2026-11-11\\audit-furnace-s-current-implementation-identify\\work\\Furnace-dec4-candidate\\dist\\ci-frozen-d3d6836\\dist\\windows\\Furnace-0.1.0-d3d683684e6c-windows-x64.exe",
+  "configuration_sha256": "e8990aad834bc4e69c240f206deafa33e3866ff3551f1e6ca9688c456bb4bfd5",
+  "model": "qwen2.5-0.5b-instruct-q8_0",
+  "artifacts": "C:\\Users\\Dilip\\.furnace\\artifacts",
+  "case_count": 12
+}

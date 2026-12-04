@@ -1,7 +1,9 @@
 # Windows installer and download-site preview
 
-Status: **draft, unpublished**. Main and the existing recorded-only website are not
-changed by this branch. PRs #15/#16 and the November 24 walkthrough sheet are untouched.
+Status: **published unsigned Windows developer prerelease**.
+[Download and exact release identity](../release/current-preview.md). The website is
+https://furnace-studio.pages.dev; model execution remains local. The installer is frozen
+at d3d6836. Historical build/acceptance records and the November 24 sheet stay unchanged.
 
 ## End-user journey
 
@@ -133,8 +135,9 @@ uv run python scripts/record_installed_demo.py --app PATH_TO_INSTALLED_APP --out
 
 This is automated real-model interaction, not an independent-user pilot. Installer and
 launcher footage are separate real still captures. Failed takes remain separate; they
-must not be labelled successful or overwritten to conceal failures. Publication still
-needs approval. Tomorrow's owner walkthrough and its separate script are unchanged.
+must not be labelled successful or overwritten to conceal failures. Recording alone
+does not authorize publication: follow the owner-approved release/deployment scope.
+The historical November 24 owner walkthrough sheet stays unchanged.
 
 ## Uninstall and retention
 
@@ -154,13 +157,17 @@ Do not disable protection. Check the complete SHA-256 with
 SHA256SUMS from the same build. A hash detects corruption, not publisher identity.
 Organization policies may block unsigned software even when its checksum matches.
 
-Before public release: owner reviews the actual preview, all exact-head checks pass,
-the selected installed candidate passes Qwen CPU acceptance, software distribution
-licensing and draft legal pages are reviewed, and manual clean-account installation/
-SmartScreen/interactive data-retention behavior is checked. macOS/Linux installers,
+The original broad-distribution checklist called for preview review, exact-head checks,
+installed model acceptance, distribution/legal review and independent clean-account /
+SmartScreen / interactive retention checks. The owner approved the current exact-hash
+developer prerelease with the latter human/legal checks still unverified. That approval
+does not establish legal approval or general consumer readiness. Keep these limitations
+visible and require new approval/acceptance for replacement bytes. macOS/Linux installers,
 automatic updates and publisher signing remain outside the verified Windows preview.
 
-Only **after explicit approval**, these are the separate outward-facing commands:
+The owner approved the current exact-hash prerelease on December 2. Replacement
+artifacts require their own approval and installed acceptance. These outward-facing
+commands are operational reference, not authorization to publish another build:
 
 ```powershell
 # PUBLIC GITHUB RELEASE — do not run during draft review:
@@ -174,7 +181,7 @@ pnpm --dir apps/web build:static
 uv run python scripts/check_pages_bundle.py
 # WEBSITE DEPLOY — separate approval, existing free Cloudflare Pages project:
 Push-Location apps/web/cloudflare
-wrangler pages deploy ../out --project-name furnace --branch main
+wrangler pages deploy ../out --project-name furnace-studio --branch main
 Pop-Location
 ```
 
@@ -187,9 +194,9 @@ The Windows installer exceeds it. Local previews serve the actual executable; pu
 builds link to an already approved GitHub Release asset, verifying its SHA-256 digest,
 size and owned repository URL against the reviewed candidate. The staging command
 never creates a release. The size gate rejects a local preview or oversized files
-before deployment. No paid storage or new account is required. Public-link staging
-has unit coverage with authored release metadata; it has not been exercised against
-a newly published Furnace installer because publication is not authorized.
+before deployment. No paid storage or new account is required. Public-link staging has unit coverage and was exercised against the approved published
+v0.1.0-preview.d3d6836 installer. An actual public browser download matched the frozen
+SHA-256. This verifies bytes/download routing, not a fresh installation on another account.
 
 To stage the executed local recording before building the preview:
 `uv run python scripts/stage_recording.py dist/installed-demo-reviewed`.

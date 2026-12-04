@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-11-30T20:13:49.862035+00:00",
+  "docker_server": "29.6.1",
+  "docker_os": "linux",
+  "docker_memory_bytes": 8150224896,
+  "docker_cpus": 20,
+  "inspection_results": [
+    {
+      "command": [
+        "docker",
+        "ps",
+        "--all",
+        "--filter",
+        "label=furnace.managed.workspace",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "network",
+        "ls",
+        "--filter",
+        "label=furnace.managed.workspace",
+        "--format",
+        "{{.Name}}"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "source_commit": "d3d683684e6c48be435c507be70efface5274523",
+  "source_clean": true,
+  "installer_sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+  "app_retained_for_owner": true,
+  "model_left_running": false,
+  "docker_settings_changed": false
+}
