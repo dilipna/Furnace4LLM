@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import math
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from furnace_bench.workload_spec import SLO
 
@@ -48,22 +49,34 @@ class PromptMode(str, Enum):
 
 class BenchPlan(BaseModel):
     # Closed loop: number of concurrent workers. Open loop: offered rate in requests/s.
-    concurrency_levels: list[float] = Field(default_factory=lambda: [1, 2, 4, 8, 16])
-    requests_per_level: int = 200
-    warmup_requests: int = 8
-    cooldown_s: float = 2.0  # idle time between levels so queues drain
+    concurrency_levels: list[float] = Field(default_factory=lambda: [1, 2, 4, 8, 16], min_length=1)
+    requests_per_level: int = Field(default=200, ge=1)
+    warmup_requests: int = Field(default=8, ge=0)
+    cooldown_s: float = Field(default=2.0, ge=0, allow_inf_nan=False)  # idle time so queues drain
     arrival: ArrivalMode = ArrivalMode.closed_loop
-    gamma_shape: float | None = None  # open-loop gamma only; <1 is burstier than Poisson
+    gamma_shape: float | None = Field(
+        default=None, gt=0, allow_inf_nan=False
+    )  # open-loop gamma only
     length_mode: LengthMode = LengthMode.fixed
     prompt_mode: PromptMode = PromptMode.synthetic
     replay_path: str | None = None
     stream: bool = True
     seed: int = 1234
-    ttft_timeout_s: float = 60.0
-    total_timeout_s: float = 300.0
-    repeats: int = 1
+    ttft_timeout_s: float = Field(default=60.0, gt=0, allow_inf_nan=False)
+    total_timeout_s: float = Field(default=300.0, gt=0, allow_inf_nan=False)
+    repeats: int = Field(default=1, ge=1)
     slo: SLO = Field(default_factory=SLO)
-    telemetry_interval_s: float = 0.25
+    telemetry_interval_s: float = Field(default=0.25, gt=0, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def validate_levels(self) -> BenchPlan:
+        if any(not math.isfinite(level) or level <= 0 for level in self.concurrency_levels):
+            raise ValueError("levels must be positive finite concurrency counts or arrival rates")
+        if self.arrival == ArrivalMode.closed_loop and any(
+            not float(level).is_integer() for level in self.concurrency_levels
+        ):
+            raise ValueError("closed-loop concurrency must use whole numbers of workers")
+        return self
 
 
 ErrorClass = Literal[

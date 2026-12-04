@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from pydantic import ValidationError
 
 from furnace_bench.schema import AdapterName, BenchPlan, BenchTarget, LengthMode
 from furnace_bench.workload_spec import (
@@ -224,7 +225,11 @@ def main(argv: list[str] | None = None) -> int:
         reconfigure = getattr(stream, "reconfigure", None)
         if reconfigure is not None:
             reconfigure(encoding="utf-8", errors="replace")
-    return int(args.fn(args))
+    try:
+        return int(args.fn(args))
+    except ValidationError as exc:
+        print(f"Invalid benchmark configuration: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
