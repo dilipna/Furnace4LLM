@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import contextlib
+import hashlib
 import sys
 from pathlib import Path
 from typing import Any
@@ -125,6 +126,26 @@ def cmd_mock(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(a: argparse.Namespace) -> int:
+    from furnace_bench.report.writer import write_report
+    from furnace_bench.schema import BenchReport
+
+    out = Path(a.out)
+    source = Path(a.report).read_bytes()
+    report = BenchReport.model_validate_json(source)
+    report.notes.append(
+        f"Derived views of saved report SHA-256 {hashlib.sha256(source).hexdigest()}; no inference was run while rendering. The measurement identity and timestamps above belong to the original run."
+    )
+    try:
+        out.mkdir(parents=True, exist_ok=False)
+    except FileExistsError:
+        print("choose a new output directory; existing reports are preserved", file=sys.stderr)
+        return 2
+    write_report(report, out)
+    print(f"wrote derived views to {out}; no inference was run")
+    return 0
+
+
 def cmd_fingerprint(a: argparse.Namespace) -> int:
     from furnace_bench.fingerprint import fingerprint, load_traces
 
@@ -183,6 +204,11 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--slo-e2e-ms", type=float)
     r.add_argument("--no-gpu", action="store_true", help="do not sample local GPU via NVML")
     r.set_defaults(fn=cmd_run)
+
+    view = sub.add_parser("report", help="derive charts from an existing report; no inference")
+    view.add_argument("report", help="saved report.json")
+    view.add_argument("--out", required=True, help="new directory for derived views")
+    view.set_defaults(fn=cmd_report)
 
     m = sub.add_parser("mock", help="run the deterministic mock SSE server")
     m.add_argument("--host", default="127.0.0.1")
