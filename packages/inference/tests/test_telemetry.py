@@ -26,7 +26,7 @@ def test_parse_prometheus_sums_labels_and_skips_buckets():
 
 
 def test_aggregate_counter_deltas_and_gauges():
-    c = TelemetryCollector(t0=0.0, scrape=None, nvml=None)
+    c = TelemetryCollector(t0=0.0, scrape=None, nvml=None, interval_s=1)
     c.samples = [
         Sample(0.0, {"prefix_cache_queries": 100, "prefix_cache_hits": 0, "waiting": 0}),
         Sample(1.0, {"prefix_cache_queries": 300, "prefix_cache_hits": 150, "waiting": 4}),

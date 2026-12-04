@@ -86,6 +86,8 @@ def summarize_level(
         window = 0.0
 
     def tok_rate(attr: str) -> float | None:
+        if attr == "output_tokens" and any(r.token_count_source == "chunk_count" for r in ok):  # noqa: S105 -- provenance label, not a credential
+            return None  # A stream chunk can carry several tokens; it is not a token count.
         vals = [getattr(r, attr) for r in ok]
         if not vals or any(v is None for v in vals) or window <= 0:
             return None
