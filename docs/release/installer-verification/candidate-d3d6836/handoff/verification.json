@@ -1,0 +1,24 @@
+{
+  "schema": "furnace-private-handoff-verification-v1",
+  "source_commit": "d3d683684e6c48be435c507be70efface5274523",
+  "file": "Furnace-private-handoff-d3d6836.zip",
+  "bytes": 33195576,
+  "sha256": "44105db00984428130fdb83e152d2a94b4858c7bd396a0dfacba4e8b91d135dc",
+  "installer_sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+  "all_members_read_back_and_compared": true,
+  "published": false,
+  "sent": false,
+  "human_feedback": false,
+  "files": [
+    "Furnace-0.1.0-d3d683684e6c-windows-x64.exe",
+    "LICENSE.txt",
+    "SHA256SUMS",
+    "START-HERE.txt",
+    "installed-notice-inventory.json",
+    "installed-notice-texts.zip",
+    "installer.json",
+    "machine-results.json",
+    "optional-feedback.txt",
+    "sample-document.txt"
+  ]
+}

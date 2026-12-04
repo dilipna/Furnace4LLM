@@ -1,0 +1,65 @@
+{
+  "schema": "furnace-solo-readiness-artifacts-v1",
+  "files": [
+    {
+      "file": "Check-Demo-Ready.cmd.txt",
+      "bytes": 274,
+      "sha256": "4305b7d2ccb280185c390bc398629589fd63876c04da8fc0a5602e874288ebd7"
+    },
+    {
+      "file": "check_ready.py.txt",
+      "bytes": 9237,
+      "sha256": "ebc7b8c6cb6c04c352a03ca7c4d6bcd82946e6e818e1c35b0f435eb7f3d34a5a"
+    },
+    {
+      "file": "native-gui-evidence-review.json",
+      "bytes": 644,
+      "sha256": "75e2eb41034185a4fe6d0492a3130eccc7749d8a235ebb3bf96b2e749e627575"
+    },
+    {
+      "file": "presentation-readiness-busy.json",
+      "bytes": 423,
+      "sha256": "3fcccd9fbc10c20145d63eae6bfa74d0eeab38de5b3ad26d09168dced2e72a16"
+    },
+    {
+      "file": "presentation-readiness-current.json",
+      "bytes": 731,
+      "sha256": "5591cc6b2508cfe81c91d46bd26e48dbe110d944d712a967b14198900f4423bd"
+    },
+    {
+      "file": "presentation-readiness-final.json",
+      "bytes": 731,
+      "sha256": "4b044a2a492c2d68e78dc6e6690f06b3b30ec1cde1d16570454a049a0faa9c56"
+    },
+    {
+      "file": "presentation-readiness-reviewed.json",
+      "bytes": 731,
+      "sha256": "97a67afa95e878fd1fa72e3c7fb83295dcfdfe25f7d538ec66c37727e1e7085e"
+    },
+    {
+      "file": "presentation-readiness.json",
+      "bytes": 677,
+      "sha256": "2f6c39832148325e4e4fb133a9579933c79aabb3623620100079c15026147240"
+    },
+    {
+      "file": "readiness-config.json",
+      "bytes": 590,
+      "sha256": "9998978f0c4a77dc1ae9202e169aa40ebc91daaf279d5a414cfe11b7fd2b43b5"
+    },
+    {
+      "file": "readiness-launcher.json",
+      "bytes": 661,
+      "sha256": "dcf6940682158f3f73b3dd99cf947260f9c39f21cef88aa4eb0c147470de0e97"
+    },
+    {
+      "file": "START-HERE.txt",
+      "bytes": 2752,
+      "sha256": "da606132ca4bed23f2e6b2ced01717b374ecf6c20cb56a805e7ed8f020ce299e"
+    },
+    {
+      "file": "test_check_ready.py.txt",
+      "bytes": 2642,
+      "sha256": "e335b63184db46c60d0d49f4542bd6c8c980a226fe4008e17124cf34c8e8c032"
+    }
+  ]
+}

@@ -1,0 +1,1685 @@
+{
+  "schema": "furnace-installed-recording-v1",
+  "build": {
+    "schema": "furnace-windows-installer-v1",
+    "version": "0.1.0",
+    "commit": "d3d683684e6c48be435c507be70efface5274523",
+    "built_at": "2026-11-29T21:07:36.306223+00:00",
+    "published": false,
+    "source_dirty": false,
+    "platform": "windows-x64",
+    "experience": "researcher-infrastructure-preview",
+    "python": "3.12.13",
+    "compiler": "Inno Setup 6.4.3",
+    "signed": false,
+    "wheel_sha256": {
+      "furnace_bench-0.1.0-py3-none-any.whl": "525ffc8f98db594f9b2309e73bbb7c8ebbfc9e0394216ef442d2907f8a7a7bef",
+      "furnace-0.1.0-py3-none-any.whl": "a5c73f90a2e18846ceb68e02101f6044ef93cdc893303d4329fe842d93578c83",
+      "furnace_api-0.1.0-py3-none-any.whl": "b2388654b89abe97030d7ae1a807b24fd5f8045e8c797ae58a376fbeb539aeec"
+    },
+    "reproducibility": "Repeatable pinned-input recipe; binary identity is not established (PE timestamps/signing)."
+  },
+  "cache": "Shared verified-weights store; preparation still explicitly invoked",
+  "editing": "Uncut browser recording; installer and app-window are separate still captures",
+  "events": [
+    {
+      "stage": "open",
+      "seconds": 0.78,
+      "caption": "Actual installed Studio inspected synthetic project metadata; no model code or weights were loaded."
+    },
+    {
+      "stage": "kit",
+      "seconds": 3.5,
+      "caption": "The free starter kit was actually downloaded. Inspection is not model inference or compatibility verification."
+    },
+    {
+      "stage": "selection",
+      "seconds": 9.27,
+      "caption": "Pinned Qwen CPU recipe selected. Downloads and execution require explicit consent."
+    },
+    {
+      "stage": "prepared",
+      "seconds": 13.16,
+      "caption": "Preparation completed against cached assets; weights were verified. This is not model inference."
+    },
+    {
+      "stage": "ready",
+      "seconds": 25.12,
+      "caption": "The model server is ready. The suite was loaded before Start because cases are configuration-bound."
+    },
+    {
+      "stage": "ask",
+      "seconds": 27.61,
+      "caption": "This is an actual Qwen response from the installed application, not the fixture."
+    },
+    {
+      "stage": "evaluated",
+      "seconds": 32.02,
+      "caption": "The displayed rule results are actual. Failed answers are retained; rule agreement is not semantic quality."
+    },
+    {
+      "stage": "observe",
+      "seconds": 36.03,
+      "caption": "Health, metrics and logs are actual observations of this running local server."
+    },
+    {
+      "stage": "crashed",
+      "seconds": 38.83,
+      "caption": "Deliberately killed only this model container during evaluation. The interrupted attempt stays in history."
+    },
+    {
+      "stage": "reproducibility",
+      "seconds": 54.44,
+      "caption": "Explicit restart and a new completed batch. Actual comparison: 12 of 12 outputs identical. Identity is not correctness."
+    },
+    {
+      "stage": "export",
+      "seconds": 56.95,
+      "caption": "Exported the kit with actual completed and interrupted evaluation evidence."
+    },
+    {
+      "stage": "stop",
+      "seconds": 60.78,
+      "caption": "The managed model was explicitly stopped. Closing the browser alone is not shutdown."
+    }
+  ],
+  "result": "failed",
+  "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\furnace-recording-ky7dd42x",
+  "starter_kit": {
+    "file": "starter-kit.zip",
+    "sha256": "2c29765ba0bd27b008ee4601b68fd571026eba6b00e2a2e6d7c62cd2d4b7e85a",
+    "entries": [
+      "assessment.json",
+      "evaluation-cases.example.jsonl",
+      "evidence-summary.md",
+      "model-contract.json",
+      "operations.md",
+      "README.md",
+      "workspace-plan.json"
+    ],
+    "execution_performed": false
+  },
+  "prepare": {
+    "status": "prepared",
+    "reason": "Images pulled by digest; weights SHA-256 verified"
+  },
+  "ask": {
+    "output": "4",
+    "finish_reason": "stop",
+    "model_id": "qwen2.5-0.5b-instruct-q8_0",
+    "request_id": "eda0aeac7fc54754886c17a82a54e56d",
+    "duration_ms": 203,
+    "usage": {
+      "prompt_tokens": 43.0,
+      "completion_tokens": 2.0
+    },
+    "server_timings": {
+      "prompt_ms": 156.535,
+      "predicted_ms": 15.589,
+      "predicted_per_second": 64.148
+    },
+    "execution_kind": "local_endpoint_response",
+    "model_identity_independently_verified": false,
+    "project_id": "db2108c345de4a6e886e1284aef231c6",
+    "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+    "project_revision": 11
+  },
+  "baseline": {
+    "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+    "at": "2026-12-03T08:47:23.183863+00:00",
+    "project_id": "db2108c345de4a6e886e1284aef231c6",
+    "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+    "protocol": "local-chat-v1",
+    "status": "completed",
+    "execution_kind": "local_endpoint_response",
+    "model_identity_independently_verified": false,
+    "results": [
+      {
+        "case_index": 0,
+        "status": "check_pass",
+        "scoring_method": "numeric",
+        "reason": "number_within_tolerance",
+        "request_id": "fcc076814deb423fb5918cfcc43e3a8d",
+        "duration_ms": 125,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 45.0,
+          "completion_tokens": 3.0
+        },
+        "server_timings": {
+          "prompt_ms": 73.926,
+          "predicted_ms": 42.234,
+          "predicted_per_second": 47.355
+        },
+        "output_sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+      },
+      {
+        "case_index": 1,
+        "status": "check_pass",
+        "scoring_method": "numeric",
+        "reason": "number_within_tolerance",
+        "request_id": "6663016c9bf346978507215fe3edd09e",
+        "duration_ms": 110,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 43.0,
+          "completion_tokens": 3.0
+        },
+        "server_timings": {
+          "prompt_ms": 60.993,
+          "predicted_ms": 34.444,
+          "predicted_per_second": 58.065
+        },
+        "output_sha256": "da4ea2a5506f2693eae190d9360a1f31793c98a1adade51d93533a6f520ace1c"
+      },
+      {
+        "case_index": 2,
+        "status": "check_pass",
+        "scoring_method": "numeric",
+        "reason": "number_within_tolerance",
+        "request_id": "1be503eb56f74684be2d0420621eb3f3",
+        "duration_ms": 125,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 44.0,
+          "completion_tokens": 4.0
+        },
+        "server_timings": {
+          "prompt_ms": 66.768,
+          "predicted_ms": 50.672,
+          "predicted_per_second": 59.204
+        },
+        "output_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+      },
+      {
+        "case_index": 3,
+        "status": "check_pass",
+        "scoring_method": "contains",
+        "reason": "contains_all",
+        "request_id": "bd3df87e66b04262945313e9a58c6e22",
+        "duration_ms": 78,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 41.0,
+          "completion_tokens": 2.0
+        },
+        "server_timings": {
+          "prompt_ms": 60.502,
+          "predicted_ms": 16.83,
+          "predicted_per_second": 59.418
+        },
+        "output_sha256": "5dd272b4f316b776a7b8e3d0894b37e1e42be3d5d3b204b8a5836cc50597a6b1"
+      },
+      {
+        "case_index": 4,
+        "status": "check_pass",
+        "scoring_method": "contains",
+        "reason": "contains_all",
+        "request_id": "de3bfa03ba054f6cb9b538bb2d8df634",
+        "duration_ms": 94,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 41.0,
+          "completion_tokens": 3.0
+        },
+        "server_timings": {
+          "prompt_ms": 40.665,
+          "predicted_ms": 31.809,
+          "predicted_per_second": 62.875
+        },
+        "output_sha256": "ec2d191680171ca9603105aa2be38a46228a8e1c75e3ef0383c7ebbd1287110a"
+      },
+      {
+        "case_index": 5,
+        "status": "check_pass",
+        "scoring_method": "choice",
+        "reason": "choice_match",
+        "request_id": "90510ecbc17f40eba62df9fe30349b77",
+        "duration_ms": 140,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 57.0,
+          "completion_tokens": 2.0
+        },
+        "server_timings": {
+          "prompt_ms": 100.769,
+          "predicted_ms": 16.847,
+          "predicted_per_second": 59.358
+        },
+        "output_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+      },
+      {
+        "case_index": 6,
+        "status": "check_pass",
+        "scoring_method": "choice",
+        "reason": "choice_match",
+        "request_id": "701bcc48039b4b3c948ece49fbf42261",
+        "duration_ms": 140,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 58.0,
+          "completion_tokens": 2.0
+        },
+        "server_timings": {
+          "prompt_ms": 90.359,
+          "predicted_ms": 15.315,
+          "predicted_per_second": 65.295
+        },
+        "output_sha256": "9f7bdabb344db3f84c06366f045184d9a2ae82b8bf97c4b2ee6e413fe4ee5e68"
+      },
+      {
+        "case_index": 7,
+        "status": "check_pass",
+        "scoring_method": "choice",
+        "reason": "choice_match",
+        "request_id": "47ca733b4ab54061b4f9568444fa5fb4",
+        "duration_ms": 94,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 42.0,
+          "completion_tokens": 3.0
+        },
+        "server_timings": {
+          "prompt_ms": 53.615,
+          "predicted_ms": 31.84,
+          "predicted_per_second": 62.814
+        },
+        "output_sha256": "5f9a2b795615ba6a3d5455fd5624d773fbca5bcd16249c421fd37411dc9837da"
+      },
+      {
+        "case_index": 8,
+        "status": "check_pass",
+        "scoring_method": "normalized",
+        "reason": "normalized_match",
+        "request_id": "1cc496a3368b49f8a250344107ac406c",
+        "duration_ms": 94,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 36.0,
+          "completion_tokens": 4.0
+        },
+        "server_timings": {
+          "prompt_ms": 39.014,
+          "predicted_ms": 44.719,
+          "predicted_per_second": 67.086
+        },
+        "output_sha256": "3ef25c849197ef76226ed8bb9b8aa4dc0212702980f2eb38b1ab98ee0c9a9647"
+      },
+      {
+        "case_index": 9,
+        "status": "check_pass",
+        "scoring_method": "json_fields",
+        "reason": "json_fields_match",
+        "request_id": "8e85887874914732aeddb83cebbbe708",
+        "duration_ms": 438,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 60.0,
+          "completion_tokens": 22.0
+        },
+        "server_timings": {
+          "prompt_ms": 93.03,
+          "predicted_ms": 337.096,
+          "predicted_per_second": 62.297
+        },
+        "output_sha256": "3939b9a338d27e810c84e973267a55d0cda97050d38bc796b325d157b52ec194"
+      },
+      {
+        "case_index": 10,
+        "status": "check_pass",
+        "scoring_method": "regex",
+        "reason": "regex_match",
+        "request_id": "9b67f72882db476f8374dc238536be65",
+        "duration_ms": 188,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 53.0,
+          "completion_tokens": 7.0
+        },
+        "server_timings": {
+          "prompt_ms": 84.522,
+          "predicted_ms": 90.804,
+          "predicted_per_second": 66.076
+        },
+        "output_sha256": "2df352df6b2f8772d8fcaf02a67f1dd85be066cc4fa62c4c9cf977a1483cdf8e"
+      },
+      {
+        "case_index": 11,
+        "status": "check_fail",
+        "scoring_method": "normalized",
+        "reason": "normalized_mismatch",
+        "request_id": "8e39a5ec2c60497d8dffc47d3fef87b2",
+        "duration_ms": 140,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 44.0,
+          "completion_tokens": 5.0
+        },
+        "server_timings": {
+          "prompt_ms": 63.89,
+          "predicted_ms": 62.818,
+          "predicted_per_second": 63.676
+        },
+        "output_sha256": "65189a5181d2ce92e03e88dafc0bbc19043d9c59e3e43f5cf4951d3e2961fe8d"
+      }
+    ],
+    "declared_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a2 weights sha256:ca59ca7f13d0e15a",
+    "model_id": "qwen2.5-0.5b-instruct-q8_0",
+    "case_count": 12,
+    "suite_sha256": "00e3ba9f9fd6d1fb8278d9dfbb00cfbc48cccee9a243166e16b50ea064c53583",
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 256
+    },
+    "scorer": "furnace-rules-v3",
+    "budget_seconds": 600,
+    "server": {
+      "model": "qwen2.5-0.5b-instruct-q8_0",
+      "engine": "llama.cpp-b12004",
+      "weights_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+      "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+      "accelerator": "cpu",
+      "image": "ghcr.io/ggml-org/llama.cpp@sha256:b32890309c1a33a534a01b0b461e953dc2c5a6bac20213abcf48e22847a19c85",
+      "weights_verified": true
+    },
+    "launch_id": "c01f0c9f88954a57aaf4b9cea55cf10d",
+    "weights_verified_before_launch": true,
+    "elapsed_seconds": 1.89
+  },
+  "observe": {
+    "managed_server": {
+      "selection": {
+        "model": "qwen2.5-0.5b-instruct-q8_0",
+        "accelerator": "cpu",
+        "context_tokens": 4096,
+        "threads": 4,
+        "memory_mb": 2048,
+        "cpus": 4,
+        "max_output_tokens": 512,
+        "request_timeout_seconds": 60,
+        "max_tokens": 256,
+        "evaluation_budget_seconds": 600,
+        "python": null
+      },
+      "status": "ready",
+      "reason": "Server reports healthy; connected for evaluation",
+      "manifest": {
+        "schema": "furnace-serving-manifest-v1",
+        "model": {
+          "id": "qwen2.5-0.5b-instruct-q8_0",
+          "repository": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+          "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+          "weights_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+          "weights_size": 675710816,
+          "alias": "qwen2.5-0.5b-instruct-q8_0",
+          "architecture": "qwen2 (decoder-only transformer)",
+          "license": "apache-2.0"
+        },
+        "engine": {
+          "id": "llama.cpp-b12004",
+          "version": "b12004",
+          "source_commit": "3c809f44383bcebc318b8cddd8c6d11aaa861e9b",
+          "image": "ghcr.io/ggml-org/llama.cpp@sha256:b32890309c1a33a534a01b0b461e953dc2c5a6bac20213abcf48e22847a19c85",
+          "accelerator": "cpu"
+        },
+        "relay_image": "alpine/socat@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0",
+        "settings": {
+          "accelerator": "cpu",
+          "context_tokens": 4096,
+          "cpus": 4.0,
+          "max_output_tokens": 512,
+          "memory_mb": 2048,
+          "threads": 4
+        },
+        "suite": {
+          "id": "general-tasks-v1",
+          "sha256": "0a7c418b5b8a954c398b8880db8fb4714139f5635d49a9b254f36a6adfdddf25"
+        }
+      },
+      "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+      "updated_at": "2026-12-03T08:47:18.092611+00:00",
+      "prepared_at": "2026-12-03T08:47:06.400369+00:00",
+      "launch": {
+        "launch_id": "c01f0c9f88954a57aaf4b9cea55cf10d",
+        "port": 55403,
+        "base_url": "http://127.0.0.1:55403/v1",
+        "started_at": "2026-12-03T08:47:12.210680+00:00"
+      },
+      "ready_at": "2026-12-03T08:47:18.089151+00:00",
+      "start_seconds": 9.0,
+      "load_seconds": 5.88,
+      "preparation": null,
+      "weights": {
+        "state": "present",
+        "bytes": 675710816,
+        "size": 675710816
+      },
+      "api_key_persisted": false
+    },
+    "gpu": {},
+    "container": {
+      "running": true,
+      "present": true,
+      "failure": null,
+      "exit_code": 0,
+      "oom_killed": false,
+      "started_at": "2026-12-03T08:47:11.075598169Z",
+      "launch_id": "c01f0c9f88954a57aaf4b9cea55cf10d",
+      "container_id": "71f40d3f1242",
+      "networks": [
+        "furnace-net-87c4ee7e9be29670-db2108c345de4a6e886e1284aef231c6"
+      ]
+    },
+    "resources": {
+      "cpu_percent": "0.00%",
+      "memory": "123.7MiB / 2GiB",
+      "memory_percent": "6.04%",
+      "pids": "27"
+    },
+    "metrics": {
+      "llamacpp:prompt_tokens_total": 308.0,
+      "llamacpp:prompt_tokens_cached_total": 299.0,
+      "llamacpp:prompt_seconds_total": 0.978517,
+      "llamacpp:tokens_predicted_total": 62.0,
+      "llamacpp:tokens_predicted_seconds_total": 0.791017,
+      "llamacpp:n_decode_total": 62.0,
+      "llamacpp:n_tokens_max": 81.0,
+      "llamacpp:spec_decode_num_draft_tokens_total": 0.0,
+      "llamacpp:spec_decode_num_accepted_tokens_total": 0.0,
+      "llamacpp:spec_decode_num_drafts_total": 0.0,
+      "llamacpp:prompt_tokens_seconds": 314.762,
+      "llamacpp:predicted_tokens_seconds": 61.9456,
+      "llamacpp:requests_processing": 0.0,
+      "llamacpp:requests_deferred": 0.0,
+      "llamacpp:n_busy_slots_per_decode": 1.0
+    },
+    "logs": "warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host\nwarn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port\nwarning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.110.733 I srv  llama_server: initializing ...\n0.00.110.766 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.110.879 I srv  init_listene: The UI is disabled\n0.00.110.892 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.114.453 I srv    load_model: loading model '/models/model.gguf'\n0.01.217.744 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.06.055.315 I cmn          init: llama threadpool init, n_threads = 4\n0.06.105.229 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.06.117.159 I srv  server_run_i: model loaded\n0.06.117.187 I srv  server_on_li: listening on http://0.0.0.0:8080\n0.09.293.091 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.09.293.184 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.09.465.370 I slot print_timing: id  0 | task 0 | prompt eval time =     156.53 ms /    43 tokens (    3.64 ms per token,   274.70 tokens per second)\n0.09.465.395 I slot print_timing: id  0 | task 0 |        eval time =      15.59 ms /     2 tokens (   15.59 ms per token,    64.15 tokens per second)\n0.09.465.395 I slot print_timing: id  0 | task 0 |       total time =     172.12 ms /    45 tokens\n0.09.465.401 I slot print_timing: id  0 | task 0 |    graphs reused =          1\n0.09.465.402 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.09.465.484 I slot      release: id  0 | task 0 | stop processing: n_tokens = 44, truncated = 0\n0.11.771.600 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.600 (> 0.100 thold), f_keep = 0.614\n0.11.771.691 I slot launch_slot_: id  0 | task 3 | processing task, is_child = 0\n0.11.887.892 I slot print_timing: id  0 | task 3 | prompt eval time =      73.93 ms /    18 tokens (    4.11 ms per token,   243.49 tokens per second)\n0.11.887.920 I slot print_timing: id  0 | task 3 |        eval time =      42.23 ms /     3 tokens (   21.12 ms per token,    47.36 tokens per second)\n0.11.887.921 I slot print_timing: id  0 | task 3 |       total time =     116.16 ms /    21 tokens\n0.11.887.922 I slot print_timing: id  0 | task 3 |    graphs reused =          2\n0.11.887.922 I slot print_timing: id  0 | task 3 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.11.887.952 I slot      release: id  0 | task 3 | stop processing: n_tokens = 47, truncated = 0\n0.11.921.923 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.628 (> 0.100 thold), f_keep = 0.574\n0.11.921.985 I slot launch_slot_: id  0 | task 7 | processing task, is_child = 0\n0.12.017.463 I slot print_timing: id  0 | task 7 | prompt eval time =      60.99 ms /    16 tokens (    3.81 ms per token,   262.33 tokens per second)\n0.12.017.496 I slot print_timing: id  0 | task 7 |        eval time =      34.44 ms /     3 tokens (   17.22 ms per token,    58.07 tokens per second)\n0.12.017.497 I slot print_timing: id  0 | task 7 |       total time =      95.44 ms /    19 tokens\n0.12.017.498 I slot print_timing: id  0 | task 7 |    graphs reused =          3\n0.12.017.498 I slot print_timing: id  0 | task 7 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.12.017.529 I slot      release: id  0 | task 7 | stop processing: n_tokens = 45, truncated = 0\n0.12.034.810 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.545 (> 0.100 thold), f_keep = 0.533\n0.12.034.872 I slot launch_slot_: id  0 | task 11 | processing task, is_child = 0\n0.12.152.363 I slot print_timing: id  0 | task 11 | prompt eval time =      66.77 ms /    20 tokens (    3.34 ms per token,   299.54 tokens per second)\n0.12.152.402 I slot print_timing: id  0 | task 11 |        eval time =      50.67 ms /     4 tokens (   16.89 ms per token,    59.20 tokens per second)\n0.12.152.402 I slot print_timing: id  0 | task 11 |       total time =     117.44 ms /    24 tokens\n0.12.152.404 I slot print_timing: id  0 | task 11 |    graphs reused =          5\n0.12.152.404 I slot print_timing: id  0 | task 11 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.12.152.439 I slot      release: id  0 | task 11 | stop processing: n_tokens = 47, truncated = 0\n0.12.170.210 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.585 (> 0.100 thold), f_keep = 0.511\n0.12.170.291 I slot launch_slot_: id  0 | task 16 | processing task, is_child = 0\n0.12.247.671 I slot print_timing: id  0 | task 16 | prompt eval time =      60.50 ms /    17 tokens (    3.56 ms per token,   280.98 tokens per second)\n0.12.247.713 I slot print_timing: id  0 | task 16 |        eval time =      16.83 ms /     2 tokens (   16.83 ms per token,    59.42 tokens per second)\n0.12.247.714 I slot print_timing: id  0 | task 16 |       total time =      77.33 ms /    19 tokens\n0.12.247.720 I slot print_timing: id  0 | task 16 |    graphs reused =          5\n0.12.247.721 I slot print_timing: id  0 | task 16 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.12.247.774 I slot      release: id  0 | task 16 | stop processing: n_tokens = 42, truncated = 0\n0.12.278.040 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.707 (> 0.100 thold), f_keep = 0.690\n0.12.278.106 I slot launch_slot_: id  0 | task 19 | processing task, is_child = 0\n0.12.350.614 I slot print_timing: id  0 | task 19 | prompt eval time =      40.66 ms /    12 tokens (    3.39 ms per token,   295.09 tokens per second)\n0.12.350.640 I slot print_timing: id  0 | task 19 |        eval time =      31.81 ms /     3 tokens (   15.90 ms per token,    62.88 tokens per second)\n0.12.350.640 I slot print_timing: id  0 | task 19 |       total time =      72.47 ms /    15 tokens\n0.12.350.641 I slot print_timing: id  0 | task 19 |    graphs reused =          6\n0.12.350.641 I slot print_timing: id  0 | task 19 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.12.350.670 I slot      release: id  0 | task 19 | stop processing: n_tokens = 43, truncated = 0\n0.12.385.730 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.421 (> 0.100 thold), f_keep = 0.558\n0.12.385.792 I slot launch_slot_: id  0 | task 23 | processing task, is_child = 0\n0.12.503.433 I slot print_timing: id  0 | task 23 | prompt eval time =     100.77 ms /    33 tokens (    3.05 ms per token,   327.48 tokens per second)\n0.12.503.460 I slot print_timing: id  0 | task 23 |        eval time =      16.85 ms /     2 tokens (   16.85 ms per token,    59.36 tokens per second)\n0.12.503.460 I slot print_timing: id  0 | task 23 |       total time =     117.62 ms /    35 tokens\n0.12.503.461 I slot print_timing: id  0 | task 23 |    graphs reused =          6\n0.12.503.462 I slot print_timing: id  0 | task 23 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.12.503.497 I slot      release: id  0 | task 23 | stop processing: n_tokens = 58, truncated = 0\n0.12.543.241 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.414 (> 0.100 thold), f_keep = 0.414\n0.12.543.563 I slot launch_slot_: id  0 | task 26 | processing task, is_child = 0\n0.12.649.286 I slot print_timing: id  0 | task 26 | prompt eval time =      90.36 ms /    34 tokens (    2.66 ms per token,   376.28 tokens per second)\n0.12.649.321 I slot print_timing: id  0 | task 26 |        eval time =      15.31 ms /     2 tokens (   15.31 ms per token,    65.30 tokens per second)\n0.12.649.321 I slot print_timing: id  0 | task 26 |       total time =     105.67 ms /    36 tokens\n0.12.649.322 I slot print_timing: id  0 | task 26 |    graphs reused =          6\n0.12.649.322 I slot print_timing: id  0 | task 26 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.12.649.361 I slot      release: id  0 | task 26 | stop processing: n_tokens = 59, truncated = 0\n0.12.664.247 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.571 (> 0.100 thold), f_keep = 0.407\n0.12.664.545 I slot launch_slot_: id  0 | task 29 | processing task, is_child = 0\n0.12.750.059 I slot print_timing: id  0 | task 29 | prompt eval time =      53.62 ms /    18 tokens (    2.98 ms per token,   335.73 tokens per second)\n0.12.750.092 I slot print_timing: id  0 | task 29 |        eval time =      31.84 ms /     3 tokens (   15.92 ms per token,    62.81 tokens per second)\n0.12.750.093 I slot print_timing: id  0 | task 29 |       total time =      85.45 ms /    21 tokens\n0.12.750.093 I slot print_timing: id  0 | task 29 |    graphs reused =          7\n0.12.750.094 I slot print_timing: id  0 | task 29 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.12.750.128 I slot      release: id  0 | task 29 | stop processing: n_tokens = 44, truncated = 0\n0.12.775.592 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.667 (> 0.100 thold), f_keep = 0.545\n0.12.775.671 I slot launch_slot_: id  0 | task 33 | processing task, is_child = 0\n0.12.859.443 I slot print_timing: id  0 | task 33 | prompt eval time =      39.01 ms /    12 tokens (    3.25 ms per token,   307.58 tokens per second)\n0.12.859.472 I slot print_timing: id  0 | task 33 |        eval time =      44.72 ms /     4 tokens (   14.91 ms per token,    67.09 tokens per second)\n0.12.859.472 I slot print_timing: id  0 | task 33 |       total time =      83.73 ms /    16 tokens\n0.12.859.474 I slot print_timing: id  0 | task 33 |    graphs reused =          9\n0.12.859.474 I slot print_timing: id  0 | task 33 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.12.859.507 I slot      release: id  0 | task 33 | stop processing: n_tokens = 39, truncated = 0\n0.12.884.867 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.400 (> 0.100 thold), f_keep = 0.615\n0.12.884.941 I slot launch_slot_: id  0 | task 38 | processing task, is_child = 0\n0.13.315.106 I slot print_timing: id  0 | task 38 | prompt eval time =      93.03 ms /    36 tokens (    2.58 ms per token,   386.97 tokens per second)\n0.13.315.127 I slot print_timing: id  0 | task 38 |        eval time =     337.10 ms /    22 tokens (   16.05 ms per token,    62.30 tokens per second)\n0.13.315.128 I slot print_timing: id  0 | task 38 |       total time =     430.13 ms /    58 tokens\n0.13.315.129 I slot print_timing: id  0 | task 38 |    graphs reused =         29\n0.13.315.129 I slot print_timing: id  0 | task 38 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.13.315.187 I slot      release: id  0 | task 38 | stop processing: n_tokens = 81, truncated = 0\n0.13.329.827 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.453 (> 0.100 thold), f_keep = 0.296\n0.13.330.125 I slot launch_slot_: id  0 | task 61 | processing task, is_child = 0\n0.13.505.494 I slot print_timing: id  0 | task 61 | prompt eval time =      84.52 ms /    29 tokens (    2.91 ms per token,   343.11 tokens per second)\n0.13.505.514 I slot print_timing: id  0 | task 61 |        eval time =      90.80 ms /     7 tokens (   15.13 ms per token,    66.08 tokens per second)\n0.13.505.515 I slot print_timing: id  0 | task 61 |       total time =     175.33 ms /    36 tokens\n0.13.505.516 I slot print_timing: id  0 | task 61 |    graphs reused =         34\n0.13.505.516 I slot print_timing: id  0 | task 61 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.13.505.548 I slot      release: id  0 | task 61 | stop processing: n_tokens = 59, truncated = 0\n0.13.520.338 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.545 (> 0.100 thold), f_keep = 0.407\n0.13.520.783 I slot launch_slot_: id  0 | task 69 | processing task, is_child = 0\n0.13.647.540 I slot print_timing: id  0 | task 69 | prompt eval time =      63.89 ms /    20 tokens (    3.19 ms per token,   313.04 tokens per second)\n0.13.647.567 I slot print_timing: id  0 | task 69 |        eval time =      62.82 ms /     5 tokens (   15.70 ms per token,    63.68 tokens per second)\n0.13.647.568 I slot print_timing: id  0 | task 69 |       total time =     126.71 ms /    25 tokens\n0.13.647.569 I slot print_timing: id  0 | task 69 |    graphs reused =         37\n0.13.647.569 I slot print_timing: id  0 | task 69 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.13.647.603 I slot      release: id  0 | task 69 | stop processing: n_tokens = 48, truncated = 0\n",
+    "operations": [
+      {
+        "at": "2026-12-03T08:47:06.406208+00:00",
+        "kind": "prepared",
+        "model": "qwen2.5-0.5b-instruct-q8_0",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "seconds": 1.3
+      },
+      {
+        "accelerator": "cpu",
+        "at": "2026-12-03T08:47:18.099432+00:00",
+        "kind": "ready",
+        "launch_id": "c01f0c9f88954a57aaf4b9cea55cf10d",
+        "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "start_seconds": 9.0
+      },
+      {
+        "at": "2026-12-03T08:47:18.139270+00:00",
+        "kind": "connected",
+        "managed": true,
+        "model_id": "qwen2.5-0.5b-instruct-q8_0",
+        "project_id": "db2108c345de4a6e886e1284aef231c6"
+      },
+      {
+        "at": "2026-12-03T08:47:20.890814+00:00",
+        "duration_ms": 203,
+        "finish_reason": "stop",
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "eda0aeac7fc54754886c17a82a54e56d",
+        "source": "ad_hoc",
+        "usage": {
+          "completion_tokens": 2.0,
+          "prompt_tokens": 43.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:23.189174+00:00",
+        "cases": 12,
+        "kind": "evaluation_started",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a"
+      },
+      {
+        "at": "2026-12-03T08:47:23.313297+00:00",
+        "duration_ms": 125,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "fcc076814deb423fb5918cfcc43e3a8d",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 3.0,
+          "prompt_tokens": 45.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:23.442701+00:00",
+        "duration_ms": 110,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "6663016c9bf346978507215fe3edd09e",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 3.0,
+          "prompt_tokens": 43.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:23.577856+00:00",
+        "duration_ms": 125,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "1be503eb56f74684be2d0420621eb3f3",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 4.0,
+          "prompt_tokens": 44.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:23.674297+00:00",
+        "duration_ms": 78,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "bd3df87e66b04262945313e9a58c6e22",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 2.0,
+          "prompt_tokens": 41.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:23.776023+00:00",
+        "duration_ms": 94,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "de3bfa03ba054f6cb9b538bb2d8df634",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 3.0,
+          "prompt_tokens": 41.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:23.929143+00:00",
+        "duration_ms": 140,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "90510ecbc17f40eba62df9fe30349b77",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 2.0,
+          "prompt_tokens": 57.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:24.074635+00:00",
+        "duration_ms": 140,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "701bcc48039b4b3c948ece49fbf42261",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 2.0,
+          "prompt_tokens": 58.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:24.175298+00:00",
+        "duration_ms": 94,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "47ca733b4ab54061b4f9568444fa5fb4",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 3.0,
+          "prompt_tokens": 42.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:24.285049+00:00",
+        "duration_ms": 94,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "1cc496a3368b49f8a250344107ac406c",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 4.0,
+          "prompt_tokens": 36.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:24.741325+00:00",
+        "duration_ms": 438,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "8e85887874914732aeddb83cebbbe708",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 22.0,
+          "prompt_tokens": 60.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:24.931123+00:00",
+        "duration_ms": 188,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "9b67f72882db476f8374dc238536be65",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_pass",
+        "usage": {
+          "completion_tokens": 7.0,
+          "prompt_tokens": 53.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:25.072555+00:00",
+        "duration_ms": 140,
+        "kind": "request",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "request_id": "8e39a5ec2c60497d8dffc47d3fef87b2",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "source": "evaluation",
+        "status": "check_fail",
+        "usage": {
+          "completion_tokens": 5.0,
+          "prompt_tokens": 44.0
+        }
+      },
+      {
+        "at": "2026-12-03T08:47:25.080545+00:00",
+        "elapsed_seconds": 1.89,
+        "kind": "evaluation_ended",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "status": "completed"
+      }
+    ]
+  },
+  "interrupted": {
+    "run_id": "c4887ee894b44f379d68723826041656",
+    "at": "2026-12-03T08:47:31.569420+00:00",
+    "project_id": "db2108c345de4a6e886e1284aef231c6",
+    "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+    "protocol": "local-chat-v1",
+    "status": "interrupted",
+    "execution_kind": "local_endpoint_response",
+    "model_identity_independently_verified": false,
+    "results": [
+      {
+        "case_index": 0,
+        "status": "check_pass",
+        "scoring_method": "numeric",
+        "reason": "number_within_tolerance",
+        "request_id": "9044cefd28f54948b2fccc4afa997d36",
+        "duration_ms": 157,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 45.0,
+          "completion_tokens": 3.0
+        },
+        "server_timings": {
+          "prompt_ms": 86.085,
+          "predicted_ms": 37.802,
+          "predicted_per_second": 52.907
+        },
+        "output_sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+      },
+      {
+        "case_index": 1,
+        "status": "error",
+        "reason": "endpoint_unavailable_or_invalid"
+      }
+    ],
+    "declared_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a2 weights sha256:ca59ca7f13d0e15a",
+    "model_id": "qwen2.5-0.5b-instruct-q8_0",
+    "case_count": 12,
+    "suite_sha256": "00e3ba9f9fd6d1fb8278d9dfbb00cfbc48cccee9a243166e16b50ea064c53583",
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 256
+    },
+    "scorer": "furnace-rules-v3",
+    "budget_seconds": 600,
+    "server": {
+      "model": "qwen2.5-0.5b-instruct-q8_0",
+      "engine": "llama.cpp-b12004",
+      "weights_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+      "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+      "accelerator": "cpu",
+      "image": "ghcr.io/ggml-org/llama.cpp@sha256:b32890309c1a33a534a01b0b461e953dc2c5a6bac20213abcf48e22847a19c85",
+      "weights_verified": true
+    },
+    "launch_id": "c01f0c9f88954a57aaf4b9cea55cf10d",
+    "weights_verified_before_launch": true,
+    "elapsed_seconds": 0.31
+  },
+  "restart": {
+    "connection": {
+      "managed": true,
+      "base_url": "http://127.0.0.1:51809/v1",
+      "model_id": "qwen2.5-0.5b-instruct-q8_0",
+      "declared_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a2 weights sha256:ca59ca7f13d0e15a",
+      "timeout_seconds": 60,
+      "max_tokens": 256,
+      "evaluation_budget_seconds": 600,
+      "launch_id": "7f533919b8af46919e78df18d7a85d4f",
+      "server": {
+        "model": "qwen2.5-0.5b-instruct-q8_0",
+        "engine": "llama.cpp-b12004",
+        "weights_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+        "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+        "accelerator": "cpu",
+        "image": "ghcr.io/ggml-org/llama.cpp@sha256:b32890309c1a33a534a01b0b461e953dc2c5a6bac20213abcf48e22847a19c85",
+        "weights_verified": true
+      }
+    },
+    "state": {
+      "status": "connected",
+      "reason": "Furnace-operated server is ready; weights were SHA-256 verified before launch.",
+      "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+      "checked_at": "2026-12-03T08:47:45.318100+00:00",
+      "server_managed_by_furnace": true
+    },
+    "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+    "evaluation": {
+      "run_id": "0f37c7d54d1945b89623b0082da8fe2a",
+      "at": "2026-12-03T08:47:45.568714+00:00",
+      "project_id": "db2108c345de4a6e886e1284aef231c6",
+      "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+      "protocol": "local-chat-v1",
+      "status": "completed",
+      "execution_kind": "local_endpoint_response",
+      "model_identity_independently_verified": false,
+      "results": [
+        {
+          "case_index": 0,
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "request_id": "1ee85f0cbff1434faf44a1af26d9ecf4",
+          "duration_ms": 157,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 45.0,
+            "completion_tokens": 3.0
+          },
+          "server_timings": {
+            "prompt_ms": 125.065,
+            "predicted_ms": 32.875,
+            "predicted_per_second": 60.837
+          },
+          "output_sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+        },
+        {
+          "case_index": 1,
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "request_id": "67ad1d4eea444956bc99a79364a9168f",
+          "duration_ms": 125,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 43.0,
+            "completion_tokens": 3.0
+          },
+          "server_timings": {
+            "prompt_ms": 57.002,
+            "predicted_ms": 32.148,
+            "predicted_per_second": 62.212
+          },
+          "output_sha256": "da4ea2a5506f2693eae190d9360a1f31793c98a1adade51d93533a6f520ace1c"
+        },
+        {
+          "case_index": 2,
+          "status": "check_pass",
+          "scoring_method": "numeric",
+          "reason": "number_within_tolerance",
+          "request_id": "08ce63aadffb49dd84ad68df8a6b92f9",
+          "duration_ms": 125,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 44.0,
+            "completion_tokens": 4.0
+          },
+          "server_timings": {
+            "prompt_ms": 60.07,
+            "predicted_ms": 49.043,
+            "predicted_per_second": 61.171
+          },
+          "output_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+        },
+        {
+          "case_index": 3,
+          "status": "check_pass",
+          "scoring_method": "contains",
+          "reason": "contains_all",
+          "request_id": "6bdf1e20512a455fb438d35563bc5bf9",
+          "duration_ms": 78,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 41.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 52.852,
+            "predicted_ms": 17.553,
+            "predicted_per_second": 56.97
+          },
+          "output_sha256": "5dd272b4f316b776a7b8e3d0894b37e1e42be3d5d3b204b8a5836cc50597a6b1"
+        },
+        {
+          "case_index": 4,
+          "status": "check_pass",
+          "scoring_method": "contains",
+          "reason": "contains_all",
+          "request_id": "570385fbeb254bb1bad2b723fc0b320c",
+          "duration_ms": 78,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 41.0,
+            "completion_tokens": 3.0
+          },
+          "server_timings": {
+            "prompt_ms": 38.607,
+            "predicted_ms": 39.61,
+            "predicted_per_second": 50.492
+          },
+          "output_sha256": "ec2d191680171ca9603105aa2be38a46228a8e1c75e3ef0383c7ebbd1287110a"
+        },
+        {
+          "case_index": 5,
+          "status": "check_pass",
+          "scoring_method": "choice",
+          "reason": "choice_match",
+          "request_id": "04a36e5e7b694340b27223feb92f1316",
+          "duration_ms": 140,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 57.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 108.979,
+            "predicted_ms": 20.044,
+            "predicted_per_second": 49.89
+          },
+          "output_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        {
+          "case_index": 6,
+          "status": "check_pass",
+          "scoring_method": "choice",
+          "reason": "choice_match",
+          "request_id": "694b426eed544800905c3e10967f253e",
+          "duration_ms": 125,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 58.0,
+            "completion_tokens": 2.0
+          },
+          "server_timings": {
+            "prompt_ms": 96.367,
+            "predicted_ms": 20.298,
+            "predicted_per_second": 49.266
+          },
+          "output_sha256": "9f7bdabb344db3f84c06366f045184d9a2ae82b8bf97c4b2ee6e413fe4ee5e68"
+        },
+        {
+          "case_index": 7,
+          "status": "check_pass",
+          "scoring_method": "choice",
+          "reason": "choice_match",
+          "request_id": "742e022be4344cda930d27bbbabf6575",
+          "duration_ms": 109,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 42.0,
+            "completion_tokens": 3.0
+          },
+          "server_timings": {
+            "prompt_ms": 64.191,
+            "predicted_ms": 31.293,
+            "predicted_per_second": 63.912
+          },
+          "output_sha256": "5f9a2b795615ba6a3d5455fd5624d773fbca5bcd16249c421fd37411dc9837da"
+        },
+        {
+          "case_index": 8,
+          "status": "check_pass",
+          "scoring_method": "normalized",
+          "reason": "normalized_match",
+          "request_id": "799b972e3c9d4ec0b2dcbd226c649579",
+          "duration_ms": 110,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 36.0,
+            "completion_tokens": 4.0
+          },
+          "server_timings": {
+            "prompt_ms": 47.119,
+            "predicted_ms": 46.872,
+            "predicted_per_second": 64.004
+          },
+          "output_sha256": "3ef25c849197ef76226ed8bb9b8aa4dc0212702980f2eb38b1ab98ee0c9a9647"
+        },
+        {
+          "case_index": 9,
+          "status": "check_pass",
+          "scoring_method": "json_fields",
+          "reason": "json_fields_match",
+          "request_id": "db4d3f1765e341b187cb129e5320cf9e",
+          "duration_ms": 469,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 60.0,
+            "completion_tokens": 22.0
+          },
+          "server_timings": {
+            "prompt_ms": 100.084,
+            "predicted_ms": 347.769,
+            "predicted_per_second": 60.385
+          },
+          "output_sha256": "3939b9a338d27e810c84e973267a55d0cda97050d38bc796b325d157b52ec194"
+        },
+        {
+          "case_index": 10,
+          "status": "check_pass",
+          "scoring_method": "regex",
+          "reason": "regex_match",
+          "request_id": "16fa6247da8a4f098869768de1c20265",
+          "duration_ms": 203,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 53.0,
+            "completion_tokens": 7.0
+          },
+          "server_timings": {
+            "prompt_ms": 81.506,
+            "predicted_ms": 100.169,
+            "predicted_per_second": 59.899
+          },
+          "output_sha256": "2df352df6b2f8772d8fcaf02a67f1dd85be066cc4fa62c4c9cf977a1483cdf8e"
+        },
+        {
+          "case_index": 11,
+          "status": "check_fail",
+          "scoring_method": "normalized",
+          "reason": "normalized_mismatch",
+          "request_id": "bf50d2683a6d4c37b580121bda0f810d",
+          "duration_ms": 125,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 44.0,
+            "completion_tokens": 5.0
+          },
+          "server_timings": {
+            "prompt_ms": 57.706,
+            "predicted_ms": 69.345,
+            "predicted_per_second": 57.683
+          },
+          "output_sha256": "65189a5181d2ce92e03e88dafc0bbc19043d9c59e3e43f5cf4951d3e2961fe8d"
+        }
+      ],
+      "declared_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a2 weights sha256:ca59ca7f13d0e15a",
+      "model_id": "qwen2.5-0.5b-instruct-q8_0",
+      "case_count": 12,
+      "suite_sha256": "00e3ba9f9fd6d1fb8278d9dfbb00cfbc48cccee9a243166e16b50ea064c53583",
+      "sampling": {
+        "temperature": 0,
+        "max_tokens": 256
+      },
+      "scorer": "furnace-rules-v3",
+      "budget_seconds": 600,
+      "server": {
+        "model": "qwen2.5-0.5b-instruct-q8_0",
+        "engine": "llama.cpp-b12004",
+        "weights_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+        "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+        "accelerator": "cpu",
+        "image": "ghcr.io/ggml-org/llama.cpp@sha256:b32890309c1a33a534a01b0b461e953dc2c5a6bac20213abcf48e22847a19c85",
+        "weights_verified": true
+      },
+      "launch_id": "7f533919b8af46919e78df18d7a85d4f",
+      "weights_verified_before_launch": true,
+      "elapsed_seconds": 1.95
+    },
+    "reproducibility": {
+      "status": "identical",
+      "reference_run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+      "reference_launch_id": "c01f0c9f88954a57aaf4b9cea55cf10d",
+      "current_launch_id": "7f533919b8af46919e78df18d7a85d4f",
+      "compared": 12,
+      "identical": 12
+    },
+    "history": [
+      {
+        "run_id": "3ede3a39230b4e2cb1db050f6e75061a",
+        "at": "2026-12-03T08:47:23.183863+00:00",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+        "protocol": "local-chat-v1",
+        "status": "completed",
+        "execution_kind": "local_endpoint_response",
+        "model_identity_independently_verified": false,
+        "results": [
+          {
+            "case_index": 0,
+            "status": "check_pass",
+            "scoring_method": "numeric",
+            "reason": "number_within_tolerance",
+            "request_id": "fcc076814deb423fb5918cfcc43e3a8d",
+            "duration_ms": 125,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 45.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 73.926,
+              "predicted_ms": 42.234,
+              "predicted_per_second": 47.355
+            },
+            "output_sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+          },
+          {
+            "case_index": 1,
+            "status": "check_pass",
+            "scoring_method": "numeric",
+            "reason": "number_within_tolerance",
+            "request_id": "6663016c9bf346978507215fe3edd09e",
+            "duration_ms": 110,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 43.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 60.993,
+              "predicted_ms": 34.444,
+              "predicted_per_second": 58.065
+            },
+            "output_sha256": "da4ea2a5506f2693eae190d9360a1f31793c98a1adade51d93533a6f520ace1c"
+          },
+          {
+            "case_index": 2,
+            "status": "check_pass",
+            "scoring_method": "numeric",
+            "reason": "number_within_tolerance",
+            "request_id": "1be503eb56f74684be2d0420621eb3f3",
+            "duration_ms": 125,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 44.0,
+              "completion_tokens": 4.0
+            },
+            "server_timings": {
+              "prompt_ms": 66.768,
+              "predicted_ms": 50.672,
+              "predicted_per_second": 59.204
+            },
+            "output_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "case_index": 3,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "bd3df87e66b04262945313e9a58c6e22",
+            "duration_ms": 78,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 41.0,
+              "completion_tokens": 2.0
+            },
+            "server_timings": {
+              "prompt_ms": 60.502,
+              "predicted_ms": 16.83,
+              "predicted_per_second": 59.418
+            },
+            "output_sha256": "5dd272b4f316b776a7b8e3d0894b37e1e42be3d5d3b204b8a5836cc50597a6b1"
+          },
+          {
+            "case_index": 4,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "de3bfa03ba054f6cb9b538bb2d8df634",
+            "duration_ms": 94,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 41.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 40.665,
+              "predicted_ms": 31.809,
+              "predicted_per_second": 62.875
+            },
+            "output_sha256": "ec2d191680171ca9603105aa2be38a46228a8e1c75e3ef0383c7ebbd1287110a"
+          },
+          {
+            "case_index": 5,
+            "status": "check_pass",
+            "scoring_method": "choice",
+            "reason": "choice_match",
+            "request_id": "90510ecbc17f40eba62df9fe30349b77",
+            "duration_ms": 140,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 57.0,
+              "completion_tokens": 2.0
+            },
+            "server_timings": {
+              "prompt_ms": 100.769,
+              "predicted_ms": 16.847,
+              "predicted_per_second": 59.358
+            },
+            "output_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+          },
+          {
+            "case_index": 6,
+            "status": "check_pass",
+            "scoring_method": "choice",
+            "reason": "choice_match",
+            "request_id": "701bcc48039b4b3c948ece49fbf42261",
+            "duration_ms": 140,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 58.0,
+              "completion_tokens": 2.0
+            },
+            "server_timings": {
+              "prompt_ms": 90.359,
+              "predicted_ms": 15.315,
+              "predicted_per_second": 65.295
+            },
+            "output_sha256": "9f7bdabb344db3f84c06366f045184d9a2ae82b8bf97c4b2ee6e413fe4ee5e68"
+          },
+          {
+            "case_index": 7,
+            "status": "check_pass",
+            "scoring_method": "choice",
+            "reason": "choice_match",
+            "request_id": "47ca733b4ab54061b4f9568444fa5fb4",
+            "duration_ms": 94,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 42.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 53.615,
+              "predicted_ms": 31.84,
+              "predicted_per_second": 62.814
+            },
+            "output_sha256": "5f9a2b795615ba6a3d5455fd5624d773fbca5bcd16249c421fd37411dc9837da"
+          },
+          {
+            "case_index": 8,
+            "status": "check_pass",
+            "scoring_method": "normalized",
+            "reason": "normalized_match",
+            "request_id": "1cc496a3368b49f8a250344107ac406c",
+            "duration_ms": 94,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 36.0,
+              "completion_tokens": 4.0
+            },
+            "server_timings": {
+              "prompt_ms": 39.014,
+              "predicted_ms": 44.719,
+              "predicted_per_second": 67.086
+            },
+            "output_sha256": "3ef25c849197ef76226ed8bb9b8aa4dc0212702980f2eb38b1ab98ee0c9a9647"
+          },
+          {
+            "case_index": 9,
+            "status": "check_pass",
+            "scoring_method": "json_fields",
+            "reason": "json_fields_match",
+            "request_id": "8e85887874914732aeddb83cebbbe708",
+            "duration_ms": 438,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 60.0,
+              "completion_tokens": 22.0
+            },
+            "server_timings": {
+              "prompt_ms": 93.03,
+              "predicted_ms": 337.096,
+              "predicted_per_second": 62.297
+            },
+            "output_sha256": "3939b9a338d27e810c84e973267a55d0cda97050d38bc796b325d157b52ec194"
+          },
+          {
+            "case_index": 10,
+            "status": "check_pass",
+            "scoring_method": "regex",
+            "reason": "regex_match",
+            "request_id": "9b67f72882db476f8374dc238536be65",
+            "duration_ms": 188,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 53.0,
+              "completion_tokens": 7.0
+            },
+            "server_timings": {
+              "prompt_ms": 84.522,
+              "predicted_ms": 90.804,
+              "predicted_per_second": 66.076
+            },
+            "output_sha256": "2df352df6b2f8772d8fcaf02a67f1dd85be066cc4fa62c4c9cf977a1483cdf8e"
+          },
+          {
+            "case_index": 11,
+            "status": "check_fail",
+            "scoring_method": "normalized",
+            "reason": "normalized_mismatch",
+            "request_id": "8e39a5ec2c60497d8dffc47d3fef87b2",
+            "duration_ms": 140,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 44.0,
+              "completion_tokens": 5.0
+            },
+            "server_timings": {
+              "prompt_ms": 63.89,
+              "predicted_ms": 62.818,
+              "predicted_per_second": 63.676
+            },
+            "output_sha256": "65189a5181d2ce92e03e88dafc0bbc19043d9c59e3e43f5cf4951d3e2961fe8d"
+          }
+        ],
+        "declared_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a2 weights sha256:ca59ca7f13d0e15a",
+        "model_id": "qwen2.5-0.5b-instruct-q8_0",
+        "case_count": 12,
+        "suite_sha256": "00e3ba9f9fd6d1fb8278d9dfbb00cfbc48cccee9a243166e16b50ea064c53583",
+        "sampling": {
+          "temperature": 0,
+          "max_tokens": 256
+        },
+        "scorer": "furnace-rules-v3",
+        "budget_seconds": 600,
+        "server": {
+          "model": "qwen2.5-0.5b-instruct-q8_0",
+          "engine": "llama.cpp-b12004",
+          "weights_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+          "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+          "accelerator": "cpu",
+          "image": "ghcr.io/ggml-org/llama.cpp@sha256:b32890309c1a33a534a01b0b461e953dc2c5a6bac20213abcf48e22847a19c85",
+          "weights_verified": true
+        },
+        "launch_id": "c01f0c9f88954a57aaf4b9cea55cf10d",
+        "weights_verified_before_launch": true,
+        "elapsed_seconds": 1.89,
+        "matches_current_configuration": true
+      },
+      {
+        "run_id": "c4887ee894b44f379d68723826041656",
+        "at": "2026-12-03T08:47:31.569420+00:00",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+        "protocol": "local-chat-v1",
+        "status": "interrupted",
+        "execution_kind": "local_endpoint_response",
+        "model_identity_independently_verified": false,
+        "results": [
+          {
+            "case_index": 0,
+            "status": "check_pass",
+            "scoring_method": "numeric",
+            "reason": "number_within_tolerance",
+            "request_id": "9044cefd28f54948b2fccc4afa997d36",
+            "duration_ms": 157,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 45.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 86.085,
+              "predicted_ms": 37.802,
+              "predicted_per_second": 52.907
+            },
+            "output_sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+          },
+          {
+            "case_index": 1,
+            "status": "error",
+            "reason": "endpoint_unavailable_or_invalid"
+          }
+        ],
+        "declared_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a2 weights sha256:ca59ca7f13d0e15a",
+        "model_id": "qwen2.5-0.5b-instruct-q8_0",
+        "case_count": 12,
+        "suite_sha256": "00e3ba9f9fd6d1fb8278d9dfbb00cfbc48cccee9a243166e16b50ea064c53583",
+        "sampling": {
+          "temperature": 0,
+          "max_tokens": 256
+        },
+        "scorer": "furnace-rules-v3",
+        "budget_seconds": 600,
+        "server": {
+          "model": "qwen2.5-0.5b-instruct-q8_0",
+          "engine": "llama.cpp-b12004",
+          "weights_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+          "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+          "accelerator": "cpu",
+          "image": "ghcr.io/ggml-org/llama.cpp@sha256:b32890309c1a33a534a01b0b461e953dc2c5a6bac20213abcf48e22847a19c85",
+          "weights_verified": true
+        },
+        "launch_id": "c01f0c9f88954a57aaf4b9cea55cf10d",
+        "weights_verified_before_launch": true,
+        "elapsed_seconds": 0.31,
+        "matches_current_configuration": true
+      },
+      {
+        "run_id": "0f37c7d54d1945b89623b0082da8fe2a",
+        "at": "2026-12-03T08:47:45.568714+00:00",
+        "project_id": "db2108c345de4a6e886e1284aef231c6",
+        "configuration_sha256": "b5120b6f72af69878efa48b1c9827927dd97e47c420736862527fe992225a08c",
+        "protocol": "local-chat-v1",
+        "status": "completed",
+        "execution_kind": "local_endpoint_response",
+        "model_identity_independently_verified": false,
+        "results": [
+          {
+            "case_index": 0,
+            "status": "check_pass",
+            "scoring_method": "numeric",
+            "reason": "number_within_tolerance",
+            "request_id": "1ee85f0cbff1434faf44a1af26d9ecf4",
+            "duration_ms": 157,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 45.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 125.065,
+              "predicted_ms": 32.875,
+              "predicted_per_second": 60.837
+            },
+            "output_sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+          },
+          {
+            "case_index": 1,
+            "status": "check_pass",
+            "scoring_method": "numeric",
+            "reason": "number_within_tolerance",
+            "request_id": "67ad1d4eea444956bc99a79364a9168f",
+            "duration_ms": 125,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 43.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 57.002,
+              "predicted_ms": 32.148,
+              "predicted_per_second": 62.212
+            },
+            "output_sha256": "da4ea2a5506f2693eae190d9360a1f31793c98a1adade51d93533a6f520ace1c"
+          },
+          {
+            "case_index": 2,
+            "status": "check_pass",
+            "scoring_method": "numeric",
+            "reason": "number_within_tolerance",
+            "request_id": "08ce63aadffb49dd84ad68df8a6b92f9",
+            "duration_ms": 125,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 44.0,
+              "completion_tokens": 4.0
+            },
+            "server_timings": {
+              "prompt_ms": 60.07,
+              "predicted_ms": 49.043,
+              "predicted_per_second": 61.171
+            },
+            "output_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "case_index": 3,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "6bdf1e20512a455fb438d35563bc5bf9",
+            "duration_ms": 78,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 41.0,
+              "completion_tokens": 2.0
+            },
+            "server_timings": {
+              "prompt_ms": 52.852,
+              "predicted_ms": 17.553,
+              "predicted_per_second": 56.97
+            },
+            "output_sha256": "5dd272b4f316b776a7b8e3d0894b37e1e42be3d5d3b204b8a5836cc50597a6b1"
+          },
+          {
+            "case_index": 4,
+            "status": "check_pass",
+            "scoring_method": "contains",
+            "reason": "contains_all",
+            "request_id": "570385fbeb254bb1bad2b723fc0b320c",
+            "duration_ms": 78,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 41.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 38.607,
+              "predicted_ms": 39.61,
+              "predicted_per_second": 50.492
+            },
+            "output_sha256": "ec2d191680171ca9603105aa2be38a46228a8e1c75e3ef0383c7ebbd1287110a"
+          },
+          {
+            "case_index": 5,
+            "status": "check_pass",
+            "scoring_method": "choice",
+            "reason": "choice_match",
+            "request_id": "04a36e5e7b694340b27223feb92f1316",
+            "duration_ms": 140,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 57.0,
+              "completion_tokens": 2.0
+            },
+            "server_timings": {
+              "prompt_ms": 108.979,
+              "predicted_ms": 20.044,
+              "predicted_per_second": 49.89
+            },
+            "output_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+          },
+          {
+            "case_index": 6,
+            "status": "check_pass",
+            "scoring_method": "choice",
+            "reason": "choice_match",
+            "request_id": "694b426eed544800905c3e10967f253e",
+            "duration_ms": 125,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 58.0,
+              "completion_tokens": 2.0
+            },
+            "server_timings": {
+              "prompt_ms": 96.367,
+              "predicted_ms": 20.298,
+              "predicted_per_second": 49.266
+            },
+            "output_sha256": "9f7bdabb344db3f84c06366f045184d9a2ae82b8bf97c4b2ee6e413fe4ee5e68"
+          },
+          {
+            "case_index": 7,
+            "status": "check_pass",
+            "scoring_method": "choice",
+            "reason": "choice_match",
+            "request_id": "742e022be4344cda930d27bbbabf6575",
+            "duration_ms": 109,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 42.0,
+              "completion_tokens": 3.0
+            },
+            "server_timings": {
+              "prompt_ms": 64.191,
+              "predicted_ms": 31.293,
+              "predicted_per_second": 63.912
+            },
+            "output_sha256": "5f9a2b795615ba6a3d5455fd5624d773fbca5bcd16249c421fd37411dc9837da"
+          },
+          {
+            "case_index": 8,
+            "status": "check_pass",
+            "scoring_method": "normalized",
+            "reason": "normalized_match",
+            "request_id": "799b972e3c9d4ec0b2dcbd226c649579",
+            "duration_ms": 110,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 36.0,
+              "completion_tokens": 4.0
+            },
+            "server_timings": {
+              "prompt_ms": 47.119,
+              "predicted_ms": 46.872,
+              "predicted_per_second": 64.004
+            },
+            "output_sha256": "3ef25c849197ef76226ed8bb9b8aa4dc0212702980f2eb38b1ab98ee0c9a9647"
+          },
+          {
+            "case_index": 9,
+            "status": "check_pass",
+            "scoring_method": "json_fields",
+            "reason": "json_fields_match",
+            "request_id": "db4d3f1765e341b187cb129e5320cf9e",
+            "duration_ms": 469,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 60.0,
+              "completion_tokens": 22.0
+            },
+            "server_timings": {
+              "prompt_ms": 100.084,
+              "predicted_ms": 347.769,
+              "predicted_per_second": 60.385
+            },
+            "output_sha256": "3939b9a338d27e810c84e973267a55d0cda97050d38bc796b325d157b52ec194"
+          },
+          {
+            "case_index": 10,
+            "status": "check_pass",
+            "scoring_method": "regex",
+            "reason": "regex_match",
+            "request_id": "16fa6247da8a4f098869768de1c20265",
+            "duration_ms": 203,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 53.0,
+              "completion_tokens": 7.0
+            },
+            "server_timings": {
+              "prompt_ms": 81.506,
+              "predicted_ms": 100.169,
+              "predicted_per_second": 59.899
+            },
+            "output_sha256": "2df352df6b2f8772d8fcaf02a67f1dd85be066cc4fa62c4c9cf977a1483cdf8e"
+          },
+          {
+            "case_index": 11,
+            "status": "check_fail",
+            "scoring_method": "normalized",
+            "reason": "normalized_mismatch",
+            "request_id": "bf50d2683a6d4c37b580121bda0f810d",
+            "duration_ms": 125,
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 44.0,
+              "completion_tokens": 5.0
+            },
+            "server_timings": {
+              "prompt_ms": 57.706,
+              "predicted_ms": 69.345,
+              "predicted_per_second": 57.683
+            },
+            "output_sha256": "65189a5181d2ce92e03e88dafc0bbc19043d9c59e3e43f5cf4951d3e2961fe8d"
+          }
+        ],
+        "declared_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a2 weights sha256:ca59ca7f13d0e15a",
+        "model_id": "qwen2.5-0.5b-instruct-q8_0",
+        "case_count": 12,
+        "suite_sha256": "00e3ba9f9fd6d1fb8278d9dfbb00cfbc48cccee9a243166e16b50ea064c53583",
+        "sampling": {
+          "temperature": 0,
+          "max_tokens": 256
+        },
+        "scorer": "furnace-rules-v3",
+        "budget_seconds": 600,
+        "server": {
+          "model": "qwen2.5-0.5b-instruct-q8_0",
+          "engine": "llama.cpp-b12004",
+          "weights_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+          "manifest_sha256": "24730a9df00a1d5abe482868f96ff8048c2ed81b6fc685a02bd8a156992a3c24",
+          "accelerator": "cpu",
+          "image": "ghcr.io/ggml-org/llama.cpp@sha256:b32890309c1a33a534a01b0b461e953dc2c5a6bac20213abcf48e22847a19c85",
+          "weights_verified": true
+        },
+        "launch_id": "7f533919b8af46919e78df18d7a85d4f",
+        "weights_verified_before_launch": true,
+        "elapsed_seconds": 1.95,
+        "matches_current_configuration": true
+      }
+    ],
+    "history_limit": 10,
+    "verification": "current_endpoint_observation",
+    "model_identity_independently_verified": false,
+    "weights_verified_before_launch": true,
+    "server_managed_by_furnace": true,
+    "limits": "Furnace launched this pinned manifest and verified the weights' SHA-256 before mounting them read-only; it does not attest the running process further. Rule checks (exact, contains, numeric, choice, regex, JSON fields) are not human quality judgements; duration is a non-streaming round trip, not TTFT. No automatic repair/performance verdict."
+  },
+  "evaluated_kit": {
+    "sha256": "39f48f92dfb0d8700ed1d4fc16c80d79b05d694c78865e0df9f55e486e97a67c",
+    "entries": [
+      "assessment.json",
+      "evaluation-cases.example.jsonl",
+      "evidence-summary.md",
+      "model-contract.json",
+      "operations.md",
+      "README.md",
+      "serving-manifest.json",
+      "workspace-plan.json"
+    ]
+  },
+  "stop": {
+    "status": "stopped"
+  }
+}

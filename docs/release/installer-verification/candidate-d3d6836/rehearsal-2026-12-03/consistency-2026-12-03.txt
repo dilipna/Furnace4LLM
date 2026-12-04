@@ -1,0 +1,25 @@
+{
+  "status": "machine_evidence_consistent",
+  "commit": "d3d683684e6c48be435c507be70efface5274523",
+  "installer_sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+  "studio_quality": {
+    "qwen": {
+      "passed": 11,
+      "failed": 1,
+      "planned": 12
+    },
+    "granite": {
+      "passed": 7,
+      "failed": 5,
+      "planned": 12
+    }
+  },
+  "document_quality": {
+    "pass": 38,
+    "fail": 4,
+    "unscored": 0
+  },
+  "document_planned": 42,
+  "human_gates": "not assessed",
+  "publication_authorized": false
+}
