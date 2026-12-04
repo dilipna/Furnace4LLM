@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:01.300 --> 00:00:05.660
+Installed Furnace opened locally. The guided example is metadata, not an LLM.
+
+00:00:05.660 --> 00:00:09.470
+Pinned Qwen CPU recipe selected. Downloads and execution require explicit consent.
+
+00:00:09.470 --> 00:00:22.690
+Preparation completed against cached assets; weights were verified. This is not model inference.
+
+00:00:22.690 --> 00:00:25.190
+The model server is ready. The suite was loaded before Start because cases are configuration-bound.
+
+00:00:25.190 --> 00:00:29.910
+This is an actual Qwen response from the installed application, not the fixture.
+
+00:00:29.910 --> 00:00:32.810
+The displayed rule results are actual. Failed answers are retained; rule agreement is not semantic quality.
+
+00:00:32.810 --> 00:00:46.860
+Deliberately killed only this model container during evaluation. The interrupted attempt stays in history.
+
+00:00:46.860 --> 00:00:51.860
+Explicit restart and a new completed batch. Actual comparison: 12 of 12 outputs identical. Identity is not correctness.

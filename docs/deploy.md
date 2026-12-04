@@ -59,8 +59,8 @@ functionality: public scans, a webhook receiver with a public URL, live status.
   free plan's daily request allowance (100,000); nothing billable is enabled.
 - `/demo` lists the H.264 MP4 first and the WebM second: Playwright's WebKit played and seeked
   the MP4 but hung on the WebM.
-- Redirects: `public/_redirects` gives `/pricing` → `/pilot#terms-h` (302) on Cloudflare; the
-  page also redirects in the browser on any other static host.
+- Pricing: the current `/pricing` page serves the free kit and proposed managed offering
+  directly. The historical `/pilot` redirect was removed before the public redesign deploy.
 - 404: the export's `404.html` is served by Pages with status 404 for unknown paths, `/api/*`
   and `/healthz`.
 - `scripts/export-segment-aliases.mjs` (run by `pnpm build:static`): Next.js 16 writes

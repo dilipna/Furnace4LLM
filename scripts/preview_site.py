@@ -5,6 +5,7 @@ import functools
 import gzip
 import http.server
 import io
+import re
 from pathlib import Path
 
 
@@ -24,6 +25,27 @@ class ExportHandler(http.server.SimpleHTTPRequestHandler):
 
     def send_head(self):
         file = Path(self.translate_path(self.path))
+        if file.is_file() and file.suffix in {".webm", ".mp4"}:
+            match = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+            if match:
+                size = file.stat().st_size
+                start = int(match[1])
+                end = min(int(match[2]) if match[2] else size - 1, size - 1)
+                if start >= size or start > end:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{size}")
+                    self.end_headers()
+                    return None
+                with file.open("rb") as stream:
+                    stream.seek(start)
+                    data = stream.read(end - start + 1)
+                self.send_response(206)
+                self.send_header("Content-Type", self.guess_type(str(file)))
+                self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Accept-Ranges", "bytes")
+                self.end_headers()
+                return io.BytesIO(data)
         if (
             file.is_file()
             and file.suffix in {".html", ".css", ".js", ".json", ".svg", ".txt"}
