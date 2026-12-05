@@ -1,0 +1,5 @@
+smoke-protocol.md text eol=lf
+runs/** -text whitespace=cr-at-eol
+# Exporter HELP text and terminal progress lines retain their original spaces.
+runs/**/*.prom -text whitespace=cr-at-eol,-blank-at-eol
+runs/**/*.log -text whitespace=cr-at-eol,-blank-at-eol

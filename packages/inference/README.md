@@ -10,6 +10,9 @@ Use this optional researcher tool to observe what happens as concurrent requests
 increase. It does not change Studio, start or stop models, implement admission
 control, or infer that a latency increase was caused by GPU memory.
 
+A [source-bound real-GPU smoke check](../../experiments/gpu-pressure/README.md)
+verifies the inference and telemetry path. It did not establish an overload point.
+
 From the repository root, after installing the source environment with
 `uv sync --frozen`:
 
@@ -39,6 +42,11 @@ server flags, image digest and model revision in your campaign records; the conf
 `server_flags` is metadata, not a launcher. Select any SLO bounds before measuring.
 The default empty SLO deliberately yields no capacity recommendation. A server
 startup failure must be retained separately rather than reported as a successful run.
+
+Plans are validated before endpoint traffic: closed-loop concurrency uses positive
+whole numbers; open-loop arrival rates may be fractional. Empty levels, zero
+requests/repeats, negative warmups and invalid/nonfinite timing settings are refused
+with CLI exit code 2. They cannot silently produce mislabeled or empty experiments.
 
 New runs write `report.json`, `requests.jsonl`, `telemetry.jsonl`, `report.md` and
 `pressure.svg`. Stream chunks are not treated as verified token counts for output
