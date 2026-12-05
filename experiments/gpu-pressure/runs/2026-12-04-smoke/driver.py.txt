@@ -1,0 +1,166 @@
+"""Operator driver for the frozen protocol. Not an installed Furnace subsystem."""
+import asyncio
+import ctypes
+import hashlib
+import json
+import os
+import re
+import subprocess
+import time
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+import httpx
+
+from furnace_bench.report.writer import write_result
+from furnace_bench.runner import run_benchmark
+from furnace_bench.schema import AdapterName, BenchPlan, BenchTarget
+from furnace_bench.workload_spec import Distribution, WorkloadSource, WorkloadSpec
+
+IMAGE = 'vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90'
+REVISION = '7ae557604adf67be50417f59c2c2f167def9a775'
+MODEL_PATH = '/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/' + REVISION
+OUT = Path('dist/gpu-pressure-smoke/attempt-1')
+OUT.mkdir(exist_ok=False)
+
+
+def command(*args, check=True, timeout=30):
+    return subprocess.run(args, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout, check=check)
+
+
+def save(name, value):
+    (OUT / name).write_text(json.dumps(value, indent=2, allow_nan=False), encoding='utf-8')
+
+
+def power():
+    class Status(ctypes.Structure):
+        _fields_ = [('ac', ctypes.c_ubyte), ('flag', ctypes.c_ubyte), ('percent', ctypes.c_ubyte),
+                    ('status', ctypes.c_ubyte), ('life', ctypes.c_uint32), ('full', ctypes.c_uint32)]
+    status = Status()
+    if not ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(status)):
+        return {'on_ac': None}
+    return {'on_ac': status.ac == 1, 'battery_percent': status.percent}
+
+
+def gpu():
+    return command('nvidia-smi', '--query-gpu=name,memory.total,memory.used,temperature.gpu,clocks.sm,driver_version', '--format=csv,noheader').stdout.strip()
+
+
+async def main():
+    os.environ['NO_PROXY'] = '127.0.0.1,localhost'
+    before = set(command('docker', 'ps', '-q').stdout.split())
+    source = command('git', 'rev-parse', 'HEAD').stdout.strip()
+    assert not command('git', 'status', '--porcelain').stdout.strip(), 'source must be clean'
+    manifest = {'status': 'starting', 'started_utc': datetime.now(timezone.utc).isoformat(),
+                'source_commit': source, 'source_dirty': False,
+                'protocol_sha256': hashlib.sha256(Path('experiments/gpu-pressure/smoke-protocol.md').read_bytes()).hexdigest(),
+                'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                'image': IMAGE, 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'model_revision': REVISION,
+                'preexisting_containers': len(before), 'gpu_before': gpu(), 'power_before': power(),
+                'limitations': ['Small synthetic smoke workload, not a memory-overload experiment',
+                                'Two passes share one server startup', 'Other projects are running; clocks are uncontrolled',
+                                'Eager execution; no comparison with historical compiled runs', 'No answer-quality or robust p99 claim']}
+    save('manifest.json', manifest)
+    (OUT / 'model-inputs.json').write_bytes(Path('dist/gpu-pressure-smoke/model-inputs.json').read_bytes())
+    if manifest['power_before']['on_ac'] is not True:
+        manifest.update(status='blocked', error='AC power not confirmed')
+        save('manifest.json', manifest)
+        return
+    flags = ['--model', MODEL_PATH, '--served-model-name', 'lab', '--gpu-memory-utilization', '0.70',
+             '--max-model-len', '4096', '--max-num-seqs', '16', '--max-num-batched-tokens', '4096',
+             '--seed', '7', '--no-enable-prefix-caching', '--enable-chunked-prefill', '--enforce-eager']
+    name = 'furnace-pressure-smoke-' + uuid.uuid4().hex[:10]
+    argv = ['docker', 'run', '-d', '--pull=never', '--name', name, '--label', 'furnace.experiment=pressure-smoke',
+            '--gpus', 'all', '--memory', '4g', '--memory-swap', '4g', '--cpus', '4', '--pids-limit', '512',
+            '--ipc', 'private', '--shm-size', '256m', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+            '-p', '127.0.0.1::8000', '-e', 'HF_HUB_OFFLINE=1', '-e', 'TRANSFORMERS_OFFLINE=1',
+            '-e', 'VLLM_NO_USAGE_STATS=1', '-e', 'DO_NOT_TRACK=1',
+            '--mount', 'type=bind,source=C:/Users/Dilip/.cache/huggingface/hub,target=/hub,readonly', IMAGE, *flags]
+    manifest['launch_argv'] = argv
+    save('manifest.json', manifest)
+    cid = None
+    partial = []
+    try:
+        launch = command(*argv)
+        cid = launch.stdout.strip()
+        assert re.fullmatch(r'[a-f0-9]{64}', cid), 'unexpected container ID'
+        manifest['container_id'] = cid
+        binding = command('docker', 'port', cid, '8000/tcp').stdout.strip()
+        assert re.fullmatch(r'127\.0\.0\.1:\d+', binding), binding
+        base = 'http://' + binding
+        manifest['base_url'] = base
+        save('manifest.json', manifest)
+        async with httpx.AsyncClient(trust_env=False, timeout=3) as client:
+            deadline = time.monotonic() + 300
+            ready = None
+            last_notice = 0
+            while time.monotonic() < deadline:
+                try:
+                    response = await client.get(base + '/v1/models')
+                    if response.status_code == 200:
+                        ready = response.json()
+                        break
+                except httpx.HTTPError:
+                    pass
+                if command('docker', 'inspect', cid, '--format', '{{.State.Running}}').stdout.strip() != 'true':
+                    raise RuntimeError('model container exited before readiness')
+                if time.monotonic() - last_notice >= 15:
+                    print('Waiting for pinned vLLM readiness...', flush=True)
+                    last_notice = time.monotonic()
+                await asyncio.sleep(2)
+            if ready is None:
+                raise TimeoutError('startup exceeded five minutes')
+            save('models.json', ready)
+            version = (await client.get(base + '/version')).json()
+            assert version['version'] == '0.30.0', version
+            save('version.json', version)
+            (OUT / 'metrics-before.prom').write_text((await client.get(base + '/metrics')).text, encoding='utf-8')
+            target = BenchTarget(adapter=AdapterName.vllm, base_url=base + '/v1', model='lab',
+                                 metrics_url=base + '/metrics', label='Real Qwen GPU telemetry smoke; no overload claim',
+                                 server_flags={'argv': flags, 'image': IMAGE, 'model_revision': REVISION})
+            spec = WorkloadSpec(name='gpu-pressure-smoke-512x32', source=WorkloadSource.synthetic, synthetic=True,
+                                input_tokens=Distribution(p50=512, mean=512), output_tokens=Distribution(p50=32, mean=32))
+            plan = BenchPlan(concurrency_levels=[1,4,16], requests_per_level=16, warmup_requests=4,
+                             repeats=2, cooldown_s=1, seed=1234, ttft_timeout_s=30, total_timeout_s=120, telemetry_interval_s=.25)
+            save('config.json', {'target': target.model_dump(mode='json'), 'workload': spec.model_dump(mode='json'), 'plan': plan.model_dump(mode='json')})
+            manifest['status'] = 'measuring'
+            save('manifest.json', manifest)
+            result = await asyncio.wait_for(run_benchmark(target, spec, plan, sample_gpu=True,
+                progress=lambda message: print(message, flush=True), on_record=partial.append), 600)
+            result.report.env.image_digest = IMAGE
+            result.report.env.model_revision = REVISION
+            result.report.notes.extend(manifest['limitations'])
+            report_dir = write_result(result, OUT / 'measured')
+            manifest['report'] = report_dir.relative_to(OUT).as_posix() + '/report.json'
+            await asyncio.sleep(2)
+            (OUT / 'metrics-after.prom').write_text((await client.get(base + '/metrics')).text, encoding='utf-8')
+            complete = len(result.records) == 96 and all(r.ok and r.token_count_source == 'server_usage' and r.output_tokens == 32 for r in result.records)
+            manifest.update(status='passed' if complete else 'failed', measured_requests=len(result.records),
+                            successful_requests=sum(r.ok for r in result.records),
+                            preemption_delta_levels=sum('preemptions_delta' in level.telemetry for level in result.report.levels))
+    except Exception as exc:
+        manifest.update(status='failed', error=f'{type(exc).__name__}: {exc}')
+        print(manifest['error'], flush=True)
+    finally:
+        if partial:
+            (OUT / 'partial-requests.jsonl').write_text(''.join(row.model_dump_json()+'\n' for row in partial), encoding='utf-8')
+        if cid and re.fullmatch(r'[a-f0-9]{64}', cid):
+            logs = command('docker', 'logs', cid, check=False)
+            (OUT / 'server.log').write_text(logs.stdout + logs.stderr, encoding='utf-8')
+            state = command('docker', 'inspect', cid, '--format', '{{json .State}}', check=False)
+            (OUT / 'container-state.json').write_text(state.stdout, encoding='utf-8')
+            removed = command('docker', 'rm', '-f', cid, check=False)
+            manifest['cleanup_returncode'] = removed.returncode
+            manifest['container_removed'] = command('docker', 'inspect', cid, check=False).returncode != 0
+        after = set(command('docker', 'ps', '-q').stdout.split())
+        manifest.update(finished_utc=datetime.now(timezone.utc).isoformat(), gpu_after=gpu(), power_after=power(),
+                        preexisting_container_set_unchanged=before == after)
+        if manifest['power_after']['on_ac'] is not True:
+            manifest['status'] = 'failed'
+            manifest['power_changed_or_unconfirmed'] = True
+        save('manifest.json', manifest)
+        print(json.dumps(manifest, indent=2), flush=True)
+
+
+asyncio.run(main())
