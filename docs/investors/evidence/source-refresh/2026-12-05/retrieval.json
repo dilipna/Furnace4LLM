@@ -1,0 +1,18 @@
+[
+  {
+    "id": "neurips-population",
+    "url": "https://blog.neurips.cc/2025/09/30/reflections-on-the-2025-review-process-from-the-program-committee-chairs/",
+    "resolved_url": "https://blog.neurips.cc/2025/09/30/reflections-on-the-2025-review-process-from-the-program-committee-chairs/",
+    "checked_on": "2026-12-05",
+    "response_sha256": "90b38c3243bdfd66bcfe1509c327c9ee47c9739ce32b084c75ee37996eab6b51",
+    "response_snapshot": "evidence/source-refresh/2026-12-05/neurips-population.html.gz"
+  },
+  {
+    "id": "modal",
+    "url": "https://modal.com/pricing",
+    "resolved_url": "https://modal.com/pricing",
+    "checked_on": "2026-12-05",
+    "response_sha256": "fff79ea668ef28d6c6bbd15da172615a797bf522011012a8fa6611dade2d755a",
+    "response_snapshot": "evidence/source-refresh/2026-12-05/modal.html.gz"
+  }
+]

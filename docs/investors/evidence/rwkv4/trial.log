@@ -1,0 +1,9 @@
+{
+  "result": "completed",
+  "first_evaluation_statuses": {
+    "check_fail": 9,
+    "check_pass": 3
+  },
+  "folder_to_first_evaluation_minutes": 8.065366666666524,
+  "folder_to_stop_minutes": 11.605483333333298
+}

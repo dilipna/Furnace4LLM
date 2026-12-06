@@ -1,0 +1,331 @@
+[
+  {
+    "file": "evidence/qwen-cpu.json",
+    "sha256": "a77b23b91ba2257e0ffe48007b952174b9c0b3bd99ead982e3fb884120968530",
+    "source_path": "docs/release/installer-verification/candidate-9598d6d/qwen-cpu.json",
+    "source_commit": "ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/release/installer-verification/candidate-9598d6d/qwen-cpu.json"
+  },
+  {
+    "file": "evidence/granite-cpu.json",
+    "sha256": "3dd522dcb2839201c1d54da45332ca4111c42a3b8508c0238474088cb757ca1b",
+    "source_path": "docs/release/installer-verification/candidate-9598d6d/granite-cpu.json",
+    "source_commit": "ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/release/installer-verification/candidate-9598d6d/granite-cpu.json"
+  },
+  {
+    "file": "evidence/qwen3-gpu.json",
+    "sha256": "87b2fc577f42ea3e2b828ce123e9da4383b7592bc7db10af7f4a8da1115275f3",
+    "source_path": "docs/product/verification/everyday/full42-qwen3-gpu.json",
+    "source_commit": "ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/product/verification/everyday/full42-qwen3-gpu.json"
+  },
+  {
+    "file": "evidence/roadmap.txt",
+    "sha256": "2fcd6fa5adfe275d61ecdca0096e975ff2184b77ffc1cf665a1239b6cca78d8b",
+    "source_path": "docs/release/roadmap-status.md",
+    "source_commit": "ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/release/roadmap-status.md"
+  },
+  {
+    "file": "evidence/boundary.txt",
+    "sha256": "4d4f6cedf80d045fec8a281a5b1f0d212e489ea20e8c581dec07849544b82b5e",
+    "source_path": "docs/product/managed-local-runtime.md",
+    "source_commit": "ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/product/managed-local-runtime.md"
+  },
+  {
+    "file": "evidence/product-direction.txt",
+    "sha256": "1b50d1cf6409823f7e2c02034ea2bce82e4dd8632615ac0c09aeffd157641a89",
+    "source_path": "docs/product/product-direction.md",
+    "source_commit": "ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/product/product-direction.md"
+  },
+  {
+    "file": "evidence/delivery.txt",
+    "sha256": "5fb6021743ea39493467dcbb010fff04948f650d1aafae53c8b6d812fb3b1dce",
+    "source_path": "docs/release/researcher-delivery.md",
+    "source_commit": "ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/release/researcher-delivery.md"
+  },
+  {
+    "file": "evidence/installed-document.json",
+    "sha256": "ef69c07ea16cb58ba1998393fae0b786653884721321235dd2732f505777496e",
+    "source_path": "docs/product/verification/everyday/installed-qwen4-gpu-04.json",
+    "source_commit": "ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/product/verification/everyday/installed-qwen4-gpu-04.json"
+  },
+  {
+    "file": "evidence/rwkv4/artifact-index.json",
+    "sha256": "ac0212c2b7eb9e2ddc3c56863295fdfa76c66b12477c2365b4ef6d5494153248",
+    "source_path": "docs/investors/evidence/rwkv4/artifact-index.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/artifact-index.json"
+  },
+  {
+    "file": "evidence/rwkv4/attempt-01-check_controls.py.txt",
+    "sha256": "54f819468ea5206c40916a36791b0c7285352f39846d01dc3e757148d8547c49",
+    "source_path": "docs/investors/evidence/rwkv4/attempt-01-check_controls.py.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/attempt-01-check_controls.py.txt"
+  },
+  {
+    "file": "evidence/rwkv4/attempt-01-result.json",
+    "sha256": "d233fb2ec1a51631358b5813dcf4d11ccbd3df525a31772a41b05b5a09d46976",
+    "source_path": "docs/investors/evidence/rwkv4/attempt-01-result.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/attempt-01-result.json"
+  },
+  {
+    "file": "evidence/rwkv4/attempt-01-run_trial.py.txt",
+    "sha256": "17fa6473870a7727900ba228a82f08e386568c0320a393e95dd5906d7f83a71f",
+    "source_path": "docs/investors/evidence/rwkv4/attempt-01-run_trial.py.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/attempt-01-run_trial.py.txt"
+  },
+  {
+    "file": "evidence/rwkv4/attempt-01-trial.log",
+    "sha256": "b9c89f458b78ca057dd66c52e133ad6ce0a70648618121189150e549c84653fe",
+    "source_path": "docs/investors/evidence/rwkv4/attempt-01-trial.log",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/attempt-01-trial.log"
+  },
+  {
+    "file": "evidence/rwkv4/check_controls.py.txt",
+    "sha256": "2201fef4b410bd3774e8d3afb77d6377243ab8acfb8f1c54a205b373f67b35da",
+    "source_path": "docs/investors/evidence/rwkv4/check_controls.py.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/check_controls.py.txt"
+  },
+  {
+    "file": "evidence/rwkv4/check_controls_live.py.txt",
+    "sha256": "303ed8287ca4cefd44834e448806dd6ef154ed695cd574e6838fb8b8fb42802c",
+    "source_path": "docs/investors/evidence/rwkv4/check_controls_live.py.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/check_controls_live.py.txt"
+  },
+  {
+    "file": "evidence/rwkv4/controls-live.log",
+    "sha256": "0c391b7430d28aa3b51b2cac59ed3a9bf8b5dda227a9869d7168f59191dabbcb",
+    "source_path": "docs/investors/evidence/rwkv4/controls-live.log",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/controls-live.log"
+  },
+  {
+    "file": "evidence/rwkv4/controls.log",
+    "sha256": "a060fceca7278d06d6872cf8c7c851ab6ffd86dc5fa4c5aab1d7de3abd35b405",
+    "source_path": "docs/investors/evidence/rwkv4/controls.log",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/controls.log"
+  },
+  {
+    "file": "evidence/rwkv4/diagnose_load.py.txt",
+    "sha256": "2fb8c62aeac73cfa662426dca9b1903af1871f76123fa6a92f420fef9d68a48c",
+    "source_path": "docs/investors/evidence/rwkv4/diagnose_load.py.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/diagnose_load.py.txt"
+  },
+  {
+    "file": "evidence/rwkv4/direct-load.json",
+    "sha256": "d4c895c76461ccd22e7cbf86019f8ed3061dc0c5a42c48eafa85637b3e0e9d7e",
+    "source_path": "docs/investors/evidence/rwkv4/direct-load.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/direct-load.json"
+  },
+  {
+    "file": "evidence/rwkv4/direct-load.log",
+    "sha256": "f792ef185a5f94f20efed8fc41554d64cd2cbc210e42b45b36ac821499a2bfef",
+    "source_path": "docs/investors/evidence/rwkv4/direct-load.log",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/direct-load.log"
+  },
+  {
+    "file": "evidence/rwkv4/Dockerfile",
+    "sha256": "d86d96a931e4d4b4f02c9499f3ce75cb899941d774e92a9598118ab402774a5a",
+    "source_path": "docs/investors/evidence/rwkv4/Dockerfile",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/Dockerfile"
+  },
+  {
+    "file": "evidence/rwkv4/download.py.txt",
+    "sha256": "60f82dc95ae579085d5ba498ece60751cc31b77338488f8d8ddfc6eff583e2eb",
+    "source_path": "docs/investors/evidence/rwkv4/download.py.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/download.py.txt"
+  },
+  {
+    "file": "evidence/rwkv4/engine-audit.json",
+    "sha256": "55d8bb3024e7c4afc340af55f7f6079401a43f77c86a35077324937a374e680f",
+    "source_path": "docs/investors/evidence/rwkv4/engine-audit.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/engine-audit.json"
+  },
+  {
+    "file": "evidence/rwkv4/export.zip",
+    "sha256": "48156a21abd69b104c9f49052acfbe5043e9251651fbc40bef85d6ebdf4c7182",
+    "source_path": "docs/investors/evidence/rwkv4/export.zip",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/export.zip"
+  },
+  {
+    "file": "evidence/rwkv4/image.json",
+    "sha256": "af979518e706ac3d890436abcbf307b51a2ea9d9640919107bbafd35efffb96b",
+    "source_path": "docs/investors/evidence/rwkv4/image.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/image.json"
+  },
+  {
+    "file": "evidence/rwkv4/investigation-start.json",
+    "sha256": "d2e5738275971c9b10590573210901257c2a7fe6d1ae9bd49085580b58449838",
+    "source_path": "docs/investors/evidence/rwkv4/investigation-start.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/investigation-start.json"
+  },
+  {
+    "file": "evidence/rwkv4/operations-after-extra-launch.jsonl",
+    "sha256": "7cc8e5ce1a2048066b0cf1b0e5eb56a2fa61424ee9ad9bd784cbf7ed0c8c2a36",
+    "source_path": "docs/investors/evidence/rwkv4/operations-after-extra-launch.jsonl",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/operations-after-extra-launch.jsonl"
+  },
+  {
+    "file": "evidence/rwkv4/preparation.json",
+    "sha256": "9b3e406d9893efeedc34449dc66faed6febcd402cf00f0e4c2fe8c20dd8148c4",
+    "source_path": "docs/investors/evidence/rwkv4/preparation.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/preparation.json"
+  },
+  {
+    "file": "evidence/rwkv4/requirements.in",
+    "sha256": "08fd85f0c41842b48181b703a93a93b049a7bbd9a723dd9c6d469afd5b93412d",
+    "source_path": "docs/investors/evidence/rwkv4/requirements.in",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/requirements.in"
+  },
+  {
+    "file": "evidence/rwkv4/requirements.lock",
+    "sha256": "b39f759c34f2a8247708080995b5140bc9be86e3f98cbd34938b414f4703a755",
+    "source_path": "docs/investors/evidence/rwkv4/requirements.lock",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/requirements.lock"
+  },
+  {
+    "file": "evidence/rwkv4/researcher_adapter.py.txt",
+    "sha256": "4d01f3a41ca2609a56d53672e4eb7f7ce6f52c8289db9796a15981f2f0ed927c",
+    "source_path": "docs/investors/evidence/rwkv4/researcher_adapter.py.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/researcher_adapter.py.txt"
+  },
+  {
+    "file": "evidence/rwkv4/result.json",
+    "sha256": "a35b8559b6f7c9f4460ee7a5891fc3f5c33f171bdff90a1d7e8696d9c9101877",
+    "source_path": "docs/investors/evidence/rwkv4/result.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/result.json"
+  },
+  {
+    "file": "evidence/rwkv4/run_trial.py.txt",
+    "sha256": "2e49a72f36539978aa3d976752c0bbe141111b7d98c30426521a1d985d2df7b7",
+    "source_path": "docs/investors/evidence/rwkv4/run_trial.py.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/run_trial.py.txt"
+  },
+  {
+    "file": "evidence/rwkv4/runtime-controls-not-run.json",
+    "sha256": "1e2fe11ef8ca78610e4aec49fabdec83468ff2dbc355d762395b1245c9a9c7d8",
+    "source_path": "docs/investors/evidence/rwkv4/runtime-controls-not-run.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/runtime-controls-not-run.json"
+  },
+  {
+    "file": "evidence/rwkv4/runtime-controls.json",
+    "sha256": "30daa691d7369351637e037e221246229c729f216b498726f7c2317c83b9b93a",
+    "source_path": "docs/investors/evidence/rwkv4/runtime-controls.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/runtime-controls.json"
+  },
+  {
+    "file": "evidence/rwkv4/rwkv-hf-config.json",
+    "sha256": "2bc1d10594c235cf3e6553a48d9d25a1ee2dfa8b21c8dc860a3eabf4cd9d40ff",
+    "source_path": "docs/investors/evidence/rwkv4/rwkv-hf-config.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/rwkv-hf-config.json"
+  },
+  {
+    "file": "evidence/rwkv4/rwkv-model-info.json",
+    "sha256": "13ff400d41ff923fc6cbe282d50c7cc15c850b4c1cabaf2a9bcb83f6a167f6b9",
+    "source_path": "docs/investors/evidence/rwkv4/rwkv-model-info.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/rwkv-model-info.json"
+  },
+  {
+    "file": "evidence/rwkv4/rwkv-original-card.md",
+    "sha256": "0818be66a9e9ba1ad36fe6adcd3d61e67f23d178b197360b88b31552a5b13d18",
+    "source_path": "docs/investors/evidence/rwkv4/rwkv-original-card.md",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/rwkv-original-card.md"
+  },
+  {
+    "file": "evidence/rwkv4/rwkv-original-info.json",
+    "sha256": "08288963c529a022f5e815f44e49a94df0282ab376dba006cc72addf3dec9b2c",
+    "source_path": "docs/investors/evidence/rwkv4/rwkv-original-info.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/rwkv-original-info.json"
+  },
+  {
+    "file": "evidence/rwkv4/suite.json",
+    "sha256": "9564cf10d191873556f726a1d8f99c6e87c354cbd45c1216cfc4028ae0afaa86",
+    "source_path": "docs/investors/evidence/rwkv4/suite.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/suite.json"
+  },
+  {
+    "file": "evidence/rwkv4/summary.json",
+    "sha256": "81198ca95e05be5c9da4ee91ecf540701d7fbf480f61cc2cdb5f259440ca23f0",
+    "source_path": "docs/investors/evidence/rwkv4/summary.json",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/summary.json"
+  },
+  {
+    "file": "evidence/rwkv4/transformers-LICENSE.txt",
+    "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+    "source_path": "docs/investors/evidence/rwkv4/transformers-LICENSE.txt",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/transformers-LICENSE.txt"
+  },
+  {
+    "file": "evidence/rwkv4/trial.log",
+    "sha256": "ff22c6546aba622de5ee84ec896d1aa4a638e77688477bed41bb484d700168e9",
+    "source_path": "docs/investors/evidence/rwkv4/trial.log",
+    "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/trial.log"
+  },
+  {
+    "file": "evidence/source-refresh/2026-12-05/modal.html.gz",
+    "sha256": "98894acc4776e817be829e422e0d7174923e755a8f2aebb98a6a82d5ba6c98b7",
+    "source_path": "docs/investors/evidence/source-refresh/2026-12-05/modal.html.gz",
+    "source_commit": "1cacabf991500667a761df0d0d8eb1685184dfaf",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/1cacabf991500667a761df0d0d8eb1685184dfaf/docs/investors/evidence/source-refresh/2026-12-05/modal.html.gz"
+  },
+  {
+    "file": "evidence/source-refresh/2026-12-05/neurips-population.html.gz",
+    "sha256": "e93bf8dbabba7f1c0ba771f78a183d2c4b51c7588e88dcb088a12f78c4b0ea45",
+    "source_path": "docs/investors/evidence/source-refresh/2026-12-05/neurips-population.html.gz",
+    "source_commit": "1cacabf991500667a761df0d0d8eb1685184dfaf",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/1cacabf991500667a761df0d0d8eb1685184dfaf/docs/investors/evidence/source-refresh/2026-12-05/neurips-population.html.gz"
+  },
+  {
+    "file": "evidence/source-refresh/2026-12-05/previous-source-records.json",
+    "sha256": "f78300f964f47a6142c7c2cf0e47059ddef2206eedaefe05c3f15c6506a35c38",
+    "source_path": "docs/investors/evidence/source-refresh/2026-12-05/previous-source-records.json",
+    "source_commit": "1cacabf991500667a761df0d0d8eb1685184dfaf",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/1cacabf991500667a761df0d0d8eb1685184dfaf/docs/investors/evidence/source-refresh/2026-12-05/previous-source-records.json"
+  },
+  {
+    "file": "evidence/source-refresh/2026-12-05/retrieval.json",
+    "sha256": "0a9942ce615fd8b0ad46700d02fb5df33d18ce8c99fd7103bbf4fcf1ba51dc0e",
+    "source_path": "docs/investors/evidence/source-refresh/2026-12-05/retrieval.json",
+    "source_commit": "1cacabf991500667a761df0d0d8eb1685184dfaf",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/1cacabf991500667a761df0d0d8eb1685184dfaf/docs/investors/evidence/source-refresh/2026-12-05/retrieval.json"
+  }
+]

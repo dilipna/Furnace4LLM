@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-05",
+  "scope": "Investor integration review; no new inference, publication or deployment",
+  "main_parent": "6568fa4ef7a5d4b9796b4e8d2552d4369326a1a5",
+  "checks": [
+    {
+      "command": "python docs/investors/check_evidence.py --online",
+      "stage": "before price refresh",
+      "exit_code": 1,
+      "output": "FAIL\nlive excerpt modal: live excerpt missing: Nvidia T4 $ 0.000164\n"
+    },
+    {
+      "command": "python docs/investors/check_evidence.py --online",
+      "stage": "after price refresh",
+      "exit_code": 0,
+      "output": "PASS: offline + live URL/excerpt checks\n"
+    },
+    {
+      "command": "python docs/investors/check_evidence.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python docs/investors/test_check_evidence.py",
+      "exit_code": 0,
+      "tests_passed": 11
+    },
+    {
+      "command": "python -m ruff check docs/investors",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ruff format --check docs/investors",
+      "exit_code": 0
+    },
+    {
+      "command": "pyright docs/investors/check_evidence.py docs/investors/test_check_evidence.py",
+      "exit_code": 0,
+      "errors": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "input_sha256": {
+    "check_evidence.py": "29d5aa54629167016f94c1e0ac18b9730ea4d08a0cf6751bc32d6c7025685a33",
+    "test_check_evidence.py": "61e3cd604c23b343446e4eb5ed332e4e023db2aaae1f4a1b179d73f323a2f174",
+    "claims.json": "e64aa3a8e042559d2254b0b70dd92e4af42a4ab7e382499e9185e8599d1c4e33",
+    "sources.json": "144d7d5d6e2eebe24c5e536506b10e87dffbd0bf3e52d63da73538a24f1d42b3",
+    "provenance.json": "c86ef979b78c7101442ccb9e42091969cc095730be14e75522034e6959d53241"
+  },
+  "limits": [
+    "Historical failures retained",
+    "No new model execution",
+    "Outside-user adapter qualification incomplete",
+    "Human observations and traction remain blank"
+  ],
+  "input_hash_format": "Git blob bytes; Python source LF normalization is semantically unchanged from the executed Windows working tree."
+}

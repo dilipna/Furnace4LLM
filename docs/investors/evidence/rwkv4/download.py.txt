@@ -1,0 +1,23 @@
+import hashlib,json,time,urllib.request
+from pathlib import Path
+from datetime import datetime,timezone
+root=Path(__file__).resolve().parent
+state=json.loads((root/'preparation.json').read_text())
+info=json.loads((root.parent/'upstream/rwkv-model-info.json').read_text())
+selected=['README.md','config.json','generation_config.json','pytorch_model.bin','special_tokens_map.json','tokenizer.json','tokenizer_config.json']
+for name in selected:
+ target=root/'model'/name
+ assert not target.exists()
+ row=next(x for x in info['siblings'] if x['rfilename']==name)
+ url=f"https://huggingface.co/RWKV/rwkv-4-169m-pile/resolve/{info['sha']}/{name}"
+ began=time.monotonic();h=hashlib.sha256()
+ with urllib.request.urlopen(url,timeout=120) as response,target.open('xb') as out:
+  while b:=response.read(1<<20):out.write(b);h.update(b)
+ assert target.stat().st_size==row['size']
+ expected=(row.get('lfs') or {}).get('sha256')
+ if expected:assert h.hexdigest()==expected
+ state['downloaded'].append({'file':name,'url':url,'bytes':target.stat().st_size,'sha256':h.hexdigest(),'matched_upstream_lfs_sha256':bool(expected),'seconds':round(time.monotonic()-began,2)})
+ (root/'preparation.json').write_text(json.dumps(state,indent=2))
+ print(name,target.stat().st_size,flush=True)
+state['download_completed_at']=datetime.now(timezone.utc).isoformat()
+(root/'preparation.json').write_text(json.dumps(state,indent=2))

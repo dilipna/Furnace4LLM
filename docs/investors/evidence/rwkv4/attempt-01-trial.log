@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-mdlm-proof\rwkv\run_trial.py", line 36, in <module>
+    project=api("POST","projects",json={"name":"Outside researcher RWKV-4 CPU trial","path":str(ROOT/"model")})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-mdlm-proof\rwkv\run_trial.py", line 24, in api
+    assert r.status_code==200,(method,path,r.status_code,r.text[:1000])
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('POST', 'projects', 201, '{"id":"2c89708ea86e47f1b2d475f4ef2607bd","name":"Outside researcher RWKV-4 CPU trial","path":"C:\\\\Users\\\\user\\\\Documents\\\\Codex\\\\2026-11-11\\\\audit-furnace-s-current-implementation-identify\\\\work\\\\Furnace-mdlm-proof\\\\rwkv\\\\model","assessment":{"schema_version":"furnace.starter/v1","mode":"local_static_assessment","execution_performed":false,"provisioning_performed":false,"inventory":{"regular_files":7,"skipped_links":0},"declared_metadata":{"declared_model_type":"rwkv","custom_code_declared":false},"file_evidence":{"configuration_file_present":true,"checkpoint_file_present":true,"python_source_present":false,"dependency_manifest_present":false,"test_files_present":false},"warnings":[],"capabilities":[{"area":"model_loading","status":"unverified","next_action":"Review the architecture, checkpoint format, license and loading code; supply a model-specific adapter."},{"area":"serving_and_harness","status":"unverified","next_action":"Define input/output examples, device requirements and a b')
