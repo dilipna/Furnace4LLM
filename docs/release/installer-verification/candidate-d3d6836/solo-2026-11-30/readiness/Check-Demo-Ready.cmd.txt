@@ -1,0 +1,6 @@
+@echo off
+setlocal
+"C:\Users\Dilip\Documents\Codex\2026-11-11\audit-furnace-s-current-implementation-identify\work\Furnace-demo-app-d3d6836\runtime\python.exe" -I "%~dp0check_ready.py"
+set "FURNACE_DEMO_CHECK_EXIT=%ERRORLEVEL%"
+pause
+exit /b %FURNACE_DEMO_CHECK_EXIT%

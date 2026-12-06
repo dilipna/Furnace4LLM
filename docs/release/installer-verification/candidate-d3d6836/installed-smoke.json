@@ -1,0 +1,49 @@
+{
+  "schema": "furnace-installed-smoke-v1",
+  "recorded_at": "2026-11-30T05:07:41.135437+00:00",
+  "build": {
+    "schema": "furnace-windows-installer-v1",
+    "version": "0.1.0",
+    "commit": "d3d683684e6c48be435c507be70efface5274523",
+    "built_at": "2026-11-29T21:07:36.306223+00:00",
+    "published": false,
+    "source_dirty": false,
+    "platform": "windows-x64",
+    "experience": "researcher-infrastructure-preview",
+    "python": "3.12.13",
+    "compiler": "Inno Setup 6.4.3",
+    "signed": false,
+    "wheel_sha256": {
+      "furnace_bench-0.1.0-py3-none-any.whl": "525ffc8f98db594f9b2309e73bbb7c8ebbfc9e0394216ef442d2907f8a7a7bef",
+      "furnace-0.1.0-py3-none-any.whl": "a5c73f90a2e18846ceb68e02101f6044ef93cdc893303d4329fe842d93578c83",
+      "furnace_api-0.1.0-py3-none-any.whl": "b2388654b89abe97030d7ae1a807b24fd5f8045e8c797ae58a376fbeb539aeec"
+    },
+    "reproducibility": "Repeatable pinned-input recipe; binary identity is not established (PE timestamps/signing)."
+  },
+  "checks": {
+    "project_notice_matches_source": true,
+    "installed_code_with_no_python_uv_git_on_path": true,
+    "researcher_cli_kit_export": true,
+    "researcher_home_opened": true,
+    "opened_studio_in_browser": true,
+    "preflight_read_only": true,
+    "guided_example_saved": true,
+    "kit_export": true,
+    "kit_export_through_ui": true,
+    "researcher_kit_round_trip": true,
+    "researcher_project_handoff": true,
+    "no_implicit_model_execution": true,
+    "no_browser_errors": true,
+    "quit_and_lease_released": true
+  },
+  "model_inference": false,
+  "clean_profile": false,
+  "installed_module": "runtime\\Lib\\site-packages\\furnace_api\\desktop.py",
+  "preflight": {
+    "status": "unavailable",
+    "code": "docker_unavailable"
+  },
+  "browser_errors": [],
+  "completed": true,
+  "result": "passed"
+}

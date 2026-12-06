@@ -1,0 +1,52 @@
+"""Intentional, fail-closed crash of this machine's dedicated Furnace demo only."""
+import json
+import subprocess
+from pathlib import Path
+
+
+def checked(command, run=subprocess.run):
+    r = run(command, capture_output=True, text=True, timeout=15)
+    if r.returncode != 0:
+        raise RuntimeError("Docker inspection failed; nothing was killed")
+    return r.stdout
+
+
+def crash(identity, run=subprocess.run):
+    scope = identity["workspace_scope"]
+    project = identity["project_id"]
+    ids = checked(["docker", "ps", "--filter", f"label=furnace.managed.workspace={scope}", "--filter", f"label=furnace.managed.project={project}", "--filter", "label=furnace.managed.role=model", "--format", "{{.ID}}"], run).split()
+    if len(ids) != 1:
+        raise RuntimeError("Expected exactly one running demo model; nothing was killed")
+    rows = json.loads(checked(["docker", "inspect", ids[0]], run))
+    if len(rows) != 1:
+        raise RuntimeError("Ambiguous inspection; nothing was killed")
+    item = rows[0]
+    labels = item["Config"]["Labels"]
+    expected = {"furnace.managed.workspace": scope, "furnace.managed.project": project, "furnace.managed.role": "model"}
+    if any(labels.get(k) != v for k, v in expected.items()) or not item["State"]["Running"]:
+        raise RuntimeError("Demo ownership/running-state mismatch; nothing was killed")
+    if not item["Name"].startswith("/furnace-model-"):
+        raise RuntimeError("Unexpected model name; nothing was killed")
+    # Inspect and kill the full immutable container ID, never a reusable name.
+    checked(["docker", "kill", item["Id"]], run)
+    return item["Id"]
+
+
+def main():
+    identity = json.loads(Path(__file__).with_name("demo-identity.json").read_text())
+    print("This intentionally terminates ONLY the dedicated demo model.")
+    print("Keep this window ready. In Studio, click Run endpoint cases.")
+    print("While Studio shows Running, type CRASH here and press Enter.")
+    if input("> ").strip() != "CRASH":
+        print("Cancelled; nothing was killed.")
+        return
+    print("Docker confirmed termination:", crash(identity))
+    print("Now inspect Studio. Only an interrupted run proves a mid-evaluation crash.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as error:
+        print("Stopped:", type(error).__name__, str(error))
+        raise SystemExit(1)

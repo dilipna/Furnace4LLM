@@ -1,0 +1,7 @@
+*.json -text whitespace=cr-at-eol
+*.log -text whitespace=cr-at-eol
+*.txt -text whitespace=cr-at-eol
+*.png binary
+*.pdf binary
+*.zip binary
+.gitattributes -text

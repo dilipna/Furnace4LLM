@@ -1,0 +1,13 @@
+{
+  "bytes": 33561383,
+  "artifact_id": 15330195354,
+  "schema": "furnace-private-frozen-candidate-v1",
+  "installer_file": "Furnace-0.1.0-d3d683684e6c-windows-x64.exe",
+  "published": false,
+  "installer_sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+  "acceptance_at_freeze": "Not yet executed; new records must refer to these bytes",
+  "workflow_run": 46310279776,
+  "signed": false,
+  "source_commit": "d3d683684e6c48be435c507be70efface5274523",
+  "publication_authorized": false
+}

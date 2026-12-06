@@ -13,11 +13,15 @@ from furnace_bench.schema import AdapterName, BenchPlan, BenchTarget, LengthMode
 class VLLMAdapter(Adapter):
     name = "vllm"
     supports_ignore_eos = True
+    # This report targets one engine. Multiple series are unavailable, not a sum
+    # of cache percentages or an implied replica-aware measurement.
+    sum_metric_labels = False
     # Names verified against vLLM 0.30 /metrics; older names kept as fallbacks.
     metric_map = {
         "running": ["vllm:num_requests_running"],
         "waiting": ["vllm:num_requests_waiting"],
         "kv_cache_usage": ["vllm:kv_cache_usage_perc", "vllm:gpu_cache_usage_perc"],
+        "preemptions": ["vllm:num_preemptions_total", "vllm:num_preemptions"],
         "prefix_cache_queries": [
             "vllm:prefix_cache_queries_total",
             "vllm:prefix_cache_queries",

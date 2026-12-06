@@ -1,0 +1,32 @@
+# An example experiment, not evidence that overload occurs at any listed level.
+# Connects to an already running, dedicated, single-engine vLLM server.
+target:
+  adapter: vllm
+  base_url: http://127.0.0.1:8100/v1
+  metrics_url: http://127.0.0.1:8100/metrics
+  model: lab
+  # api_key_env: FURNACE_BENCH_API_KEY  # variable name only; never save the key here
+  # Add actual inspected engine flags/image digest here before a real campaign.
+  server_flags: {}
+
+workload:
+  name: synthetic-gpu-pressure-baseline
+  source: synthetic
+  synthetic: true
+  input_tokens: {p50: 512, mean: 512}
+  output_tokens: {p50: 128, mean: 128}
+
+plan:
+  arrival: closed_loop
+  concurrency_levels: [1, 2, 4, 8, 16]
+  requests_per_level: 100
+  warmup_requests: 8
+  repeats: 3
+  cooldown_s: 2
+  length_mode: fixed
+  seed: 1234
+  ttft_timeout_s: 30
+  total_timeout_s: 120
+  telemetry_interval_s: 0.25
+  # Choose your SLO before running. Empty means no capacity bound is inferred.
+  slo: {}

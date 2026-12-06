@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.780 --> 00:00:03.500
+Actual installed Studio inspected synthetic project metadata; no model code or weights were loaded.
+
+00:00:03.500 --> 00:00:09.270
+The free starter kit was actually downloaded. Inspection is not model inference or compatibility verification.
+
+00:00:09.270 --> 00:00:13.160
+Pinned Qwen CPU recipe selected. Downloads and execution require explicit consent.
+
+00:00:13.160 --> 00:00:25.120
+Preparation completed against cached assets; weights were verified. This is not model inference.
+
+00:00:25.120 --> 00:00:27.610
+The model server is ready. The suite was loaded before Start because cases are configuration-bound.
+
+00:00:27.610 --> 00:00:32.020
+This is an actual Qwen response from the installed application, not the fixture.
+
+00:00:32.020 --> 00:00:36.030
+The displayed rule results are actual. Failed answers are retained; rule agreement is not semantic quality.
+
+00:00:36.030 --> 00:00:38.830
+Health, metrics and logs are actual observations of this running local server.
+
+00:00:38.830 --> 00:00:54.440
+Deliberately killed only this model container during evaluation. The interrupted attempt stays in history.
+
+00:00:54.440 --> 00:00:56.950
+Explicit restart and a new completed batch. Actual comparison: 12 of 12 outputs identical. Identity is not correctness.
+
+00:00:56.950 --> 00:01:00.780
+Exported the kit with actual completed and interrupted evaluation evidence.
+
+00:01:00.780 --> 00:01:03.780
+The managed model was explicitly stopped. Closing the browser alone is not shutdown.

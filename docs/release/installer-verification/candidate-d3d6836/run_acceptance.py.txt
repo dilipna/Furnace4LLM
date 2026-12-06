@@ -1,0 +1,73 @@
+from __future__ import annotations
+import hashlib,json,os,signal,socket,subprocess,sys,time
+from datetime import datetime,timezone
+from pathlib import Path
+
+EVIDENCE=Path(__file__).resolve().parent
+ROOT=EVIDENCE.parents[1]
+APP=ROOT.parent/"Furnace-dec4-installed-d3d6836"
+PYTHON=APP/"runtime/python.exe"
+SOURCE="d3d683684e6c48be435c507be70efface5274523"
+meta=json.loads((EVIDENCE/"installer.json").read_text(encoding="utf-8-sig"))
+BINARY=ROOT/"dist/ci-frozen-d3d6836/dist/windows"/meta["file"]
+assert meta["commit"]==SOURCE and hashlib.sha256(BINARY.read_bytes()).hexdigest()==meta["sha256"]
+assert json.loads((APP/"build.json").read_text())["commit"]==SOURCE
+suite=APP/"runtime/Lib/site-packages/furnace_api/everyday_suite.json"
+assert len(json.loads(suite.read_text(encoding="utf-8"))["cases"])==42
+(EVIDENCE/"suite.json").write_bytes(suite.read_bytes())
+index={"schema":"furnace-installed-acceptance-inputs-v1","studio_install":"install.json","document_install":"install.json","smoke":"installed-smoke.json","qwen":"qwen-cpu.json","granite":"granite-cpu.json","document_suite":"everyday-cpu.json","document_ui":"browser/record.json","suite":"suite.json"}
+(EVIDENCE/"inputs.json").write_text(json.dumps(index,indent=2)+"\n",encoding="utf-8")
+state={"schema":"furnace-private-acceptance-execution-v1","source_commit":SOURCE,"installer_sha256":meta["sha256"],"phases":[],"status":"running","human_acceptance":False,"publication_authorized":False}
+
+def save():
+ (EVIDENCE/"execution-status.json").write_text(json.dumps(state,indent=2)+"\n",encoding="utf-8")
+
+def port():
+ with socket.socket() as s:
+  s.bind(("127.0.0.1",0))
+  return str(s.getsockname()[1])
+
+def run(name,args,result_path=None,timeout=3600):
+ entry={"phase":name,"started_at":datetime.now(timezone.utc).isoformat(),"status":"running"}
+ state["phases"].append(entry);save()
+ log=EVIDENCE/(name+".log")
+ assert not log.exists(),"Existing phase log must be retained"
+ if result_path is not None: assert not (EVIDENCE/result_path).exists(),"Existing measured record must be retained"
+ print("Starting "+name,flush=True)
+ began=time.monotonic()
+ with log.open("x",encoding="utf-8") as out:
+  process=subprocess.Popen(args,cwd=ROOT,env={**os.environ,"PYTHONIOENCODING":"utf-8"},stdout=out,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,"CREATE_NEW_PROCESS_GROUP",0))
+  try:
+   code=process.wait(timeout=timeout)
+  except BaseException:
+   if process.poll() is None:
+    try:
+     process.send_signal(signal.CTRL_BREAK_EVENT if os.name=="nt" else signal.SIGINT)
+     process.wait(timeout=120)
+    except BaseException:
+     process.kill();process.wait(timeout=30)
+   entry["status"]="aborted";save();raise
+ entry.update(exit_code=code,seconds=round(time.monotonic()-began,2),status="completed" if code==0 else "failed")
+ save();print(name+" exited "+str(code),flush=True)
+ if code!=0: raise RuntimeError("Acceptance phase failed: "+name+"; inspect retained log/record")
+ if result_path:
+  record=json.loads((EVIDENCE/result_path).read_text(encoding="utf-8-sig"))
+  if record.get("error"): raise RuntimeError("Retained record contains an error: "+name)
+ return entry
+
+try:
+ run("installed-smoke",[sys.executable,"scripts/smoke_installed.py","--app",str(APP),"--out",str(EVIDENCE/"installed-smoke.json"),"--screenshots",str(EVIDENCE/"smoke-screenshots")],"installed-smoke.json",600)
+ for name,model in [("qwen","qwen2.5-0.5b-instruct-q8_0"),("granite","granite-4.0-h-350m-q8_0")]:
+  run(name+"-cpu",[str(PYTHON),"-I","scripts/validate_managed_model.py","--installed-build",str(APP),"--model",model,"--accelerator","cpu","--port",port(),"--out",str(EVIDENCE/(name+"-cpu.json"))],name+"-cpu.json")
+ run("everyday-cpu",[str(PYTHON),"-I","scripts/validate_everyday.py","--installed-build",str(APP),"--model","qwen2.5-1.5b-instruct-q4_k_m","--accelerator","cpu","--out",str(EVIDENCE/"everyday-cpu.json")],"everyday-cpu.json",7200)
+ run("document-browser",[sys.executable,"scripts/accept_installed_documents.py","--app",str(APP),"--installer",str(BINARY),"--expected-sha256",meta["sha256"],"--out",str(EVIDENCE/"browser")],"browser/record.json",1800)
+ run("installed-notices",[str(PYTHON),"-I","scripts/inventory_installed_notices.py","--app",str(APP),"--metadata",str(ROOT/"dist/ci-frozen-d3d6836/dist/windows/installer.json"),"--out",str(EVIDENCE/"notices")],"notices/inventory.json",300)
+ run("record-consistency",[sys.executable,"scripts/check_installed_acceptance.py","--metadata",str(EVIDENCE/"installer.json"),"--installer",str(BINARY),"--records",str(EVIDENCE/"inputs.json"),"--expected-commit",SOURCE],timeout=300)
+ check=json.loads((EVIDENCE/"record-consistency.log").read_text(encoding="utf-8"))
+ assert check["status"]=="machine_evidence_consistent" and check["publication_authorized"] is False
+ state["status"]="machine_evidence_consistent"
+except BaseException as error:
+ state["status"]="stopped_after_failure";state["error_type"]=type(error).__name__;save();raise
+finally:
+ save()
+print("All exact-byte machine acceptance phases completed; human/publication gates remain separate",flush=True)
