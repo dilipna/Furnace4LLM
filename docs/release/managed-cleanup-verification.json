@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-05",
+  "scope": "Managed Studio cleanup-state regression; deterministic adapter and real loopback HTTP, no model inference",
+  "before": {
+    "source_commit": "2cd169374ba2bf00296fa6e22c77c998de6e4e72",
+    "command": "python -m pytest apps/api/tests/test_studio_managed.py -q -k failed_launch_cleanup",
+    "failed": 4,
+    "observed_assertion": "assert 'failed' == 'unknown'",
+    "surviving_listener_http_status": 200
+  },
+  "after": {
+    "command": "python -m pytest apps/api/tests/test_studio_managed.py -q -k failed_launch_cleanup",
+    "passed": 4,
+    "failed": 0,
+    "errors": 0,
+    "checks": [
+      "Owned resource and real listener survive injected removal failure",
+      "Saved cleanup uncertainty and original failure retained",
+      "Operations and kit export preserve both errors; exported key absent",
+      "Configuration, Prepare, Start and evaluation refused; no additional launch",
+      "Repeated failed Stop stays unknown; confirmed Stop removes resource and key"
+    ]
+  },
+  "other_local_checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "pyright_with_explicit_development_interpreter": "0 errors",
+    "import_contracts": "2 kept, 0 broken",
+    "studio_state_js_tests": "21 passed"
+  },
+  "local_full_suite": {
+    "platform": "Windows",
+    "status": "incomplete; not a passing full-suite result",
+    "test_process_exit_code": 4294967295,
+    "observed": "Docker Linux-engine named pipe disappeared during the run; pytest errors and failures appeared. The owned pytest process was stopped; the exact causes of individual test failures were not established.",
+    "docker_query_error": "open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+    "temporary_postgres_removed": true,
+    "later_read_only_check": "No containers or networks labelled furnace.managed.workspace and no temporary database container remained. All seven original running container IDs were present again.",
+    "end_snapshot_running_set_unchanged": false,
+    "root_cause_of_host_interruption": "unknown",
+    "docker_settings_changed": false
+  },
+  "limits": [
+    "Full Linux verification belongs to fresh hosted Ubuntu CI",
+    "No deliberate real Docker outage or new model/GPU inference",
+    "RWKV model qualification remains mixed",
+    "Frozen published installer unchanged"
+  ],
+  "source_sha256_lf": {
+    "apps\\api\\furnace_api\\studio_managed.py": "0cb5ba9276aa296fc5c276c1dca44551c1afc36468398979228408c8f4f5aabf",
+    "apps\\api\\tests\\test_studio_managed.py": "2b1375d31f63ceb56ece782c6002bd07eff053077a2e7876bd38eaa3dcd0ed3b"
+  }
+}
