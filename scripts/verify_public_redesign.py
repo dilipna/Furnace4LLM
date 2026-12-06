@@ -134,11 +134,13 @@ with sync_playwright() as p:
     assert {"kit", "observe", "export", "stop"}.issubset(
         {event["stage"] for event in record["events"]}
     )
-    release_metadata = page.request.get(base + "/downloads/installer.json")
-    if release_metadata.ok and release_metadata.json().get("published"):
-        selected = release_metadata.json()
-        assert record["source_commit"] == selected["commit"]
-        assert record["installer_sha256"] == selected["sha256"]
+    # Genuine historical footage must keep its own identity when a new installer
+    # is released. Check the visible boundary rather than relabeling the recording.
+    page.get_by_text("Transcript and recording details", exact=True).click()
+    expect(page.get_by_test_id("recording-source")).to_have_text(record["source_commit"][:7])
+    expect(page.locator(".film-details")).to_contain_text(
+        "It documents that recorded build, not acceptance of a newer download."
+    )
     video_bytes = page.request.get(base + record["video"]).body()
     assert hashlib.sha256(video_bytes).hexdigest() == record["sha256"]
     assert len(video_bytes) == record["bytes"]
