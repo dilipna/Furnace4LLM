@@ -1,0 +1,40 @@
+import json
+import subprocess
+import unittest
+from crash_demo import crash
+
+
+class Safety(unittest.TestCase):
+    def attempt(self, ids="abc", labels=None, running=True, fail=False):
+        calls = []
+        identity = {"workspace_scope": "demo-scope", "project_id": "demo-project"}
+        expected = {"furnace.managed.workspace": "demo-scope", "furnace.managed.project": "demo-project", "furnace.managed.role": "model"}
+        def run(command, **kwargs):
+            calls.append(command)
+            if fail:
+                return subprocess.CompletedProcess(command, 1, "", "daemon unavailable")
+            if command[1] == "ps":
+                out = ids
+            elif command[1] == "inspect":
+                out = json.dumps([{"Id": "full-immutable-id", "Name": "/furnace-model-demo", "State": {"Running": running}, "Config": {"Labels": expected if labels is None else labels}}])
+            else:
+                out = "full-immutable-id"
+            return subprocess.CompletedProcess(command, 0, out, "")
+        try:
+            result = crash(identity, run)
+        except RuntimeError:
+            self.assertFalse(any(c[1] == "kill" for c in calls))
+            return False
+        self.assertEqual(result, "full-immutable-id")
+        self.assertEqual(calls[-1], ["docker", "kill", "full-immutable-id"])
+        return True
+
+    def test_exact_owned_model(self): self.assertTrue(self.attempt())
+    def test_no_running_model(self): self.assertFalse(self.attempt(ids=""))
+    def test_multiple_models(self): self.assertFalse(self.attempt(ids="abc def"))
+    def test_wrong_owner(self): self.assertFalse(self.attempt(labels={}))
+    def test_stopped_container(self): self.assertFalse(self.attempt(running=False))
+    def test_daemon_error(self): self.assertFalse(self.attempt(fail=True))
+
+
+if __name__ == "__main__": unittest.main()

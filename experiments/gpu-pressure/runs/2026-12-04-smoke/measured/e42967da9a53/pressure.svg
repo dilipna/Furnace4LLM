@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1080" role="img" aria-labelledby="title desc">
+<title id="title">Single-server pressure: e42967da9a53</title>
+<desc id="desc">Each line is one repeat. Axes are independent. Missing measurements are gaps. No GPU-memory cause is inferred.</desc>
+<rect width="1000" height="1080" fill="white"/>
+<g font-family="sans-serif" font-size="12" fill="#222">
+<text x="25" y="25" font-size="18">Single-server pressure — observed measurements</text>
+<text x="25" y="47">Each line is a repeat; missing values are gaps. This chart does not establish a memory bottleneck.</text>
+<text x="25" y="66">Model: lab; Real Qwen GPU telemetry smoke; no overload claim; workload: gpu-pressure-smoke-512x32 (synthetic)</text>
+<g aria-label="Successful requests/s">
+<text x="60" y="83">Successful requests/s</text>
+<path d="M 60 95 v 145 h 385" fill="none" stroke="#777"/>
+<text x="55" y="99" text-anchor="end">9.93</text>
+<text x="55" y="240" text-anchor="end">0</text>
+<text x="84.06" y="258" text-anchor="middle">1</text>
+<text x="156.25" y="258" text-anchor="middle">4</text>
+<text x="445.00" y="258" text-anchor="middle">16</text>
+<text x="60" y="278">Concurrency</text>
+<circle cx="84.06" cy="217.38" r="3" fill="#0072b2"><title>repeat 0, level 1: 1.548</title></circle>
+<circle cx="156.25" cy="180.76" r="3" fill="#0072b2"><title>repeat 0, level 4: 4.055</title></circle>
+<circle cx="445.00" cy="95.00" r="3" fill="#0072b2"><title>repeat 0, level 16: 9.925</title></circle>
+<polyline points="84.06,217.38 156.25,180.76 445.00,95.00" stroke="#0072b2" fill="none" stroke-width="2"/>
+<circle cx="84.06" cy="217.94" r="3" fill="#d55e00"><title>repeat 1, level 1: 1.51</title></circle>
+<circle cx="156.25" cy="175.30" r="3" fill="#d55e00"><title>repeat 1, level 4: 4.429</title></circle>
+<circle cx="445.00" cy="96.97" r="3" fill="#d55e00"><title>repeat 1, level 16: 9.79</title></circle>
+<polyline points="84.06,217.94 156.25,175.30 445.00,96.97" stroke="#d55e00" fill="none" stroke-width="2"/>
+</g>
+<g aria-label="Output tokens/s">
+<text x="555" y="83">Output tokens/s</text>
+<path d="M 555 95 v 145 h 385" fill="none" stroke="#777"/>
+<text x="550" y="99" text-anchor="end">318</text>
+<text x="550" y="240" text-anchor="end">0</text>
+<text x="579.06" y="258" text-anchor="middle">1</text>
+<text x="651.25" y="258" text-anchor="middle">4</text>
+<text x="940.00" y="258" text-anchor="middle">16</text>
+<text x="555" y="278">Concurrency</text>
+<circle cx="579.06" cy="217.38" r="3" fill="#0072b2"><title>repeat 0, level 1: 49.54</title></circle>
+<circle cx="651.25" cy="180.76" r="3" fill="#0072b2"><title>repeat 0, level 4: 129.7</title></circle>
+<circle cx="940.00" cy="95.00" r="3" fill="#0072b2"><title>repeat 0, level 16: 317.6</title></circle>
+<polyline points="579.06,217.38 651.25,180.76 940.00,95.00" stroke="#0072b2" fill="none" stroke-width="2"/>
+<circle cx="579.06" cy="217.94" r="3" fill="#d55e00"><title>repeat 1, level 1: 48.31</title></circle>
+<circle cx="651.25" cy="175.30" r="3" fill="#d55e00"><title>repeat 1, level 4: 141.7</title></circle>
+<circle cx="940.00" cy="96.97" r="3" fill="#d55e00"><title>repeat 1, level 16: 313.3</title></circle>
+<polyline points="579.06,217.94 651.25,175.30 940.00,96.97" stroke="#d55e00" fill="none" stroke-width="2"/>
+</g>
+<g aria-label="TTFT p95 (ms; successful requests)">
+<text x="60" y="323">TTFT p95 (ms; successful requests)</text>
+<path d="M 60 335 v 145 h 385" fill="none" stroke="#777"/>
+<text x="55" y="339" text-anchor="end">1.05e+03</text>
+<text x="55" y="480" text-anchor="end">0</text>
+<text x="84.06" y="498" text-anchor="middle">1</text>
+<text x="156.25" y="498" text-anchor="middle">4</text>
+<text x="445.00" y="498" text-anchor="middle">16</text>
+<text x="60" y="518">Concurrency</text>
+<circle cx="84.06" cy="463.20" r="3" fill="#0072b2"><title>repeat 0, level 1: 121.3</title></circle>
+<circle cx="156.25" cy="433.17" r="3" fill="#0072b2"><title>repeat 0, level 4: 338.2</title></circle>
+<circle cx="445.00" cy="335.78" r="3" fill="#0072b2"><title>repeat 0, level 16: 1042</title></circle>
+<polyline points="84.06,463.20 156.25,433.17 445.00,335.78" stroke="#0072b2" fill="none" stroke-width="2"/>
+<circle cx="84.06" cy="463.27" r="3" fill="#d55e00"><title>repeat 1, level 1: 120.9</title></circle>
+<circle cx="156.25" cy="432.81" r="3" fill="#d55e00"><title>repeat 1, level 4: 340.8</title></circle>
+<circle cx="445.00" cy="335.00" r="3" fill="#d55e00"><title>repeat 1, level 16: 1047</title></circle>
+<polyline points="84.06,463.27 156.25,432.81 445.00,335.00" stroke="#d55e00" fill="none" stroke-width="2"/>
+</g>
+<g aria-label="End-to-end p95 (ms; successful requests)">
+<text x="555" y="323">End-to-end p95 (ms; successful requests)</text>
+<path d="M 555 335 v 145 h 385" fill="none" stroke="#777"/>
+<text x="550" y="339" text-anchor="end">1.63e+03</text>
+<text x="550" y="480" text-anchor="end">0</text>
+<text x="579.06" y="498" text-anchor="middle">1</text>
+<text x="651.25" y="498" text-anchor="middle">4</text>
+<text x="940.00" y="498" text-anchor="middle">16</text>
+<text x="555" y="518">Concurrency</text>
+<circle cx="579.06" cy="415.81" r="3" fill="#0072b2"><title>repeat 0, level 1: 721.9</title></circle>
+<circle cx="651.25" cy="389.45" r="3" fill="#0072b2"><title>repeat 0, level 4: 1018</title></circle>
+<circle cx="940.00" cy="336.91" r="3" fill="#0072b2"><title>repeat 0, level 16: 1609</title></circle>
+<polyline points="579.06,415.81 651.25,389.45 940.00,336.91" stroke="#0072b2" fill="none" stroke-width="2"/>
+<circle cx="579.06" cy="412.80" r="3" fill="#d55e00"><title>repeat 1, level 1: 755.7</title></circle>
+<circle cx="651.25" cy="399.03" r="3" fill="#d55e00"><title>repeat 1, level 4: 910.6</title></circle>
+<circle cx="940.00" cy="335.00" r="3" fill="#d55e00"><title>repeat 1, level 16: 1631</title></circle>
+<polyline points="579.06,412.80 651.25,399.03 940.00,335.00" stroke="#d55e00" fill="none" stroke-width="2"/>
+</g>
+<g aria-label="Occupied KV cache max (fraction)">
+<text x="60" y="563">Occupied KV cache max (fraction)</text>
+<path d="M 60 575 v 145 h 385" fill="none" stroke="#777"/>
+<text x="55" y="579" text-anchor="end">0.0657</text>
+<text x="55" y="720" text-anchor="end">0</text>
+<text x="84.06" y="738" text-anchor="middle">1</text>
+<text x="156.25" y="738" text-anchor="middle">4</text>
+<text x="445.00" y="738" text-anchor="middle">16</text>
+<text x="60" y="758">Concurrency</text>
+<circle cx="84.06" cy="710.94" r="3" fill="#0072b2"><title>repeat 0, level 1: 0.004104</title></circle>
+<circle cx="156.25" cy="683.75" r="3" fill="#0072b2"><title>repeat 0, level 4: 0.01642</title></circle>
+<circle cx="445.00" cy="575.00" r="3" fill="#0072b2"><title>repeat 0, level 16: 0.06567</title></circle>
+<polyline points="84.06,710.94 156.25,683.75 445.00,575.00" stroke="#0072b2" fill="none" stroke-width="2"/>
+<circle cx="84.06" cy="710.94" r="3" fill="#d55e00"><title>repeat 1, level 1: 0.004104</title></circle>
+<circle cx="156.25" cy="683.75" r="3" fill="#d55e00"><title>repeat 1, level 4: 0.01642</title></circle>
+<circle cx="445.00" cy="575.00" r="3" fill="#d55e00"><title>repeat 1, level 16: 0.06567</title></circle>
+<polyline points="84.06,710.94 156.25,683.75 445.00,575.00" stroke="#d55e00" fill="none" stroke-width="2"/>
+</g>
+<g aria-label="GPU used max (MiB; benchmark host)">
+<text x="555" y="563">GPU used max (MiB; benchmark host)</text>
+<path d="M 555 575 v 145 h 385" fill="none" stroke="#777"/>
+<text x="550" y="579" text-anchor="end">3.24e+03</text>
+<text x="550" y="720" text-anchor="end">0</text>
+<text x="579.06" y="738" text-anchor="middle">1</text>
+<text x="651.25" y="738" text-anchor="middle">4</text>
+<text x="940.00" y="738" text-anchor="middle">16</text>
+<text x="555" y="758">Concurrency</text>
+<circle cx="579.06" cy="581.26" r="3" fill="#0072b2"><title>repeat 0, level 1: 3100</title></circle>
+<circle cx="651.25" cy="580.10" r="3" fill="#0072b2"><title>repeat 0, level 4: 3126</title></circle>
+<circle cx="940.00" cy="575.00" r="3" fill="#0072b2"><title>repeat 0, level 16: 3240</title></circle>
+<polyline points="579.06,581.26 651.25,580.10 940.00,575.00" stroke="#0072b2" fill="none" stroke-width="2"/>
+<circle cx="579.06" cy="575.39" r="3" fill="#d55e00"><title>repeat 1, level 1: 3231</title></circle>
+<circle cx="651.25" cy="575.41" r="3" fill="#d55e00"><title>repeat 1, level 4: 3230</title></circle>
+<circle cx="940.00" cy="575.41" r="3" fill="#d55e00"><title>repeat 1, level 16: 3230</title></circle>
+<polyline points="579.06,575.39 651.25,575.41 940.00,575.41" stroke="#d55e00" fill="none" stroke-width="2"/>
+</g>
+<g aria-label="Sampled preemption events">
+<text x="60" y="803">Sampled preemption events</text>
+<path d="M 60 815 v 145 h 385" fill="none" stroke="#777"/>
+<text x="55" y="819" text-anchor="end">1</text>
+<text x="55" y="960" text-anchor="end">0</text>
+<text x="84.06" y="978" text-anchor="middle">1</text>
+<text x="156.25" y="978" text-anchor="middle">4</text>
+<text x="445.00" y="978" text-anchor="middle">16</text>
+<text x="60" y="998">Concurrency</text>
+<circle cx="84.06" cy="960.00" r="3" fill="#0072b2"><title>repeat 0, level 1: 0</title></circle>
+<circle cx="156.25" cy="960.00" r="3" fill="#0072b2"><title>repeat 0, level 4: 0</title></circle>
+<circle cx="445.00" cy="960.00" r="3" fill="#0072b2"><title>repeat 0, level 16: 0</title></circle>
+<polyline points="84.06,960.00 156.25,960.00 445.00,960.00" stroke="#0072b2" fill="none" stroke-width="2"/>
+<circle cx="84.06" cy="960.00" r="3" fill="#d55e00"><title>repeat 1, level 1: 0</title></circle>
+<circle cx="156.25" cy="960.00" r="3" fill="#d55e00"><title>repeat 1, level 4: 0</title></circle>
+<circle cx="445.00" cy="960.00" r="3" fill="#d55e00"><title>repeat 1, level 16: 0</title></circle>
+<polyline points="84.06,960.00 156.25,960.00 445.00,960.00" stroke="#d55e00" fill="none" stroke-width="2"/>
+</g>
+<g aria-label="Failed requests (fraction)">
+<text x="555" y="803">Failed requests (fraction)</text>
+<path d="M 555 815 v 145 h 385" fill="none" stroke="#777"/>
+<text x="550" y="819" text-anchor="end">1</text>
+<text x="550" y="960" text-anchor="end">0</text>
+<text x="579.06" y="978" text-anchor="middle">1</text>
+<text x="651.25" y="978" text-anchor="middle">4</text>
+<text x="940.00" y="978" text-anchor="middle">16</text>
+<text x="555" y="998">Concurrency</text>
+<circle cx="579.06" cy="960.00" r="3" fill="#0072b2"><title>repeat 0, level 1: 0</title></circle>
+<circle cx="651.25" cy="960.00" r="3" fill="#0072b2"><title>repeat 0, level 4: 0</title></circle>
+<circle cx="940.00" cy="960.00" r="3" fill="#0072b2"><title>repeat 0, level 16: 0</title></circle>
+<polyline points="579.06,960.00 651.25,960.00 940.00,960.00" stroke="#0072b2" fill="none" stroke-width="2"/>
+<circle cx="579.06" cy="960.00" r="3" fill="#d55e00"><title>repeat 1, level 1: 0</title></circle>
+<circle cx="651.25" cy="960.00" r="3" fill="#d55e00"><title>repeat 1, level 4: 0</title></circle>
+<circle cx="940.00" cy="960.00" r="3" fill="#d55e00"><title>repeat 1, level 16: 0</title></circle>
+<polyline points="579.06,960.00 651.25,960.00 940.00,960.00" stroke="#d55e00" fill="none" stroke-width="2"/>
+</g>
+<path d="M 25 1040 h 25" stroke="#0072b2" stroke-width="2"/>
+<text x="57" y="1044">Repeat 0</text>
+<path d="M 205 1040 h 25" stroke="#d55e00" stroke-width="2"/>
+<text x="237" y="1044">Repeat 1</text>
+<text x="25" y="1068">Hover a point for its repeat, level and value. Axes are independent; gauge peaks may occur between samples.</text>
+</g></svg>

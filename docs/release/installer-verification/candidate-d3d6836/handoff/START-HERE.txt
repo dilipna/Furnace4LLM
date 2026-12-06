@@ -1,0 +1,62 @@
+FURNACE — PRIVATE LOCAL MVP HANDOFF (NOT A PUBLIC RELEASE)
+
+Furnace helps researchers connect a supported model to local serving, isolation,
+evaluations, logs and recovery. The free infrastructure kit and Studio are available
+in this prototype. The $20/month operated service is Coming later, not an active service.
+Documents is an example workload. No cloud model is provided.
+
+BEFORE INSTALLING
+Use a test Windows x64 computer/account and non-sensitive folders/documents.
+This unsigned prototype has not been accepted on an independent consumer account.
+Do not bypass security warnings on our behalf; report what Windows shows.
+Check the installer using PowerShell:
+Get-FileHash .\Furnace-0.1.0-d3d683684e6c-windows-x64.exe -Algorithm SHA256
+Expected: cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2
+A hash checks matching bytes, not publisher trust. No source tools are required for
+this installed app. Linux Docker Desktop is required for fixture and model execution;
+inspection/export alone does not run a model. Start Docker yourself; do not change
+Docker settings just for this test. Agree disk, RAM and download limits in advance.
+Record cached assets and assistance. Our acceptance used cached pinned weights and
+an approximately 8 GB Docker daemon; another machine remains untested.
+
+RESEARCHER JOURNEY
+1. Install only the named EXE, then open Furnace from Start. If blocked, stop and
+   record the message. Do not overwrite a valuable existing workspace.
+2. In Studio, inspect a non-sensitive model-project folder and export the free kit.
+   Assessment does not guarantee architecture support. The guided deterministic
+   Docker fixture is not an LLM. Real models need an implemented adapter/server.
+3. In Model infrastructure, select/save Qwen2.5-0.5B CPU. Explicitly approve
+   preparation, load its reference suite BEFORE Start, then start and send a request.
+4. Evaluate the cases, inspect wrong answers, health, metrics and logs. Stop/restart
+   explicitly and compare outputs. Equality is not correctness. Export the evidence.
+5. Stop Qwen, then try Granite-4.0-H-350M CPU sequentially. Do not run both together.
+   Crash injection should be supervised and use disposable QA data only.
+
+OPTIONAL DOCUMENT EXAMPLE
+Use the supplied synthetic sample-document.txt only. Select Qwen2.5-1.5B CPU/faster
+option, explicitly approve prepare/start. Summarize, ask the fee and deadline, then
+ask the bus route (not supplied). Check against the source, inspect the visible
+receipt and its limits. Clear the conversation; stop the model and quit Furnace.
+This does not establish safe handling of arbitrary documents or correct answers.
+
+WHAT WAS VERIFIED / WHAT WAS NOT
+machine-results.json records actual installed CPU acceptance on one developer machine:
+Qwen 11/12 rule passes; Granite 7/12; each repeated 12/12 outputs after relaunch.
+Document example 38/42 passes; four wrong answers kept. Eight fixed injection cases
+passed; this is not general prompt-injection immunity. Both journeys used this exact
+installer. Raw records and screenshots are in the repository review evidence.
+No new GPU run, cold-download, independent install or human comprehension is claimed.
+Notice inventory is not complete legal clearance; its embedded archive is unexpanded.
+The QA install was removed and managed resources cleaned; shared caches retained.
+
+PRIVACY / FEEDBACK
+No telemetry is added by this handoff. Model downloads/preparation require the
+explicitly approved network steps; observed inference containers have no internet
+route. Host administrators, Docker and dependency/adapter trust remain boundaries.
+Fill optional-feedback.txt only after trying it. Record assistance and actual errors;
+do not infer human understanding from automated results. Do not share personal data.
+
+Uninstall through Windows Installed apps. Keep valuable records/weights unless you
+explicitly choose to delete them; interactive retention choices still need human review.
+This packet has not been sent or published. Publication requires a separate owner
+approval naming this exact installer SHA-256. Do not redistribute as a public release.

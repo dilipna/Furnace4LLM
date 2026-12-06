@@ -1,0 +1,34 @@
+{
+  "schema": "furnace-published-preview-v1",
+  "status": "unsigned Windows developer preview",
+  "owner_publication_approved_on": "2026-12-02",
+  "installer": {
+    "version": "0.1.0",
+    "source_commit": "d3d683684e6c48be435c507be70efface5274523",
+    "file": "Furnace-0.1.0-d3d683684e6c-windows-x64.exe",
+    "bytes": 33561383,
+    "sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+    "signed": false,
+    "release_url": "https://github.com/dilipna/Furnace4LLM/releases/tag/v0.1.0-preview.d3d6836",
+    "download_url": "https://github.com/dilipna/Furnace4LLM/releases/download/v0.1.0-preview.d3d6836/Furnace-0.1.0-d3d683684e6c-windows-x64.exe"
+  },
+  "website": {
+    "url": "https://furnace-studio.pages.dev",
+    "mode": "recorded-only static site; no model API",
+    "verification_snapshot": {
+      "verified_on": "2026-12-03",
+      "source_commit": "a2af31283a056e7f69346d5abd5258ebbe3344a1",
+      "deployment_url": "https://50dc8c67.furnace-studio.pages.dev"
+    },
+    "latest_revision_reference": "https://github.com/dilipna/Furnace4LLM/pull/23"
+  },
+  "acceptance_directory": "docs/release/installer-verification/candidate-d3d6836",
+  "unverified": [
+    "independent clean-account installation",
+    "human comprehension",
+    "interactive consumer retention choices",
+    "legal review",
+    "actual iPhone/Safari behavior"
+  ],
+  "future_service": "proposed $20/month Furnace-operated service; not implemented"
+}

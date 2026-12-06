@@ -1,0 +1,1164 @@
+{
+  "packages": [
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "license_expression": null,
+      "license_field": "PSF-2.0",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/aiohappyeyeballs-2.7.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.3",
+      "license_expression": null,
+      "license_field": "Apache-2.0 AND MIT",
+      "declared_license_files": [
+        "LICENSE.txt",
+        "vendor/llhttp/LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/aiohttp-3.14.3.dist-info/licenses/LICENSE.txt",
+        "runtime/Lib/site-packages/aiohttp-3.14.3.dist-info/licenses/vendor/llhttp/LICENSE"
+      ]
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "license_expression": null,
+      "license_field": "Apache 2.0",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/aiosignal-1.4.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "alembic",
+      "version": "1.20.0",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/alembic-1.20.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.5",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/annotated_doc-0.0.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.15.1",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/anyio-4.15.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "asyncpg",
+      "version": "0.31.0",
+      "license_expression": "Apache-2.0",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/asyncpg-0.31.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/attrs-26.1.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.7.22",
+      "license_expression": null,
+      "license_field": "MPL-2.0",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/certifi-2026.7.22.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "license_expression": "MIT-0",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/cffi-2.1.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.0",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.txt"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/click-8.5.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE",
+        "LICENSE.APACHE",
+        "LICENSE.BSD"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE",
+        "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.BSD"
+      ]
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "license_expression": null,
+      "license_field": "PSFL",
+      "declared_license_files": [],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/defusedxml-0.7.1.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "fastapi",
+      "version": "0.142.2",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/fastapi-0.142.2.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "license_expression": null,
+      "license_field": "Apache-2.0",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/frozenlist-1.8.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "furnace",
+      "version": "0.1.0",
+      "license_expression": null,
+      "license_field": null,
+      "declared_license_files": [],
+      "record_available": true,
+      "notice_files": []
+    },
+    {
+      "name": "furnace-api",
+      "version": "0.1.0",
+      "license_expression": null,
+      "license_field": null,
+      "declared_license_files": [],
+      "record_available": true,
+      "notice_files": []
+    },
+    {
+      "name": "furnace-bench",
+      "version": "0.1.0",
+      "license_expression": null,
+      "license_field": "MIT",
+      "declared_license_files": [],
+      "record_available": true,
+      "notice_files": []
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "license_expression": "MIT AND PSF-2.0",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE",
+        "LICENSE.PSF"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/greenlet-3.5.6.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/greenlet-3.5.6.dist-info/licenses/LICENSE.PSF"
+      ]
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license_expression": null,
+      "license_field": "MIT",
+      "declared_license_files": [
+        "LICENSE.txt"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.md"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "name": "httptools",
+      "version": "0.8.0",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE",
+        "vendor/http-parser/LICENSE-MIT",
+        "vendor/llhttp/LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/httptools-0.8.0.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/httptools-0.8.0.dist-info/licenses/vendor/http-parser/LICENSE-MIT",
+        "runtime/Lib/site-packages/httptools-0.8.0.dist-info/licenses/vendor/llhttp/LICENSE"
+      ]
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "license_expression": null,
+      "license_field": "BSD-3-Clause",
+      "declared_license_files": [],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/httpx-0.28.1.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.md"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/idna-3.20.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "COPYING"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/jsonschema-4.26.0.dist-info/licenses/COPYING"
+      ]
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "COPYING"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+      ]
+    },
+    {
+      "name": "Mako",
+      "version": "1.4.3",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/mako-1.4.3.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.txt"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "multidict",
+      "version": "6.9.1",
+      "license_expression": null,
+      "license_field": "Apache License 2.0",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/multidict-6.9.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.txt"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/networkx-3.7.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.3",
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.txt",
+        "numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "numpy/_core/src/highway/LICENSE",
+        "numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "numpy/_core/src/umath/svml/LICENSE",
+        "numpy/fft/pocketfft/LICENSE.md",
+        "numpy/linalg/lapack_lite/LICENSE.txt",
+        "numpy/ma/LICENSE",
+        "numpy/random/LICENSE.md",
+        "numpy/random/src/distributions/LICENSE.md",
+        "numpy/random/src/mt19937/LICENSE.md",
+        "numpy/random/src/pcg64/LICENSE.md",
+        "numpy/random/src/philox/LICENSE.md",
+        "numpy/random/src/sfc64/LICENSE.md",
+        "numpy/random/src/splitmix64/LICENSE.md"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/LICENSE.txt",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/ma/LICENSE",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+        "runtime/Lib/site-packages/numpy/_core/include/numpy/random/LICENSE.txt",
+        "runtime/Lib/site-packages/numpy/ma/LICENSE",
+        "runtime/Lib/site-packages/numpy/random/LICENSE.md"
+      ]
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.0",
+      "license_expression": "Apache-2.0",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/opentelemetry_api-1.45.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.4",
+      "license_expression": null,
+      "license_field": "Apache-2.0",
+      "declared_license_files": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/propcache-0.5.4.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/propcache-0.5.4.dist-info/licenses/NOTICE"
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/pycparser-3.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pydantic",
+      "version": "2.13.5",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/pydantic-2.13.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.15.0",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/pydantic_settings-2.15.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.46.5",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/pydantic_core-2.46.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pypdf",
+      "version": "7.1.1",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/pypdf-7.1.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "license_expression": null,
+      "license_field": "BSD-3-Clause",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/python_dotenv-1.2.4.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "license_expression": "Apache-2.0",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.txt"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/python_multipart-0.0.32.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "license_expression": null,
+      "license_field": "MIT",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/pyyaml-6.0.3.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "COPYING"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/referencing-0.37.0.dist-info/licenses/COPYING"
+      ]
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.6.3",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/rpds_py-2026.6.3.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.1.3",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE",
+        "AUTHORS"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/sqlalchemy-2.1.3.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.5.0",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE",
+        "AUTHORS"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/sse_starlette-3.5.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.7.0",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.md"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/starlette-1.7.0.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "license_expression": "MIT",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/typing_inspection-0.4.4.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE.md"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/uvicorn-0.54.0.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "license_expression": null,
+      "license_field": "MIT",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/watchfiles-1.3.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "websockets",
+      "version": "17.2",
+      "license_expression": "BSD-3-Clause",
+      "license_field": null,
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/websockets-17.2.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "license_expression": null,
+      "license_field": "Apache-2.0",
+      "declared_license_files": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "record_available": true,
+      "notice_files": [
+        "runtime/Lib/site-packages/yarl-1.25.1.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/yarl-1.25.1.dist-info/licenses/NOTICE"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "file": "LICENSE",
+      "sha256": "06c4524fdb8c2e07b8f6e1893c09fb9b155c696210323b04f6191f5365face70",
+      "bytes": 1073
+    },
+    {
+      "file": "runtime/LICENSE.txt",
+      "sha256": "886a0ead2d89030ee62dbff52b04e47ab91998341295bb9c56fb952b4e081c7a",
+      "bytes": 25066
+    },
+    {
+      "file": "runtime/Lib/site-packages/aiohappyeyeballs-2.7.1.dist-info/licenses/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936
+    },
+    {
+      "file": "runtime/Lib/site-packages/aiohttp-3.14.3.dist-info/licenses/LICENSE.txt",
+      "sha256": "ea195371abbf66a39eef56600955d1137c2c196dc144ffec46b6ea530ce70044",
+      "bytes": 11514
+    },
+    {
+      "file": "runtime/Lib/site-packages/aiohttp-3.14.3.dist-info/licenses/vendor/llhttp/LICENSE",
+      "sha256": "279012e02a10acfd59a3f2d8f13a497332535d871c2b27c89988985b06a3a438",
+      "bytes": 1091
+    },
+    {
+      "file": "runtime/Lib/site-packages/aiosignal-1.4.0.dist-info/licenses/LICENSE",
+      "sha256": "6fd5243e92dd7f98ec69c7ac377728e74905709ff527a5bf98d6d0263c04f5b6",
+      "bytes": 11332
+    },
+    {
+      "file": "runtime/Lib/site-packages/alembic-1.20.0.dist-info/licenses/LICENSE",
+      "sha256": "6e68d94a03a0e3e327ddf3e86d1ebedc14eece3922022618fc246a36296fd0cc",
+      "bytes": 1059
+    },
+    {
+      "file": "runtime/Lib/site-packages/annotated_doc-0.0.5.dist-info/licenses/LICENSE",
+      "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+      "bytes": 1086
+    },
+    {
+      "file": "runtime/Lib/site-packages/annotated_types-0.8.0.dist-info/licenses/LICENSE",
+      "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+      "bytes": 1083
+    },
+    {
+      "file": "runtime/Lib/site-packages/anyio-4.15.1.dist-info/licenses/LICENSE",
+      "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+      "bytes": 1081
+    },
+    {
+      "file": "runtime/Lib/site-packages/asyncpg-0.31.0.dist-info/licenses/LICENSE",
+      "sha256": "0aac570982296ad9e97bc32708479e40cf7b60d5787c8ac187d86c1583e92ec0",
+      "bytes": 11670
+    },
+    {
+      "file": "runtime/Lib/site-packages/attrs-26.1.0.dist-info/licenses/LICENSE",
+      "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f",
+      "bytes": 1109
+    },
+    {
+      "file": "runtime/Lib/site-packages/certifi-2026.7.22.dist-info/licenses/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "bytes": 989
+    },
+    {
+      "file": "runtime/Lib/site-packages/cffi-2.1.1.dist-info/licenses/LICENSE",
+      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+      "bytes": 1123
+    },
+    {
+      "file": "runtime/Lib/site-packages/click-8.5.0.dist-info/licenses/LICENSE.txt",
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "bytes": 1475
+    },
+    {
+      "file": "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE",
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+      "bytes": 197
+    },
+    {
+      "file": "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE",
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+      "bytes": 11360
+    },
+    {
+      "file": "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.BSD",
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+      "bytes": 1532
+    },
+    {
+      "file": "runtime/Lib/site-packages/defusedxml-0.7.1.dist-info/LICENSE",
+      "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8",
+      "bytes": 2409
+    },
+    {
+      "file": "runtime/Lib/site-packages/fastapi-0.142.2.dist-info/licenses/LICENSE",
+      "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "bytes": 1086
+    },
+    {
+      "file": "runtime/Lib/site-packages/frozenlist-1.8.0.dist-info/licenses/LICENSE",
+      "sha256": "6fd5243e92dd7f98ec69c7ac377728e74905709ff527a5bf98d6d0263c04f5b6",
+      "bytes": 11332
+    },
+    {
+      "file": "runtime/Lib/site-packages/greenlet-3.5.6.dist-info/licenses/LICENSE",
+      "sha256": "ab977b654605670319509481ece49198f405a129372ac38c96f51cd96c2f452e",
+      "bytes": 1464
+    },
+    {
+      "file": "runtime/Lib/site-packages/greenlet-3.5.6.dist-info/licenses/LICENSE.PSF",
+      "sha256": "69efa689cc7aec7736236d3039c1d665e4b0c734a5bfea5abf633023abb2fff4",
+      "bytes": 2471
+    },
+    {
+      "file": "runtime/Lib/site-packages/h11-0.16.0.dist-info/licenses/LICENSE.txt",
+      "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+      "bytes": 1124
+    },
+    {
+      "file": "runtime/Lib/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+      "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+      "bytes": 1518
+    },
+    {
+      "file": "runtime/Lib/site-packages/httptools-0.8.0.dist-info/licenses/LICENSE",
+      "sha256": "1c028b059d7a58e14ccda38cabced698c591fe614ffbe4f721430446e86c8d69",
+      "bytes": 1114
+    },
+    {
+      "file": "runtime/Lib/site-packages/httptools-0.8.0.dist-info/licenses/vendor/http-parser/LICENSE-MIT",
+      "sha256": "5cd1b682c0ccbac0cb31b86a9a1104c3e2e7b1377a282b8169d2694b400db7c2",
+      "bytes": 1096
+    },
+    {
+      "file": "runtime/Lib/site-packages/httptools-0.8.0.dist-info/licenses/vendor/llhttp/LICENSE",
+      "sha256": "279012e02a10acfd59a3f2d8f13a497332535d871c2b27c89988985b06a3a438",
+      "bytes": 1091
+    },
+    {
+      "file": "runtime/Lib/site-packages/httpx-0.28.1.dist-info/licenses/LICENSE.md",
+      "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "bytes": 1508
+    },
+    {
+      "file": "runtime/Lib/site-packages/idna-3.20.dist-info/licenses/LICENSE.md",
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "bytes": 1541
+    },
+    {
+      "file": "runtime/Lib/site-packages/jsonschema-4.26.0.dist-info/licenses/COPYING",
+      "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439",
+      "bytes": 1057
+    },
+    {
+      "file": "runtime/Lib/site-packages/jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING",
+      "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c",
+      "bytes": 1057
+    },
+    {
+      "file": "runtime/Lib/site-packages/mako-1.4.3.dist-info/licenses/LICENSE",
+      "sha256": "8c1d171bc5d341ad9cd33d5e2c39b96a82c7bd49b3ae89a470c37e5822232054",
+      "bytes": 1098
+    },
+    {
+      "file": "runtime/Lib/site-packages/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
+      "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4",
+      "bytes": 1503
+    },
+    {
+      "file": "runtime/Lib/site-packages/multidict-6.9.1.dist-info/licenses/LICENSE",
+      "sha256": "2e4be5fc6c4c72a466fcb665d726e049a6891981fe536c4f04b6366749461d23",
+      "bytes": 11313
+    },
+    {
+      "file": "runtime/Lib/site-packages/networkx-3.7.dist-info/licenses/LICENSE.txt",
+      "sha256": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e",
+      "bytes": 1763
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/LICENSE.txt",
+      "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+      "bytes": 45831
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+      "bytes": 1039
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0",
+      "bytes": 704
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763",
+      "bytes": 21155
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb",
+      "bytes": 1542
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41",
+      "bytes": 1573
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af",
+      "bytes": 1523
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b",
+      "bytes": 2314
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/ma/LICENSE",
+      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+      "bytes": 1616
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/LICENSE.md",
+      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+      "bytes": 3582
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e",
+      "bytes": 2805
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa",
+      "bytes": 2986
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f",
+      "bytes": 1176
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013",
+      "bytes": 1540
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59",
+      "bytes": 1253
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+      "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763",
+      "bytes": 340
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy/_core/include/numpy/random/LICENSE.txt",
+      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+      "bytes": 1039
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy/ma/LICENSE",
+      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+      "bytes": 1616
+    },
+    {
+      "file": "runtime/Lib/site-packages/numpy/random/LICENSE.md",
+      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+      "bytes": 3582
+    },
+    {
+      "file": "runtime/Lib/site-packages/opentelemetry_api-1.45.0.dist-info/licenses/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "file": "runtime/Lib/site-packages/propcache-0.5.4.dist-info/licenses/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "file": "runtime/Lib/site-packages/propcache-0.5.4.dist-info/licenses/NOTICE",
+      "sha256": "56d6ac6c8105c0a51304c21db060e361af9a8ea0af9a75c239c28b5d13693838",
+      "bytes": 609
+    },
+    {
+      "file": "runtime/Lib/site-packages/pycparser-3.0.dist-info/licenses/LICENSE",
+      "sha256": "0c846399369ea76ddd7b5c44fe6d16497415fcf015f5cbb508c24bf98b81c5b1",
+      "bytes": 1543
+    },
+    {
+      "file": "runtime/Lib/site-packages/pydantic-2.13.5.dist-info/licenses/LICENSE",
+      "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+      "bytes": 1129
+    },
+    {
+      "file": "runtime/Lib/site-packages/pydantic_core-2.46.5.dist-info/licenses/LICENSE",
+      "sha256": "fbe7f615f18d135c07000e5a86325db27f42c7729699ef166ac1f7a3f4586bf4",
+      "bytes": 1101
+    },
+    {
+      "file": "runtime/Lib/site-packages/pydantic_settings-2.15.0.dist-info/licenses/LICENSE",
+      "sha256": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998",
+      "bytes": 1103
+    },
+    {
+      "file": "runtime/Lib/site-packages/pypdf-7.1.1.dist-info/licenses/LICENSE",
+      "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524",
+      "bytes": 1605
+    },
+    {
+      "file": "runtime/Lib/site-packages/python_dotenv-1.2.4.dist-info/licenses/LICENSE",
+      "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+      "bytes": 1556
+    },
+    {
+      "file": "runtime/Lib/site-packages/python_multipart-0.0.32.dist-info/licenses/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "file": "runtime/Lib/site-packages/pyyaml-6.0.3.dist-info/licenses/LICENSE",
+      "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+      "bytes": 1101
+    },
+    {
+      "file": "runtime/Lib/site-packages/referencing-0.37.0.dist-info/licenses/COPYING",
+      "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c",
+      "bytes": 1057
+    },
+    {
+      "file": "runtime/Lib/site-packages/rpds_py-2026.6.3.dist-info/licenses/LICENSE",
+      "sha256": "8bcb72c82ea8ae74802293c41d93ad7d51434001b0ae45a603a5af0f507aee0a",
+      "bytes": 1076
+    },
+    {
+      "file": "runtime/Lib/site-packages/sqlalchemy-2.1.3.dist-info/licenses/LICENSE",
+      "sha256": "9bb754071e711cf75728b9051b170bfb8f9e3b879c08386c96a36989c42cd5f1",
+      "bytes": 1119
+    },
+    {
+      "file": "runtime/Lib/site-packages/sse_starlette-3.5.0.dist-info/licenses/LICENSE",
+      "sha256": "80af6bfccbebd2c14d4aab96695cab9950e177190cc80f5ef819e99996883e8e",
+      "bytes": 1511
+    },
+    {
+      "file": "runtime/Lib/site-packages/starlette-1.7.0.dist-info/licenses/LICENSE.md",
+      "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "bytes": 1518
+    },
+    {
+      "file": "runtime/Lib/site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936
+    },
+    {
+      "file": "runtime/Lib/site-packages/typing_inspection-0.4.4.dist-info/licenses/LICENSE",
+      "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+      "bytes": 1090
+    },
+    {
+      "file": "runtime/Lib/site-packages/uvicorn-0.54.0.dist-info/licenses/LICENSE.md",
+      "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+      "bytes": 1526
+    },
+    {
+      "file": "runtime/Lib/site-packages/watchfiles-1.3.0.dist-info/licenses/LICENSE",
+      "sha256": "2d40a03346bded8daa4bd22d23825a6f2568a0820fbef76ac05bae534421e189",
+      "bytes": 1112
+    },
+    {
+      "file": "runtime/Lib/site-packages/websockets-17.2.dist-info/licenses/LICENSE",
+      "sha256": "0f44514998aca209d3482d10204a8adf2aa4296ff157a36a5c0922f2280632d3",
+      "bytes": 1538
+    },
+    {
+      "file": "runtime/Lib/site-packages/yarl-1.25.1.dist-info/licenses/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "file": "runtime/Lib/site-packages/yarl-1.25.1.dist-info/licenses/NOTICE",
+      "sha256": "56d6ac6c8105c0a51304c21db060e361af9a8ea0af9a75c239c28b5d13693838",
+      "bytes": 609
+    },
+    {
+      "file": "runtime/tcl/tk8.6/demos/license.terms",
+      "sha256": "0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5",
+      "bytes": 2307
+    },
+    {
+      "file": "runtime/tcl/tk8.6/license.terms",
+      "sha256": "0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5",
+      "bytes": 2307
+    }
+  ],
+  "embedded_archives": [
+    {
+      "file": "runtime/Lib/ensurepip/_bundled/pip-25.0.1-py3-none-any.whl",
+      "sha256": "c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f",
+      "bytes": 1841526
+    }
+  ],
+  "schema": "furnace-installed-notice-inventory-v1",
+  "recorded_at": "2026-11-30T05:15:36.392959+00:00",
+  "installed_build": {
+    "schema": "furnace-windows-installer-v1",
+    "version": "0.1.0",
+    "commit": "d3d683684e6c48be435c507be70efface5274523",
+    "built_at": "2026-11-29T21:07:36.306223+00:00",
+    "published": false,
+    "source_dirty": false,
+    "platform": "windows-x64",
+    "experience": "researcher-infrastructure-preview",
+    "python": "3.12.13",
+    "compiler": "Inno Setup 6.4.3",
+    "signed": false,
+    "wheel_sha256": {
+      "furnace_bench-0.1.0-py3-none-any.whl": "525ffc8f98db594f9b2309e73bbb7c8ebbfc9e0394216ef442d2907f8a7a7bef",
+      "furnace-0.1.0-py3-none-any.whl": "a5c73f90a2e18846ceb68e02101f6044ef93cdc893303d4329fe842d93578c83",
+      "furnace_api-0.1.0-py3-none-any.whl": "b2388654b89abe97030d7ae1a807b24fd5f8045e8c797ae58a376fbeb539aeec"
+    },
+    "reproducibility": "Repeatable pinned-input recipe; binary identity is not established (PE timestamps/signing)."
+  },
+  "installer_sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+  "installed_interpreter": true,
+  "model_inference": false,
+  "legal_approval": false,
+  "scope": "Loose notice files and installed package metadata only; embedded archives are listed, not expanded. Not a complete redistribution/legal review."
+}

@@ -1,0 +1,17 @@
+Actual participant observations only; all fields intentionally blank.
+Participant ID/date:
+Machine, Windows and Docker versions:
+Installer hash checked:
+Cached assets, download/setup time and assistance:
+Install/security prompt or blocker:
+Purpose in your own words:
+Free kit versus proposed operated service:
+Fixture versus real inference:
+Model start/evaluation outcome and wrong answers:
+Health/logs/export/restart outcome:
+Document example usefulness and unsupported answers:
+Receipt meaning and limits:
+Where you got stuck; help received:
+Keep/delete/uninstall choices actually observed:
+One most useful improvement:
+Permission to quote anonymously (blank is not consent):

@@ -36,14 +36,17 @@ def verify_site(
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
-        expect(
-            page.get_by_role("heading", name="You build the model.", exact=False)
-        ).to_be_visible()
+        expect(page.get_by_role("heading", name="Your model.", exact=False)).to_be_visible()
         expect(page.locator("main")).to_contain_text("free infrastructure starter kit")
-        expect(page.locator("main")).to_contain_text("proposed at $20/month")
+        page.goto(url + "/pricing")
+        expect(page.locator("main")).to_contain_text("$20")
+        expect(page.locator("main")).to_contain_text("proposed")
+        page.goto(url + "/start")
         checks["researcher_product_and_proposed_service_clear"] = True
         button = page.get_by_role("link", name="Download Furnace", exact=False)
-        expect(button).to_have_attribute("href", "/downloads/" + metadata["file"])
+        expect(button).to_have_attribute(
+            "href", metadata.get("download_url") or "/downloads/" + metadata["file"]
+        )
         checks["windows_download_target"] = True
         page.get_by_text("Version, build date & SHA-256").click()
         expect(page.get_by_test_id("checksum")).to_have_text(metadata["sha256"])
@@ -59,6 +62,7 @@ def verify_site(
         downloaded.unlink()
         # Return to the clean first screen for actual desktop/mobile captures.
         page.get_by_text("Version, build date & SHA-256").click()
+        page.goto(url)
         page.screenshot(path=str(screenshots / "home-desktop.png"))
         page.screenshot(path=str(screenshots / "home-desktop-full.png"), full_page=True)
         links = set()
@@ -118,14 +122,15 @@ def verify_site(
         checks["recorded_tour"] = True
         page.get_by_role("link", name="Docs", exact=True).first.click()
         expect(page).to_have_url(url + "/docs")
-        page.get_by_role("link", name="Tour", exact=True).first.click()
-        expect(
-            page.get_by_role("heading", name="A look inside your local workspace.")
-        ).to_be_visible()
+        page.get_by_role("link", name="What Is It", exact=True).first.click()
+        expect(page.get_by_role("heading", name="From model to local service.")).to_be_visible()
         checks["header_navigation"] = True
-        page.get_by_role("button", name="Switch color theme").click()
+        # The public redesign intentionally uses a fixed black/neon-blue theme,
+        # including when the visitor prefers a light OS theme.
+        page.emulate_media(color_scheme="light")
         expect(page.locator(".download-site")).to_have_attribute("data-theme", "dark")
-        checks["theme_toggle"] = True
+        expect(page.locator(".download-site")).to_have_css("color-scheme", "dark")
+        checks["fixed_public_theme"] = True
         page.goto(url + "/security")
         expect(page.get_by_role("heading", name="Manipulated documents")).to_be_visible()
         expect(page.locator("main")).to_contain_text("no internet route")
@@ -145,6 +150,10 @@ def verify_site(
         )
         mobile_page = mobile.new_page()
         mobile_page.goto(url)
+        mobile_page.goto(url + "/start")
+        mobile_page.get_by_role("button", name="Menu", exact=True).click()
+        expect(mobile_page.get_by_role("link", name="What Is It", exact=True)).to_be_visible()
+        mobile_page.get_by_role("button", name="Close", exact=True).click()
         expect(mobile_page.get_by_role("link", name="See download options")).to_be_visible()
         assert mobile_page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
             "Mobile overflow"
@@ -154,7 +163,7 @@ def verify_site(
         checks["mobile_layout"] = True
         mac = browser.new_context(user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)")
         mac_page = mac.new_page()
-        mac_page.goto(url)
+        mac_page.goto(url + "/start")
         options = mac_page.get_by_role("link", name="See download options")
         expect(options).to_be_visible()
         options.click()

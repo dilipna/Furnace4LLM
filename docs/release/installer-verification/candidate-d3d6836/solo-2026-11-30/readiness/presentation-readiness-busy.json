@@ -1,0 +1,10 @@
+{
+  "schema": "furnace-solo-demo-readiness-v1",
+  "ready": false,
+  "recorded_at": "2026-11-30T20:47:22.706031+00:00",
+  "scope": "Prerequisites only, not inference, human comprehension, or a guarantee of future availability",
+  "checks": [
+    "accepted installer hash and installed build identity"
+  ],
+  "blocker": "This Studio workspace is already open. Close its application or choose another --workspace"
+}

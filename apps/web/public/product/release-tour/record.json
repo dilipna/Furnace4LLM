@@ -1,0 +1,87 @@
+{
+  "kind": "uncut actual rehearsal through the installed published build",
+  "recorded_on": "2026-12-03",
+  "source_commit": "d3d683684e6c48be435c507be70efface5274523",
+  "installer_sha256": "cef2bfa185d4b6888b5a3f66b9662e20e7195e2861622f609851586e690514d2",
+  "cached_assets": true,
+  "synthetic_project_metadata": true,
+  "installer_footage_included": false,
+  "independent_account": false,
+  "video": "/demo/studio-release-d3d6836.webm",
+  "bytes": 4921332,
+  "sha256": "e6cbc96a47aa8bc5821b2f2ab36546437e2fbc3e18d5b4fe480d18ab74344c70",
+  "events": [
+    {
+      "stage": "open",
+      "seconds": 0.78,
+      "caption": "Actual installed Studio inspected synthetic project metadata; no model code or weights were loaded."
+    },
+    {
+      "stage": "kit",
+      "seconds": 3.5,
+      "caption": "The free starter kit was actually downloaded. Inspection is not model inference or compatibility verification."
+    },
+    {
+      "stage": "selection",
+      "seconds": 9.27,
+      "caption": "Pinned Qwen CPU recipe selected. Downloads and execution require explicit consent."
+    },
+    {
+      "stage": "prepared",
+      "seconds": 13.16,
+      "caption": "Preparation completed against cached assets; weights were verified. This is not model inference."
+    },
+    {
+      "stage": "ready",
+      "seconds": 25.12,
+      "caption": "The model server is ready. The suite was loaded before Start because cases are configuration-bound."
+    },
+    {
+      "stage": "ask",
+      "seconds": 27.61,
+      "caption": "This is an actual Qwen response from the installed application, not the fixture."
+    },
+    {
+      "stage": "evaluated",
+      "seconds": 32.02,
+      "caption": "The displayed rule results are actual. Failed answers are retained; rule agreement is not semantic quality."
+    },
+    {
+      "stage": "observe",
+      "seconds": 36.03,
+      "caption": "Health, metrics and logs are actual observations of this running local server."
+    },
+    {
+      "stage": "crashed",
+      "seconds": 38.83,
+      "caption": "Deliberately killed only this model container during evaluation. The interrupted attempt stays in history."
+    },
+    {
+      "stage": "reproducibility",
+      "seconds": 54.44,
+      "caption": "Explicit restart and a new completed batch. Actual comparison: 12 of 12 outputs identical. Identity is not correctness."
+    },
+    {
+      "stage": "export",
+      "seconds": 56.95,
+      "caption": "Exported the kit with actual completed and interrupted evaluation evidence."
+    },
+    {
+      "stage": "stop",
+      "seconds": 60.78,
+      "caption": "The managed model was explicitly stopped. Closing the browser alone is not shutdown."
+    }
+  ],
+  "rule_passed": 11,
+  "rule_total": 12,
+  "compared": 12,
+  "identical": 12,
+  "evidence_url": "https://github.com/dilipna/Furnace4LLM/blob/45954be/docs/release/installer-verification/candidate-d3d6836/rehearsal-2026-12-03/README.md",
+  "mp4": {
+    "video": "/demo/studio-release-d3d6836.mp4",
+    "bytes": 2694372,
+    "sha256": "b069224adcdd6536f3c13c442cb82dd95345b4623cfc7f80a393eddc548c8949",
+    "encoder": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+    "method": "H.264 libx264 CRF 22, yuv420p, faststart; no cuts, speed changes or new footage"
+  }
+}

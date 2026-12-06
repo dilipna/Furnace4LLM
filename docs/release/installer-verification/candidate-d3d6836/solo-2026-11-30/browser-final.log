@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "checks": {
+    "ui_started_real_installed_model": true,
+    "actual_ui_prediction": true,
+    "ui_evaluated_all_cases": true,
+    "ui_health_metrics_logs_visible": true,
+    "ui_export_download": true,
+    "ui_stopped_model": true,
+    "reload_kept_project_without_starting": true,
+    "no_browser_errors": true,
+    "quit_and_lease_released": true
+  },
+  "error": null
+}
