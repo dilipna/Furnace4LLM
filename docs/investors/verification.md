@@ -1,4 +1,32 @@
-# Verification performed November 27, 2026
+# Verification history
+
+## December 5 integration review
+
+Main after PR #24 was brought into this branch with a normal, conflict-free merge;
+the child-only diff remains under `docs/investors/`. The published unsigned preview
+is unchanged. Release-status wording now distinguishes its completed technical
+acceptance from the independent-user and human-comprehension gates still open.
+
+The first fresh online check failed because Modal's live T4 price no longer matched
+the November excerpt. The cited input and dependent GPU arithmetic were corrected;
+the proposed subscription price and assumptions were not changed. The old source
+records, new compressed response bytes and retrieval hashes are retained separately.
+The checker now verifies those captured response hashes and their actual excerpts.
+
+After correction, offline and live URL/excerpt checks passed. All eleven verifier
+tests passed, including new rejection tests for a wrong captured-response hash and
+an invented captured excerpt. Ruff check/format, explicit Pyright and whitespace
+checks passed. [Dated execution receipt](verification-2026-12-05.json) records commands,
+outcomes and verifier/input hashes. This is current citation verification, not new
+inference or proof of investor demand. The original bot-challenge failure below
+and the mixed RWKV trial remain unchanged.
+
+Hosted checks are reported on the PR and merge commit separately; the dedicated
+investor checker is run explicitly and is not automatically discovered by pytest.
+No product code, installer, website, infrastructure or evaluation threshold changed.
+No outreach, submission, spending, release or deployment occurred in this review.
+
+## November 27, 2026
 
 ## Actual local checks
 

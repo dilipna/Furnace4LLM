@@ -1,6 +1,6 @@
 # Furnace — deck outline for owner review
 
-Private draft. Numeric links bind claims to [the registry](claims.json). Notes are
+Owner-review draft. Numeric links bind claims to [the registry](claims.json). Notes are
 for the presenter; placeholders must stay blank until the owner supplies records.
 
 ## Slide 1 — Problem
@@ -49,7 +49,9 @@ passed, [9](evidence/rwkv4/result.json "claim:rwkv-fail") failed. Repeat and res
 matched [12](evidence/rwkv4/result.json "claim:rwkv-repeat") outputs. A subsequent
 Studio load failed; root cause is unresolved, so adapter qualification remains incomplete.
 This was maintainer-run, not an outside customer. [Trial and limits](adapter-proof.md).
-[Evidence scope](evidence-room.md).
+[Evidence scope](evidence-room.md). The separately
+[accepted and published unsigned preview](https://github.com/dilipna/Furnace4LLM/blob/6568fa4ef7a5d4b9796b4e8d2552d4369326a1a5/docs/release/current-preview.md) has its own installer identity
+and same-byte technical acceptance; this table retains the earlier trial scores.
 
 ## Slide 5 — Traction
 
@@ -74,7 +76,7 @@ Proposed [$20/month](evidence/roadmap.txt "claim:price") on customer compute; Fu
 the software. An illustrative shared control-plane allocation is about
 [$0.50](claims.json "claim:control-per-user") per tenant before support. Furnace GPU
 compute must be capped or usage-priced: the cited GPU-only rate converts to
-[$0.5904](claims.json "claim:gpu-hour") per hour before other costs.
+[$0.54](claims.json "claim:gpu-hour") per hour before other costs.
 
 Speaker notes: Proposal, not an offer or validated willingness to pay. Support may
 dominate. No unlimited GPU promise. [Inputs and exclusions](unit-economics.md).
@@ -118,7 +120,8 @@ not independent human review. Distinguish tests, measurements, review and remain
 
 ## Slide 12 — Milestones and ask
 
-Accept the frozen release and private pilot; test an outside architecture; validate
+Complete independent-user installation and the private pilot; qualify the mixed
+custom-adapter integration; validate
 repeat usage and support costs; then assess a managed-service experiment.
 [OWNER: funding amount, instrument, runway, allocation and dates.]
 

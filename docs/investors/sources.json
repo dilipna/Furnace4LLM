@@ -13,26 +13,27 @@
     "id": "neurips-population",
     "url": "https://blog.neurips.cc/2025/09/30/reflections-on-the-2025-review-process-from-the-program-committee-chairs/",
     "resolved_url": "https://blog.neurips.cc/2025/09/30/reflections-on-the-2025-review-process-from-the-program-committee-chairs/",
-    "checked_on": "2026-11-27",
-    "response_sha256": null,
+    "checked_on": "2026-12-05",
+    "response_sha256": "90b38c3243bdfd66bcfe1509c327c9ee47c9739ce32b084c75ee37996eab6b51",
     "excerpt": "21,575 valid paper submissions, of which 5,290 were accepted.",
     "excerpt_verified": true,
-    "verification_method": "Read in browser search tool on 2026-11-27; local urllib receives HTTP 200 bot challenge, not article. Online verifier must fail that challenge.",
-    "excerpt_sha256": "e9ff97d2bf83cf3d764dd4d6c706fab077c84efffee5aaf0b31e9886956d4d87"
+    "excerpt_sha256": "e9ff97d2bf83cf3d764dd4d6c706fab077c84efffee5aaf0b31e9886956d4d87",
+    "response_snapshot": "evidence/source-refresh/2026-12-05/neurips-population.html.gz"
   },
   {
     "id": "modal",
     "url": "https://modal.com/pricing",
     "resolved_url": "https://modal.com/pricing",
-    "checked_on": "2026-11-27",
-    "response_sha256": "905ecf25dea1baf4c64b6f47c46e16faeb2c478863ff74a18c809b978e2f7ca2",
-    "excerpt": "Nvidia T4 $ 0.000164",
+    "checked_on": "2026-12-05",
+    "response_sha256": "fff79ea668ef28d6c6bbd15da172615a797bf522011012a8fa6611dade2d755a",
+    "excerpt": "Nvidia T4 $ 0.000150",
     "excerpt_verified": true,
     "additional_excerpts": [
       "CPU $ 0.0000131",
       "Memory $ 0.00000222"
     ],
-    "excerpt_sha256": "bd658aaaaeee6b0add626863a736f331a5d801ddb40b957d33358ed4d693e0ea"
+    "excerpt_sha256": "2593507fc7a36eb5d0f442e202d631163324bd4b0cd71e5c81f023273f905c18",
+    "response_snapshot": "evidence/source-refresh/2026-12-05/modal.html.gz"
   },
   {
     "id": "replicate",

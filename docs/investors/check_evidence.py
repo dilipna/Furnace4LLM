@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import html
 import json
@@ -105,6 +106,15 @@ def validate(root: Path = ROOT, online: bool = False) -> list[str]:
                 bool(source.get("response_sha256") or source.get("verification_method")),
                 "missing retrieval identity/method",
             )
+            if source.get("response_snapshot"):
+                raw = gzip.decompress(within(root, source["response_snapshot"]).read_bytes())
+                require(
+                    hashlib.sha256(raw).hexdigest() == source["response_sha256"],
+                    "captured source response hash differs",
+                )
+                text = normalize(raw.decode("utf-8"))
+                for excerpt in [source["excerpt"], *source.get("additional_excerpts", [])]:
+                    require(excerpt in text, f"captured excerpt missing: {excerpt}")
             urls.add(source["url"])
 
         check(source["id"], verify_source)

@@ -16,7 +16,7 @@ Blank until observed; do not infer from repository activity.
 | Compute ownership/provider/region, caps, support, retention, reliability objective | Future operation economics | |
 | Measured conversion/support inputs or rejection of scenario | Market/economics | |
 | Independent clean-account/user observations | Human installation and comprehension; final machine acceptance already recorded | |
-| Exact installer SHA-256 named in separate publication approval | No publication authorized now | |
+| Any replacement installer SHA-256, named in separate publication approval | Existing unsigned preview already approved and published; no replacement approved here | |
 | Recording date, cut approval and sharing permission | Videos | |
 
 Already decided: researcher infrastructure direction; documents example; free kit/Studio;

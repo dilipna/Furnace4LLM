@@ -38,9 +38,10 @@ recipe's verified-weight claim to that path.
 
 ## Completion and order
 
-The December 4 delivery remains the local MVP plus private demonstration. Rebuild one
-final installer and accept the Studio/model journey and document example on those
-exact bytes. Keep recorded demonstrations, deterministic fixtures and live inference
+The December local delivery is the MVP plus private demonstration. The
+[approved unsigned preview](https://github.com/dilipna/Furnace4LLM/blob/6568fa4ef7a5d4b9796b4e8d2552d4369326a1a5/docs/release/current-preview.md) records technical acceptance of Studio/model
+and document-example journeys on identical installer bytes. Independent-account
+installation and human comprehension remain unverified. Keep recorded demonstrations, deterministic fixtures and live inference
 separate. The [pilot sheets](https://github.com/dilipna/Furnace4LLM/tree/ca9d9d9b4c915bd5f6d0256e1fd2b2366e0b3d10/docs/operations/pilot-2026-11-29)
 collect actual observations; none may be filled from automation.
 

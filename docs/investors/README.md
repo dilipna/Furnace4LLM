@@ -1,14 +1,17 @@
-# Furnace investor room — private review draft
+# Furnace investor room — owner-review drafts
 
 Furnace gives model researchers a free infrastructure kit and local Studio to run,
 evaluate, observe and recover a model. Furnace operating that infrastructure on
 customer or Furnace compute is a proposed paid service. The document assistant is
 an example application, not a change of market or product.
 
-Prepared November 27, 2026. No outreach, waitlist, service, spending or publication
-is activated here. This branch is docs-only against main; historical evidence describes
+Prepared November 27, 2026; integration review December 5. No outreach, waitlist,
+managed service or spending is activated here. These files are public repository
+drafts for owner review, not confidential documents. This branch is docs-only against main; historical evidence describes
 earlier candidate snapshots. Updated November 30 with a real, mixed custom-adapter trial. Copies retain original bytes and [provenance](provenance.json).
-The December 4 local release and private demonstration take precedence.
+The [separately approved unsigned preview](https://github.com/dilipna/Furnace4LLM/blob/6568fa4ef7a5d4b9796b4e8d2552d4369326a1a5/docs/release/current-preview.md) remains unchanged.
+Its same-byte technical acceptance is not independent-user validation. No new release
+or investor submission is authorized by integrating these drafts.
 
 ## Contents
 

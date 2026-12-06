@@ -24,6 +24,7 @@
   Host/browser preparation downloads are outside inference network isolation.
 - Injection detection/protection is heuristic, may miss attacks or flag valid text.
   Model answers require review. No compliance or universal security claim.
-- Signing, final licence review, publication and hosted-service operations are not
-  established by this kit. Market funnels and resource/support costs are assumptions.
+- An [unsigned preview is separately approved and published](https://github.com/dilipna/Furnace4LLM/blob/6568fa4ef7a5d4b9796b4e8d2552d4369326a1a5/docs/release/current-preview.md);
+  this kit neither replaces it nor authorizes another release. Signing, final licence
+  review and hosted-service operations remain unverified. Market funnels and resource/support costs are assumptions.
 - Competitors were researched from their documentation, not independently tested.
