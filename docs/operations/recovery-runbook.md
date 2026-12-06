@@ -26,12 +26,20 @@ a server or reruns an evaluation without an explicit action.
 | `failed: artifact_digest_mismatch` | stored weights no longer match their pinned SHA-256 | the file was quarantined under `<artifacts>/quarantine/`; **Prepare** again to download a verified copy |
 | `failed: download_cancelled` or a download error | preparation was interrupted | **Prepare** again: the partial file resumes and is never used until verified |
 | `interrupted` after reopening Studio | the previous Studio session ended while a server ran; its containers were removed on startup | **Start server** explicitly; reconnecting happens automatically on ready |
-| `unknown` | cleanup could not be confirmed (Docker was unreachable) | start Docker Desktop, reopen Studio (cleanup is retried), or press **Stop server**; reconfiguring is refused until cleanup is confirmed |
+| `unknown` | cleanup could not be confirmed after a start failure, detected server failure, Stop or Studio recovery (for example Docker is unreachable, or ownership could not be verified) | restore Docker access and investigate any ownership mismatch, then press **Stop server**; reopening Studio also retries owned-resource cleanup. Changing the managed selection, Prepare and Start are refused until cleanup is confirmed |
 | `docker_unavailable`, `gpu_runtime_unavailable`, `memory_exceeds_docker_limit` | preflight refused | follow the message; see the preflight table in the [runtime contract](../product/managed-local-runtime.md#preflight-checks) |
 | evaluation stops with `endpoint_timeout` | one request exceeded its timeout; its upstream socket is closed | lower tokens/shorten input or review the timeout; the next request health-checks the same approved connection automatically; explicitly retrying an evaluation re-executes every case; invalid/stopped servers still need attention |
 | "This Studio workspace is already open" | a second Studio on the same workspace | use the running one, or close it; after a crash the lock is released by the operating system |
 
 ## After a crash of Studio itself
+
+A failed startup or detected server failure does not establish that its containers
+and network were removed. If that cleanup also fails, Studio keeps `unknown` and
+the cleanup error as its reason. The saved `failure` and operations log retain the
+original start/server error plus `cleanup_error`; kit exports retain that state.
+Successful cleanup preserves the ordinary `failed` state and explicit retry flow.
+Do not remove or relabel another project's resources to clear an ownership error.
+[Before/after verification](../release/managed-cleanup-state.md).
 
 1. Reopen Studio on the same workspace before deleting anything. Startup marks running
    evaluations `interrupted` (their recorded cases are kept), removes every container and

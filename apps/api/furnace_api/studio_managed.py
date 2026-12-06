@@ -379,16 +379,22 @@ class ManagedService:
                 )
                 ready = self.supervisor.wait_ready(pid, spec, cancel=self.model.flag(pid))
             except ServingFault as exc:
-                with contextlib.suppress(ServingFault):
+                cleanup_error = None
+                try:
                     self.supervisor.stop(pid)
+                except ServingFault as cleanup:
+                    cleanup_error = cleanup.code
+                failure = dict(exc.detail)
+                if cleanup_error:
+                    failure.update(start_error=exc.code, cleanup_error=cleanup_error)
                 self._save(
                     pid,
                     f"Managed server failed to start: {exc.code}",
-                    status="failed",
-                    reason=exc.code,
-                    failure=exc.detail,
+                    status="unknown" if cleanup_error else "failed",
+                    reason=cleanup_error or exc.code,
+                    failure=failure,
                 )
-                self.oplog.append(pid, "start_failed", reason=exc.code)
+                self.oplog.append(pid, "start_failed", reason=exc.code, cleanup_error=cleanup_error)
                 raise RuntimeFault(exc.code) from None
             seconds = round(time.monotonic() - began, 2)
             self._save(
@@ -481,17 +487,26 @@ class ManagedService:
                 return self.view(pid)
             failure = state.get("failure") or "server_exited"
             self.model.flag(pid).set()
+            cleanup_error = None
+            try:
+                self.supervisor.stop(pid)
+            except ServingFault as exc:
+                cleanup_error = exc.code
+                state["cleanup_error"] = cleanup_error
             self._save(
-                pid, f"Managed server stopped unexpectedly: {failure}", status="failed",
-                reason=failure, failure=state,
+                pid, f"Managed server stopped unexpectedly: {failure}",
+                status="unknown" if cleanup_error else "failed",
+                reason=cleanup_error or failure, failure=state,
             )  # fmt: skip
             self.oplog.append(
-                pid, "server_failed", reason=failure, exit_code=state.get("exit_code")
+                pid,
+                "server_failed",
+                reason=failure,
+                exit_code=state.get("exit_code"),
+                cleanup_error=cleanup_error,
             )
             with contextlib.suppress(RuntimeFault):
                 self.model.state(pid, "failed", failure)
-            with contextlib.suppress(ServingFault):
-                self.supervisor.stop(pid)
             return self.view(pid)
 
     def view(self, pid: str) -> dict[str, Any]:
