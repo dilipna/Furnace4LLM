@@ -1,0 +1,110 @@
+{
+  "schema": "furnace.pressure-evidence/v1",
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 2839,
+      "sha256": "468c13a692d3276518c4c0a9a3b01b245fa6c20de41ef74d0dbe3f3d0f529d8e"
+    },
+    {
+      "path": "container-state.json",
+      "bytes": 218,
+      "sha256": "7a5e6e960d1be9a844d5f7044251badcd9e6ef8a07540d87d581139f3b2486a7"
+    },
+    {
+      "path": "driver.py.txt",
+      "bytes": 9870,
+      "sha256": "5f24df8a200036f4db7f8a39083e485be595bdd9bedcc681efba7f6373c35877"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2988,
+      "sha256": "00bf57b020a6bfdf3d3d7a8621675d63440f21f2dde10f7fdef2d85b6fd43db0"
+    },
+    {
+      "path": "measured/e42967da9a53/pressure.svg",
+      "bytes": 11648,
+      "sha256": "7ad806dbc1dd131ab35560d2284eabcb0ddf4d863b317d1eac90e1c80acd3998"
+    },
+    {
+      "path": "measured/e42967da9a53/report.json",
+      "bytes": 17747,
+      "sha256": "4c20d7ef57a7e1913b51b6c52526ce9be7fc169770b66f9bdb707b8f84525bb1"
+    },
+    {
+      "path": "measured/e42967da9a53/report.md",
+      "bytes": 4570,
+      "sha256": "bc1433bdf712fb47308ee715e1a7786d3c12db38bbe210355f420c19c9e4c389"
+    },
+    {
+      "path": "measured/e42967da9a53/requests.jsonl",
+      "bytes": 57900,
+      "sha256": "7b7c1b6d65642a5b0ecad93bcff5ace3329c52ea3185759f99d7ce9057ff922b"
+    },
+    {
+      "path": "measured/e42967da9a53/telemetry.jsonl",
+      "bytes": 57011,
+      "sha256": "53ef303e25339e9079bc17a16c5ff8c2cc4a215a162b3fa8f611d69804425e24"
+    },
+    {
+      "path": "metrics-after.prom",
+      "bytes": 51127,
+      "sha256": "afdb8f79e0e62e63df52bc2fe138eacd67f672080465fdd821d23ac21af936ae"
+    },
+    {
+      "path": "metrics-before.prom",
+      "bytes": 47993,
+      "sha256": "de4c4fcfaa3363118e372eada27e36969ad744235150af7a53a2a8953cc853d2"
+    },
+    {
+      "path": "model-inputs.json",
+      "bytes": 1916,
+      "sha256": "cd2a7be4855807ff1beb0be10689a7c806e61aa62897a43d1328a4045a381143"
+    },
+    {
+      "path": "models.json",
+      "bytes": 812,
+      "sha256": "9a476028387c68582a5cdf019560f44837c1fc7a541effb598b0b038b6cd7173"
+    },
+    {
+      "path": "operator.log",
+      "bytes": 3886,
+      "sha256": "d245b31a1d0952b3e53f31b73515e2835b457010c6bc1cbb553e1e81ab2bf63b"
+    },
+    {
+      "path": "partial-requests.jsonl",
+      "bytes": 57900,
+      "sha256": "d846c29393328f9ef06ae58874bf6c3680cc99f410111efbe3c97af85319170e"
+    },
+    {
+      "path": "preflight-no-python-alias.txt",
+      "bytes": 312,
+      "sha256": "c84ac31c43400cd989939bcc7a472831cc814cf28c1eda344ea76d1039be68c9"
+    },
+    {
+      "path": "preflight-python3-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe-inputs.py.txt",
+      "bytes": 751,
+      "sha256": "38d92a76e2b5bcb8afa969c8da27b98a9fef7f7e0ab80b50262964ad26716631"
+    },
+    {
+      "path": "protocol.md",
+      "bytes": 3535,
+      "sha256": "6c16633d0d51685cd10709a7a1747ce46608643119f9f39ba0d709c6d8298a9f"
+    },
+    {
+      "path": "server.log",
+      "bytes": 41256,
+      "sha256": "84aaadf647c82a3c85509e21c387005e9bc33c1d5ff64fd4bfbc46cc1799b02a"
+    },
+    {
+      "path": "version.json",
+      "bytes": 27,
+      "sha256": "225cdf4b67bcac36b4f7f90c74413a084d024ab236516bde6b2ee9409182a324"
+    }
+  ]
+}

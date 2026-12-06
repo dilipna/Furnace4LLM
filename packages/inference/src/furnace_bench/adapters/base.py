@@ -18,6 +18,7 @@ from furnace_bench.telemetry.prom import parse_prometheus
 class Adapter:
     name = "openai_compat"
     supports_ignore_eos = False
+    sum_metric_labels = True
     # canonical name -> list of candidate raw metric names (first present wins)
     metric_map: dict[str, list[str]] = {}
 
@@ -102,7 +103,7 @@ class Adapter:
             return {}
         r = await client.get(self.metrics_url, timeout=5)
         r.raise_for_status()
-        raw = parse_prometheus(r.text)
+        raw = parse_prometheus(r.text, sum_labels=self.sum_metric_labels)
         out: dict[str, float] = {}
         for canonical, candidates in self.metric_map.items():
             for name in candidates:

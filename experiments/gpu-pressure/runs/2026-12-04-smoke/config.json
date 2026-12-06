@@ -1,0 +1,114 @@
+{
+  "target": {
+    "adapter": "vllm",
+    "base_url": "http://127.0.0.1:53325/v1",
+    "model": "lab",
+    "api_key_env": null,
+    "metrics_url": "http://127.0.0.1:53325/metrics",
+    "server_flags": {
+      "argv": [
+        "--model",
+        "/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "--served-model-name",
+        "lab",
+        "--gpu-memory-utilization",
+        "0.70",
+        "--max-model-len",
+        "4096",
+        "--max-num-seqs",
+        "16",
+        "--max-num-batched-tokens",
+        "4096",
+        "--seed",
+        "7",
+        "--no-enable-prefix-caching",
+        "--enable-chunked-prefill",
+        "--enforce-eager"
+      ],
+      "image": "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "label": "Real Qwen GPU telemetry smoke; no overload claim"
+  },
+  "workload": {
+    "schema_version": "furnace.workload/v1",
+    "name": "gpu-pressure-smoke-512x32",
+    "source": "synthetic",
+    "synthetic": true,
+    "model": null,
+    "tokenizer": null,
+    "n_observed": 0,
+    "window_seconds": null,
+    "input_tokens": {
+      "n": 0,
+      "mean": 512.0,
+      "p50": 512.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "hist": []
+    },
+    "output_tokens": {
+      "n": 0,
+      "mean": 32.0,
+      "p50": 32.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "hist": []
+    },
+    "system_prompt_tokens": null,
+    "rag_context_tokens": null,
+    "prefix": {
+      "block_size": 16,
+      "reuse_ratio_infinite": null,
+      "reuse_ratio_lru": null,
+      "lru_capacity_tokens": null,
+      "groups": []
+    },
+    "arrival": {
+      "mean_rps": null,
+      "cv_interarrival": null,
+      "peak_concurrency": null,
+      "concurrency_hist": []
+    },
+    "streaming_ratio": null,
+    "traffic_class": [],
+    "slo": {
+      "ttft_p95_ms": null,
+      "tpot_p95_ms": null,
+      "e2e_p95_ms": null,
+      "max_failure_rate": 0.01
+    },
+    "field_provenance": {}
+  },
+  "plan": {
+    "concurrency_levels": [
+      1.0,
+      4.0,
+      16.0
+    ],
+    "requests_per_level": 16,
+    "warmup_requests": 4,
+    "cooldown_s": 1.0,
+    "arrival": "closed_loop",
+    "gamma_shape": null,
+    "length_mode": "fixed",
+    "prompt_mode": "synthetic",
+    "replay_path": null,
+    "stream": true,
+    "seed": 1234,
+    "ttft_timeout_s": 30.0,
+    "total_timeout_s": 120.0,
+    "repeats": 2,
+    "slo": {
+      "ttft_p95_ms": null,
+      "tpot_p95_ms": null,
+      "e2e_p95_ms": null,
+      "max_failure_rate": 0.01
+    },
+    "telemetry_interval_s": 0.25
+  }
+}
