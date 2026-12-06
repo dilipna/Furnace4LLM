@@ -12,6 +12,7 @@ import uuid
 import zipfile
 from http.server import ThreadingHTTPServer
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from furnace.runtime import pyserve
@@ -369,6 +370,102 @@ def test_start_failures_and_invalid_requests_are_explicit(tmp_path):
         )
         client.delete(f"/api/projects/{pid}")
         assert fake.servers == {}
+
+
+@pytest.mark.parametrize("phase", ["startup", "refresh"])
+@pytest.mark.parametrize("cleanup_error", ["docker_unavailable", "ownership_mismatch"])
+def test_failed_launch_cleanup_blocks_changes_until_removal_is_confirmed(
+    tmp_path, phase, cleanup_error
+):
+    class CleanupFailure(FakeSupervisor):
+        refuse_cleanup = False
+        cleanup_attempts = 0
+
+        def wait_ready(self, pid, spec, cancel=None, on_state=None):
+            if phase == "startup":
+                self.refuse_cleanup = True
+                raise ServingFault("server_load_timeout")
+            return super().wait_ready(pid, spec, cancel, on_state)
+
+        def stop(self, pid):
+            if self.refuse_cleanup:
+                self.cleanup_attempts += 1
+                raise ServingFault(cleanup_error)
+            return super().stop(pid)
+
+    fake = CleanupFailure()
+    app, _ = build(tmp_path, fake=fake)
+    try:
+        with client_for(app) as client:
+            pid = client.post("/api/examples/framework").json()["id"]
+            path = f"/api/projects/{pid}/managed"
+            assert client.put(path, json={"model": MODEL}).status_code == 200
+            client.post(f"{path}/prepare", json={"consent": True})
+            wait_for(client, pid, "prepared")
+            started = client.post(f"{path}/start", json={"consent": True})
+            if phase == "startup":
+                assert started.status_code == 409
+                assert started.json()["detail"] == "server_load_timeout"
+            else:
+                assert started.status_code == 200
+                fake.refuse_cleanup = True
+                fake.crash(pid)
+
+            view = client.get(path).json()
+            # Cleanup really failed: the double's owned resource and real HTTP
+            # listener survive. This is orchestration evidence, not a Docker run.
+            assert fake.cleanup_attempts == 1
+            assert pid in fake.servers
+            port = fake.ports[pid]
+            assert httpx.get(f"http://127.0.0.1:{port}/health", trust_env=False).status_code == 200
+            assert view["status"] == "unknown"
+            assert view["reason"] == cleanup_error
+            assert view["failure"]["cleanup_error"] == cleanup_error
+            if phase == "startup":
+                assert view["failure"]["start_error"] == "server_load_timeout"
+            else:
+                assert view["failure"]["failure"] == "server_exited_137"
+            event = next(
+                e
+                for e in app.state.managed.oplog.read(pid)
+                if e["kind"] == ("start_failed" if phase == "startup" else "server_failed")
+            )
+            assert event["cleanup_error"] == cleanup_error
+            assert event["reason"] == (
+                "server_load_timeout" if phase == "startup" else "server_exited_137"
+            )
+            archive = zipfile.ZipFile(io.BytesIO(client.post(f"/api/projects/{pid}/kit").content))
+            exported = archive.read("workspace-plan.json").decode()
+            assert '"status": "unknown"' in exported
+            assert cleanup_error in exported
+            key = fake.api_key(pid)
+            assert key is not None
+            assert key.encode() not in b"".join(archive.read(name) for name in archive.namelist())
+
+            before = client.get(f"/api/projects/{pid}").json()
+            for method, suffix, body in [
+                ("put", "", {"model": MODEL, "threads": 2}),
+                ("post", "/prepare", {"consent": True}),
+                ("post", "/start", {"consent": True}),
+            ]:
+                refused = getattr(client, method)(path + suffix, json=body)
+                assert refused.status_code == 409
+                assert refused.json()["detail"] == "managed_cleanup_unconfirmed_stop_first"
+            assert client.get(f"/api/projects/{pid}").json() == before
+            assert fake.started == 1 and fake.cleanup_attempts == 1
+            assert client.post(f"/api/projects/{pid}/model/evaluate").status_code == 409
+
+            # Repeated unsuccessful Stop must not turn uncertainty into success.
+            assert client.post(f"{path}/stop").status_code == 409
+            assert client.get(path).json()["status"] == "unknown"
+            assert pid in fake.servers
+            fake.refuse_cleanup = False
+            assert client.post(f"{path}/stop").json()["status"] == "stopped"
+            assert pid not in fake.servers and fake.api_key(pid) is None
+            assert client.put(path, json={"model": MODEL}).status_code == 200
+    finally:
+        fake.refuse_cleanup = False
+        fake.recover()
 
 
 def test_cancelled_preparation_and_application_restart_leave_nothing_running(tmp_path):
