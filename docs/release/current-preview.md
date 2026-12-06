@@ -1,4 +1,59 @@
-# Current Furnace preview
+# Furnace preview and release evidence
+
+## December 6, 2026 — qualified replacement
+
+Use the [download website](https://furnace-studio.pages.dev/start) and
+[GitHub releases](https://github.com/dilipna/Furnace4LLM/releases) for current
+publication status. Qualification is not itself publication approval. The dated
+December 3 publication snapshot below remains historical evidence.
+
+| Candidate identity | Value |
+| --- | --- |
+| Installer source | `74c2e961777da412c609c0ad6ea34a815d944120` |
+| File | `Furnace-0.1.0-74c2e961777d-windows-x64.exe` |
+| Size | 33,568,511 bytes |
+| SHA-256 | `fc3554cd20a3b72f8f4d1cce0033af9089c2261663ed9a071ef15d6979902ee7` |
+| Intended release tag | `v0.1.0-preview.74c2e96` |
+
+The [cleanup correction](managed-cleanup-state.md) keeps uncertain removal in
+`unknown`, blocking reconfiguration and retry until cleanup is confirmed.
+[PR #25](https://github.com/dilipna/Furnace4LLM/pull/25) passed all five exact-head
+hosted checks and was integrated without changing its source tree.
+
+The exact CI-built installer was actually used to update the idle, existing demo
+installation with its workspaces preserved. Fresh test workspaces on Windows 11
+and Docker Desktop 29.6.1 used cached, reverified model assets and CPU execution:
+
+| Installed journey | Observed result |
+| --- | --- |
+| Researcher kit / Studio browser | CLI export, import, save, round trip, model handoff and quit passed |
+| Qwen2.5 0.5B CPU | Operational checks passed; 11/12 rules; 12/12 outputs identical across restart |
+| Granite 4.0 H 350M CPU | Operational checks passed; 7/12 rules; 12/12 outputs identical across restart |
+| Qwen2.5 1.5B document suite | All 42 cases executed; 37 rule passes and five failures retained |
+| Document browser | Four task rules, extraction, receipts, protection, clear/reload, stopped-model refusal and quit passed |
+
+The final checker returned `machine_evidence_consistent` for this full hash,
+without claiming human acceptance or granting publication authority. A notice
+inventory recorded 53 distributions and 80 notice files, not legal approval. Its
+first harness attempt used metadata from a directory without the sibling installer;
+the resulting path error is retained alongside the successful corrected invocation.
+Model scores were not adjusted to make the release pass.
+
+Local release checks passed 127 targeted Python tests, 24 JavaScript tests, Ruff,
+Pyright and both import-boundary contracts. The website-only historical-recording
+clarification passed lint, static build and headless verification of 15 routes,
+25 internal links, navigation, mobile layout, playback, seeking and original media
+hashes. It does not change or requalify installer bytes. The acceptance packet is
+prepared as a separate release asset; source identity and build-time metadata stay
+unchanged.
+
+This remains an unsigned Windows developer preview, with no new GPU qualification,
+independent consumer-account installation, human-comprehension result, signing,
+automatic updates, billing or operated cloud service. The proposed paid service
+remains Coming later. Genuine earlier recordings keep their original version and
+do not establish acceptance of a newer installer.
+
+## December 3, 2026 — historical publication snapshot
 
 Status checked December 3, 2026. The product is the free researcher infrastructure kit
 and local Studio. The document assistant is an example application. The proposed
