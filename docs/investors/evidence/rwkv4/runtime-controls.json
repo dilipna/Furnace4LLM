@@ -1,0 +1,14 @@
+{
+  "schema": "furnace-outside-adapter-controls-v1",
+  "recorded_at": "2026-11-30T07:17:11.891337+00:00",
+  "scope": "Separate explicit launch after lifecycle trial; CPU only; one destination probe, not every destination or host-admin protection",
+  "completed": false,
+  "error": {
+    "type": "AssertionError",
+    "detail": ""
+  },
+  "cleanup": {
+    "containers": [],
+    "networks": []
+  }
+}

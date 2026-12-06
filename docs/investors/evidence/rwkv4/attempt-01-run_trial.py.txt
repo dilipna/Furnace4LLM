@@ -1,0 +1,107 @@
+from __future__ import annotations
+import contextlib,hashlib,importlib.util,io,json,os,re,socket,subprocess,sys,threading,time,zipfile
+from datetime import datetime,timezone
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+FROZEN=ROOT.parents[1]/"Furnace-dec4-candidate"
+spec=importlib.util.spec_from_file_location("frozen_validation_driver",FROZEN/"scripts/validate_managed_model.py")
+helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+from furnace.runtime.serving import workspace_scope
+OUT=ROOT/"result.json"
+assert not OUT.exists()
+prep=json.loads((ROOT/"preparation.json").read_text())
+assert len(prep["downloaded"])==7
+workspace=ROOT/"workspace";assert not workspace.exists();workspace.mkdir()
+with socket.socket() as s:s.bind(("127.0.0.1",0));port=s.getsockname()[1]
+studio=helper.Studio(workspace,ROOT/"artifacts",port)
+scope="label=furnace.managed.workspace="+workspace_scope(workspace)
+image=subprocess.check_output(["docker","image","inspect","furnace-researcher-rwkv4:experiment","--format","{{.Id}}"],text=True).strip()
+record={"schema":"furnace-outside-researcher-validation-v1","started_at":datetime.now(timezone.utc).isoformat(),"furnace_source":"d3d683684e6c48be435c507be70efface5274523","execution":"Unmodified frozen-source Studio process through actual HTTP API and Docker; not installed-binary acceptance or human onboarding","model":"RWKV/rwkv-4-169m-pile","revision":prep["revision"],"accelerator":"cpu","image":image,"suite_sha256":hashlib.sha256((ROOT/"suite.json").read_bytes()).hexdigest(),"steps":{},"completed":False,"publication_authorized":False}
+steps=record["steps"]
+def save():OUT.write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
+def api(method,path,**kwargs):
+ r=studio.api(method,path,**kwargs)
+ assert r.status_code==200,(method,path,r.status_code,r.text[:1000])
+ return r.json()
+def evaluation(name):
+ v=api("POST",f"projects/{pid}/model/evaluate")["model_endpoint"]
+ steps[name]={"evaluation":v["evaluation"],"reproducibility":v.get("reproducibility")};save()
+ assert v["evaluation"]["status"]=="completed" and len(v["evaluation"]["results"])==12
+ return v["evaluation"]
+def hashes(v):return [r["output_sha256"] for r in v["results"]]
+try:
+ assert subprocess.check_output(["git","-C",str(FROZEN),"rev-parse","HEAD"],text=True).strip()==record["furnace_source"]
+ assert not subprocess.check_output(["git","-C",str(FROZEN),"status","--porcelain"],text=True).strip()
+ steps["studio_start"]={"seconds":studio.start()};save()
+ project=api("POST","projects",json={"name":"Outside researcher RWKV-4 CPU trial","path":str(ROOT/"model")})
+ pid=project["id"];record["project_id"]=pid
+ api("PUT",f"projects/{pid}/contract",json={"architecture":"RWKV-4 recurrent language model","task":"text_generation","revision":record["revision"],"license":"Apache-2.0 (original author checkpoint card; converted weights)","device":"cpu","notes":"Native prefix completion, not chat. Researcher supplies dependency image and adapter; platform unchanged."})
+ selection={"model":"python-adapter","accelerator":"cpu","memory_mb":3072,"cpus":4,"threads":4,"context_tokens":1024,"max_output_tokens":32,"max_tokens":32,"request_timeout_seconds":60,"evaluation_budget_seconds":900,"python":{"image":image,"code_path":str(ROOT/"adapter"),"entrypoint":"researcher_adapter:ResearcherModel","model_id":"researcher-rwkv4-169m","weights_path":str(ROOT/"model")}}
+ steps["select"]=api("PUT",f"projects/{pid}/managed",json=selection);save()
+ suite=json.loads((ROOT/"suite.json").read_text())
+ steps["cases"]=api("PUT",f"projects/{pid}/cases",json={"cases":suite["cases"]});save()
+ api("POST",f"projects/{pid}/managed/prepare",json={"consent":True})
+ steps["prepare"]=helper.wait_status(studio,pid,{"prepared","failed"},180);save();assert steps["prepare"]["status"]=="prepared"
+ steps["start"]=api("POST",f"projects/{pid}/managed/start",json={"consent":True});save();assert steps["start"]["status"]=="ready"
+ endpoint=api("GET",f"projects/{pid}/model")["model_endpoint"]
+ assert endpoint["weights_verified_before_launch"] is False
+ names=helper.model_container(scope);model=next(n for n in names if n.startswith("furnace-model-"))
+ inspected=json.loads(subprocess.check_output(["docker","inspect",model],text=True))[0]
+ env=dict(x.split("=",1) for x in inspected["Config"]["Env"] if "=" in x);key=env["FURNACE_API_KEY"]
+ steps["isolation"]={"user":inspected["Config"]["User"],"read_only_root":inspected["HostConfig"]["ReadonlyRootfs"],"cap_drop":inspected["HostConfig"]["CapDrop"],"gpu_requested":bool(inspected["HostConfig"].get("DeviceRequests")),"memory_bytes":inspected["HostConfig"]["Memory"],"networks":list(inspected["NetworkSettings"]["Networks"]),"weights_verified_by_furnace":False}
+ assert steps["isolation"]["read_only_root"] and not steps["isolation"]["gpu_requested"]
+ first=evaluation("evaluation_1")
+ record["first_evaluated_at"]=datetime.now(timezone.utc).isoformat();record["folder_to_first_evaluation_minutes"]=(time.monotonic()-prep["folder_clock_monotonic"])/60
+ record["first_evaluation_statuses"]={s:sum(r["status"]==s for r in first["results"]) for s in sorted({r["status"] for r in first["results"]})};save()
+ second=evaluation("evaluation_2");steps["repeat_equality"]={"identical":sum(a==b for a,b in zip(hashes(first),hashes(second))),"planned":12};assert hashes(first)==hashes(second)
+ outputs=[]
+ for c,r in zip(suite["cases"],second["results"]):
+  v=api("POST",f"projects/{pid}/model/predict",json={"input":c["input"]})
+  assert hashlib.sha256(v["output"].encode()).hexdigest()==r["output_sha256"]
+  outputs.append({"case":c["name"],"input":c["input"],"expected":c["expected_output"],"actual":v})
+ steps["outputs"]=outputs;save()
+ observation=api("GET",f"projects/{pid}/managed/observe");assert key not in json.dumps(observation)
+ steps["observe"]=observation;save()
+ holder={}
+ def interruptible_run():
+  try:holder["response"]=studio.api("POST",f"projects/{pid}/model/evaluate").json()
+  except Exception as e:holder["error_type"]=type(e).__name__
+ worker=threading.Thread(target=interruptible_run);worker.start();deadline=time.monotonic()+120
+ while time.monotonic()<deadline:
+  current=api("GET",f"projects/{pid}/model")["model_endpoint"]["evaluation"]
+  if current and current["status"]=="running" and len(current.get("results",[]))>=1:break
+  time.sleep(.02)
+ else:raise RuntimeError("Could not observe an actual running evaluation to inject crash")
+ before=current
+ subprocess.run(["docker","kill",model],check=True,capture_output=True)
+ worker.join(180);assert not worker.is_alive()
+ after=holder["response"]["model_endpoint"]["evaluation"]
+ state=api("GET",f"projects/{pid}/managed")
+ refused=studio.api("POST",f"projects/{pid}/model/evaluate")
+ steps["crash"]={"before":before,"after":after,"managed":state,"retry_without_restart_http_status":refused.status_code};save()
+ assert after["status"]=="interrupted" and after["results"][-1]["status"]=="error" and state["status"]=="failed" and refused.status_code==409
+ assert not helper.model_container(scope)
+ steps["restart"]=api("POST",f"projects/{pid}/managed/start",json={"consent":True});assert steps["restart"]["status"]=="ready"
+ third=evaluation("evaluation_after_restart");steps["restart_equality"]={"identical":sum(a==b for a,b in zip(hashes(first),hashes(third))),"planned":12};assert hashes(first)==hashes(third)
+ studio.kill_hard();left=helper.model_container(scope);assert len(left)==2
+ studio.start();reopened=api("GET",f"projects/{pid}/managed")
+ steps["studio_reopen"]={"containers_after_crash":len(left),"recovered":reopened,"containers_after_reopen":helper.model_container(scope)};save()
+ assert reopened["status"]=="interrupted" and not helper.model_container(scope)
+ assert api("POST",f"projects/{pid}/managed/start",json={"consent":True})["status"]=="ready"
+ data=studio.api("POST",f"projects/{pid}/kit").content
+ archive=zipfile.ZipFile(io.BytesIO(data));assert key.encode() not in b"".join(archive.read(n) for n in archive.namelist())
+ (ROOT/"export.zip").write_bytes(data)
+ steps["export"]={"files":archive.namelist(),"sha256":hashlib.sha256(data).hexdigest(),"original_launch_key_excluded":True}
+ stopped=api("POST",f"projects/{pid}/managed/stop");assert stopped["status"]=="stopped" and not helper.model_container(scope)
+ steps["stop"]=stopped;studio.stop_gracefully();record["completed"]=True
+except BaseException as e:
+ record["error"]={"type":type(e).__name__,"detail":str(e)[:2000]};raise
+finally:
+ with contextlib.suppress(Exception):
+  if studio.process and studio.process.poll() is None:studio.kill_hard()
+ for name in helper.model_container(scope):subprocess.run(["docker","rm","-f",name],capture_output=True)
+ for name in helper.run("docker","network","ls","--filter",scope,"--format","{{.Name}}").split():subprocess.run(["docker","network","rm",name],capture_output=True)
+ record["finished_at"]=datetime.now(timezone.utc).isoformat();record["folder_to_stop_minutes"]=(time.monotonic()-prep["folder_clock_monotonic"])/60
+ record["cleanup"]={"containers":helper.model_container(scope),"networks":helper.run("docker","network","ls","--filter",scope,"--format","{{.Name}}").split()}
+ record["result"]="completed" if record["completed"] else "blocked";save()
+print(json.dumps({k:record.get(k) for k in ["result","first_evaluation_statuses","folder_to_first_evaluation_minutes","folder_to_stop_minutes"]},indent=2))

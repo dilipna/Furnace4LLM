@@ -1,0 +1,35 @@
+import contextlib,importlib.util,json,socket,subprocess,sys,urllib.request,urllib.error
+from pathlib import Path
+from datetime import datetime,timezone
+root=Path(__file__).resolve().parent
+frozen=root.parents[1]/"Furnace-dec4-candidate"
+spec=importlib.util.spec_from_file_location("driver",frozen/"scripts/validate_managed_model.py");helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+from furnace.runtime.serving import workspace_scope
+workspace=root/"workspace-02";scope="label=furnace.managed.workspace="+workspace_scope(workspace)
+with socket.socket() as s:s.bind(("127.0.0.1",0));port=s.getsockname()[1]
+studio=helper.Studio(workspace,root/"artifacts",port)
+record={"schema":"furnace-outside-adapter-controls-v1","recorded_at":datetime.now(timezone.utc).isoformat(),"scope":"Separate explicit launch after lifecycle trial; CPU only; one destination probe, not every destination or host-admin protection","completed":False}
+out=root/"runtime-controls.json";assert not out.exists()
+pid=json.loads((root/"result.json").read_text())["project_id"]
+try:
+ studio.start();response=studio.api("POST",f"projects/{pid}/managed/start",json={"consent":True});started=response.json();assert response.status_code==200 and started["status"]=="ready"
+ names=helper.model_container(scope);name=next(n for n in names if n.startswith("furnace-model-"))
+ x=json.loads(subprocess.check_output(["docker","inspect",name],text=True))[0];net=next(iter(x["NetworkSettings"]["Networks"]))
+ network=json.loads(subprocess.check_output(["docker","network","inspect",net],text=True))[0]
+ body=json.dumps({"model":"researcher-rwkv4-169m","messages":[{"role":"user","content":"synthetic unauthorized check"}]}).encode()
+ req=urllib.request.Request(started["launch"]["base_url"]+"/chat/completions",data=body,headers={"Content-Type":"application/json"})
+ try:
+  with urllib.request.urlopen(req,timeout=15) as response:status=response.status
+ except urllib.error.HTTPError as e:status=e.code
+ probe=subprocess.run(["docker","exec",name,"python","-c",'import socket; socket.create_connection(("1.1.1.1",443),2)'],capture_output=True,text=True,timeout=20)
+ packages=json.loads(subprocess.check_output(["docker","exec",name,"python","-m","pip","list","--format=json"],text=True))
+ record.update(launch_id=started["launch"]["launch_id"],image=x["Config"]["Image"],model_container=name,internal_network=network["Internal"],user=x["Config"]["User"],read_only_root=x["HostConfig"]["ReadonlyRootfs"],cap_drop=x["HostConfig"]["CapDrop"],unauthenticated_http_status=status,packages=packages,public_destination_probe={"destination":"1.1.1.1:443","returncode":probe.returncode,"stderr":probe.stderr[-1000:]})
+ assert network["Internal"] is True and status==401 and probe.returncode!=0
+ record["completed"]=True
+except BaseException as e:record["error"]={"type":type(e).__name__,"detail":str(e)[:500]};raise
+finally:
+ with contextlib.suppress(Exception):studio.api("POST",f"projects/{pid}/managed/stop")
+ with contextlib.suppress(Exception):studio.stop_gracefully()
+ record["cleanup"]={"containers":helper.model_container(scope),"networks":helper.run("docker","network","ls","--filter",scope,"--format","{{.Name}}").split()}
+ out.write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
+print(json.dumps({k:record.get(k) for k in ["completed","unauthenticated_http_status","internal_network","cleanup"]}))
