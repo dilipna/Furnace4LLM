@@ -299,5 +299,33 @@
     "source_path": "docs/investors/evidence/rwkv4/trial.log",
     "source_commit": "598f18462cb487e57bfde9fb2751216ae29c7368",
     "url": "https://github.com/dilipna/Furnace4LLM/blob/598f18462cb487e57bfde9fb2751216ae29c7368/docs/investors/evidence/rwkv4/trial.log"
+  },
+  {
+    "file": "evidence/source-refresh/2026-12-05/modal.html.gz",
+    "sha256": "98894acc4776e817be829e422e0d7174923e755a8f2aebb98a6a82d5ba6c98b7",
+    "source_path": "docs/investors/evidence/source-refresh/2026-12-05/modal.html.gz",
+    "source_commit": "1cacabf991500667a761df0d0d8eb1685184dfaf",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/1cacabf991500667a761df0d0d8eb1685184dfaf/docs/investors/evidence/source-refresh/2026-12-05/modal.html.gz"
+  },
+  {
+    "file": "evidence/source-refresh/2026-12-05/neurips-population.html.gz",
+    "sha256": "e93bf8dbabba7f1c0ba771f78a183d2c4b51c7588e88dcb088a12f78c4b0ea45",
+    "source_path": "docs/investors/evidence/source-refresh/2026-12-05/neurips-population.html.gz",
+    "source_commit": "1cacabf991500667a761df0d0d8eb1685184dfaf",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/1cacabf991500667a761df0d0d8eb1685184dfaf/docs/investors/evidence/source-refresh/2026-12-05/neurips-population.html.gz"
+  },
+  {
+    "file": "evidence/source-refresh/2026-12-05/previous-source-records.json",
+    "sha256": "f78300f964f47a6142c7c2cf0e47059ddef2206eedaefe05c3f15c6506a35c38",
+    "source_path": "docs/investors/evidence/source-refresh/2026-12-05/previous-source-records.json",
+    "source_commit": "1cacabf991500667a761df0d0d8eb1685184dfaf",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/1cacabf991500667a761df0d0d8eb1685184dfaf/docs/investors/evidence/source-refresh/2026-12-05/previous-source-records.json"
+  },
+  {
+    "file": "evidence/source-refresh/2026-12-05/retrieval.json",
+    "sha256": "0a9942ce615fd8b0ad46700d02fb5df33d18ce8c99fd7103bbf4fcf1ba51dc0e",
+    "source_path": "docs/investors/evidence/source-refresh/2026-12-05/retrieval.json",
+    "source_commit": "1cacabf991500667a761df0d0d8eb1685184dfaf",
+    "url": "https://github.com/dilipna/Furnace4LLM/blob/1cacabf991500667a761df0d0d8eb1685184dfaf/docs/investors/evidence/source-refresh/2026-12-05/retrieval.json"
   }
 ]

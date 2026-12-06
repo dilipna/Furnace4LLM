@@ -29,8 +29,10 @@ projection. Unregistered numerical text is rejected; slide positions are structu
 All investor-authored Markdown links are checked. Historical source-text byte copies
 use their original provenance URL for relative-link context.
 
-Local NeurIPS HTTP fetching returned a bot challenge although the browser research
-tool displayed the article. Online checks must report that distinction. A manual
+The November NeurIPS HTTP fetch returned a bot challenge although the browser
+research tool displayed the article. The December refresh captured the actual
+article; the original failure remains in [verification history](verification.md).
+Online checks must report each execution separately. A manual
 read is not successful automated fetching. The validator guards editing errors;
 semantic accuracy and honest generalization still need human review.
 

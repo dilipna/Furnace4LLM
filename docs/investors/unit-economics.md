@@ -4,9 +4,11 @@ Nothing provisioned or charged. [Roadmap section six](evidence/roadmap.txt) prop
 customer compute by default and capped Furnace compute for demo models, best-effort
 support and retained records. Billing/accounts remain inactive.
 
-[Modal pricing](https://modal.com/pricing), read November 27, 2026: standard T4 GPU
-$0.000164/second, CPU physical core $0.0000131/second, RAM $0.00000222/GiB/second.
-These standard-compute rates are not its separately priced Sandbox product. Reference
+[Modal pricing](https://modal.com/pricing), rechecked December 5, 2026: standard T4 GPU
+$0.000150/second, CPU physical core $0.0000131/second, RAM $0.00000222/GiB/second.
+The [previous source record](evidence/source-refresh/2026-12-05/previous-source-records.json)
+retains the November rate; the [new response captures](evidence/source-refresh/2026-12-05/retrieval.json)
+bind this refresh. These standard-compute rates are not its separately priced Sandbox product. Reference
 estimate, not vendor selection, quote or spending. Exclude promotional credits.
 
 ## Customer compute — illustrative shared control plane
@@ -31,10 +33,10 @@ until those costs and willingness to pay are measured.
 
 ## Furnace compute — capped or usage-priced
 
-GPU only: `0.000164 × 3600 = $0.5904/hour`; at 730 hours, about $430.99/month.
-An illustrative 5 GPU hours costs $2.952 GPU only, not an approved cap or a model-fit
+GPU only: `0.000150 × 3600 = $0.54/hour`; at 730 hours, about $394.20/month.
+An illustrative 5 GPU hours costs $2.70 GPU only, not an approved cap or a model-fit
 guarantee. CPU, RAM, loading/idle time, storage, egress, retries and support add cost.
-At $20, GPU-only break-even is about 33.88 T4 hours before other expenses; it is not
+At $20, GPU-only break-even is about 37.04 T4 hours before other expenses; it is not
 an allowable entitlement. Larger GPUs cost more. Refuse over-cap requests or obtain
 explicit usage agreement; never silent overage. [Inputs/calculations](claims.json).
 

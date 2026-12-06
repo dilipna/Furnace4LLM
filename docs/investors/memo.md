@@ -1,6 +1,6 @@
 # Furnace: infrastructure around the research model
 
-Private investment discussion draft. Product and customer hypotheses are not traction.
+Owner-review investment discussion draft. Product and customer hypotheses are not traction.
 
 Model researchers already do the difficult work of building and training models.
 Turning that work into a service adds packaging dependencies, serving safely,
@@ -48,7 +48,9 @@ before support and excluded expenses. Furnace-supplied GPUs require caps or usag
 pricing. Neither price nor margins have been validated.
 
 [OWNER: actual pilot observations, partners, repeat usage and paid commitments.]
-Near-term milestones are the accepted release, founder-assisted deployment and
+The [unsigned preview and technical acceptance](https://github.com/dilipna/Furnace4LLM/blob/6568fa4ef7a5d4b9796b4e8d2552d4369326a1a5/docs/release/current-preview.md) are recorded separately
+from the historical trial above. Near-term milestones are independent-user installation,
+founder-assisted deployment and
 resolution of the custom adapter load failure and an outside researcher trial. Expansion to labs and private-model teams depends
 on repeated use and operational needs. [OWNER: founder biography, funding ask, use
 of funds and runway.] No traction or fundraising amount is asserted.

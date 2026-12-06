@@ -31,6 +31,22 @@ class EvidenceTests(unittest.TestCase):
     def test_valid_room(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_captured_source_hash_is_checked(self):
+        path = self.root / "sources.json"
+        sources = json.loads(path.read_text(encoding="utf-8"))
+        next(s for s in sources if s["id"] == "modal")["response_sha256"] = "0" * 64
+        path.write_text(json.dumps(sources), encoding="utf-8")
+        self.assertIn("captured source response hash differs", "\n".join(validate(self.root)))
+
+    def test_excerpt_must_exist_in_captured_source(self):
+        path = self.root / "sources.json"
+        sources = json.loads(path.read_text(encoding="utf-8"))
+        next(s for s in sources if s["id"] == "modal")["additional_excerpts"].append(
+            "This invented price does not appear in the captured page."
+        )
+        path.write_text(json.dumps(sources), encoding="utf-8")
+        self.assertIn("captured excerpt missing", "\n".join(validate(self.root)))
+
     def test_raw_evidence_change_is_rejected(self):
         self.rewrite("evidence/qwen-cpu.json", '"passed": 11', '"passed": 12')
         errors = "\n".join(validate(self.root))

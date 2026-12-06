@@ -87,11 +87,11 @@
     "value": 5290
   },
   "gpu-rate": {
-    "label": "$0.000164",
+    "label": "$0.000150",
     "kind": "external",
     "source": "modal",
-    "contains": "0.000164",
-    "value": 0.000164
+    "contains": "0.000150",
+    "value": 0.00015
   },
   "cpu-rate": {
     "label": "$0.0000131",
@@ -192,24 +192,24 @@
     "rationale": "Illustrative GPU hours cap, not approved entitlement"
   },
   "gpu-hour": {
-    "label": "$0.5904",
+    "label": "$0.54",
     "kind": "projection",
     "inputs": [
       "gpu-rate",
       "seconds-hour"
     ],
     "operation": "product",
-    "value": 0.5904
+    "value": 0.54
   },
   "gpu-month": {
-    "label": "$430.99",
+    "label": "$394.20",
     "kind": "projection",
     "inputs": [
       "gpu-hour",
       "hours-month"
     ],
     "operation": "product",
-    "value": 430.99
+    "value": 394.2
   },
   "control-month": {
     "label": "$5.03",

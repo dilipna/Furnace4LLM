@@ -29,7 +29,9 @@ kernel exploits, model errors and operational mistakes remain. No arbitrary-code
 or compliance guarantee. [Limits](known-limitations.md).
 
 **What is sold today?** Nothing here activates subscriptions. Free kit/Studio is the MVP;
-managed operation is coming later. Owner acceptance and exact-hash publication remain gates.
+managed operation is coming later. The [approved unsigned preview](https://github.com/dilipna/Furnace4LLM/blob/6568fa4ef7a5d4b9796b4e8d2552d4369326a1a5/docs/release/current-preview.md)
+is already published. Independent-user validation remains; any replacement installer
+needs its own exact-hash publication approval.
 
 **Traction?** [OWNER: consented actual observations.] Engineering trials are not customers.
 
